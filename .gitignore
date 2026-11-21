@@ -1,0 +1,28 @@
+# ---- 依赖与构建产物 ----
+node_modules/
+app/build/
+app/dist/
+app/*.log
+
+# ---- 发布包（走 GitHub Release 分发）----
+dist/
+
+# ---- 上游第三方仓库（只读参考，不入库）----
+upstream/
+
+# ---- TurboWarp 构建产物提取副本（只读参考，不入库）----
+参考/
+work/*.asar
+
+# ---- 打包依赖（NuGet 下载缓存）----
+launcher/packages/
+
+# ---- Rust / wasm 构建产物 ----
+runtime/copper-wasm/target/
+
+# ---- 日志 ----
+*.log
+
+# ---- 系统与编辑器 ----
+.DS_Store
+Thumbs.db

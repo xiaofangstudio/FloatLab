@@ -1,0 +1,807 @@
+/* FloatLab — ice-blue frosted glass skin.
+   Textures are tiny inline SVG noise tiles, no image assets, no external fonts. */
+
+/* FloatLab does not ship TurboWarp's news banner or upstream feedback link. */
+[class*="tw-news_news_"],
+[class*="menu-bar_feedback-link_"] {
+    display: none !important;
+}
+
+/* The editor is not a web page: no browser-style find strip, no page tabs. */
+[class*="sa-find-bar"],
+[class*="float-pages_page-bar"] {
+    display: none !important;
+}
+
+/* Compact mode switch in the workbench header, not Scratch's full-width tab bar.
+   gui_tabs is the whole editor column (tab strip + panel), so it must stay a
+   vertical flex container; only the strip itself becomes a compact capsule. */
+[class*="gui_tabs_"] {
+    height: 100% !important;
+    padding: 0 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+[class*="gui_tab-list"] {
+    width: auto !important;
+    align-self: flex-start !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin: 7px 10px 6px !important;
+    padding: 3px !important;
+    border-radius: 14px !important;
+    background: rgba(255,255,255,0.44) !important;
+    border: 1px solid rgba(255,255,255,0.66) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
+}
+[class*="gui_tab-panel"] {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+[class*="gui_tab_"] {
+    width: auto !important;
+    min-width: 76px !important;
+    height: 30px !important;
+    padding: 0 12px !important;
+    border-radius: 11px !important;
+    border: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    color: #31536a !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+[class*="gui_tab_"][class*="gui_is-selected"] {
+    background: linear-gradient(180deg, #20D2F1, #00B5E0) !important;
+    color: #04222e !important;
+    box-shadow: 0 6px 14px -8px rgba(0,140,180,0.7), inset 0 1px 0 rgba(255,255,255,0.55) !important;
+}
+[class*="gui_tab_"] img,
+[class*="gui_tab_"] svg {
+    width: 15px !important;
+    height: 15px !important;
+}
+
+/* The editor is a single desktop surface: no page scroll, no backpack tray
+   hanging below the window, no stray horizontal scrollbar on the shell. */
+[class*="gui_page-wrapper"],
+[class*="gui_body-wrapper"],
+[class*="gui_flex-wrapper"],
+[class*="gui_editor-wrapper"] {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* The stage column must claim real width; flex-basis:0 alone lets the
+   workspace swallow the whole window at some viewport sizes. */
+[class*="gui_stage-and-target-wrapper"] {
+    flex: 0 0 500px !important;
+    width: 500px;
+    min-height: 0;
+}
+
+/* Asset dock under the console: roles + backdrops, no cramped info form. */
+:global(.float-target-zone) {
+    height: 9.6rem;
+    min-height: 0;
+}
+
+:global(.float-target-zone) :global(.float-asset-tray) {
+    flex: 1 1 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    height: 100%;
+    padding: 10px 12px 8px;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    box-shadow: 0 8px 26px rgba(30, 60, 100, 0.06);
+    overflow: hidden;
+}
+
+:global(.float-asset-col) {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+:global(.float-asset-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #17212D;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+:global(.float-asset-add) {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 12px;
+    background: #E4EEF9;
+    color: #0A84C7;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:global(.float-asset-add):hover { background: #D3E6F7; }
+
+:global(.float-asset-grid) {
+    display: flex;
+    gap: 8px;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 1px 2px 3px;
+    scrollbar-width: thin;
+}
+
+:global(.float-asset-card) {
+    flex: 0 0 auto;
+    border: 1px solid rgba(163, 188, 214, 0.42);
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 18px;
+    padding: 6px;
+    color: #23313E;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+:global(.float-asset-card--role) { width: 70px; }
+:global(.float-asset-card--backdrop) { width: 108px; }
+
+:global(.float-asset-card.is-selected) {
+    border-color: #00A8E8;
+    background: #F1FBFF;
+    box-shadow: 0 0 0 2px rgba(0, 168, 232, 0.16);
+}
+
+:global(.float-asset-card__thumb) {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF4FB;
+}
+
+:global(.float-asset-card__thumb--wide) { width: 92px; height: 46px; border-radius: 11px; background: url("/blocks-media/floatlab/wallpaper-stage.png") center / cover no-repeat, #F5FAFE; }
+:global(.float-asset-card__thumb) img { width: 34px; height: 34px; object-fit: contain; }
+:global(.float-asset-card__canvas) { width: 100%; height: 100%; object-fit: cover; }
+:global(.float-asset-card__sheet) { width: 100%; height: 100%; background: linear-gradient(135deg, #FDFEFF 0%, #E8F3FB 100%); }
+:global(.float-asset-card__name) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 600; color: #44566A; }
+
+/* FloatLab 的骨架：舞台在左，积木工作区在右。
+   这不是 Scratch 3 的“分类轨在最左、画布居中、舞台在右”，也不是 TurboWarp
+   的网页壳；左边是一整块可运行的舞台，右边才是 Copper 的积木桌面。 */
+[dir="ltr"] [class*="gui_flex-wrapper"],
+[dir="rtl"] [class*="gui_flex-wrapper"] {
+    flex-direction: row !important;
+}
+[class*="gui_editor-wrapper"] { order: 2 !important; }
+[class*="gui_stage-and-target-wrapper"] { order: 1 !important; }
+
+[class*="gui_flex-wrapper"],
+[class*="gui_editor-wrapper"] {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* The stage column must claim real width; flex-basis:0 alone lets the
+   workspace swallow the whole window at some viewport sizes. */
+[class*="gui_stage-and-target-wrapper"] {
+    flex: 0 0 500px !important;
+    width: 500px;
+    min-height: 0;
+}
+
+/* The upstream language bundle still says "Settings"; keep this menu fully Chinese. */
+[class*="settings-menu_dropdown-label"] > span {
+    font-size: 0 !important;
+}
+
+[class*="settings-menu_dropdown-label"] > span::after {
+    content: "设置";
+    font-size: 0.875rem;
+}
+
+body {
+    --fl-noise: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    --fl-ice-0: #f8fbfe;
+    --fl-ice-1: #edf5fb;
+    --fl-ice-2: #dfeef8;
+    --fl-line: rgba(124, 164, 195, 0.34);
+    --fl-glow: rgba(146, 214, 255, 0.34);
+    background:
+        linear-gradient(118deg, rgba(255, 255, 255, 0.46), rgba(239, 250, 255, 0.26)),
+        url("/blocks-media/floatlab/wallpaper.png") center / cover no-repeat;
+    background-attachment: fixed;
+}
+
+/* A quiet paper-cool field behind the whole editor, not a children's toy gradient. */
+[class*="gui_page-wrapper"] {
+    background:
+        linear-gradient(118deg, rgba(252, 254, 255, 0.16), rgba(235, 249, 255, 0.1)),
+        url("/blocks-media/floatlab/wallpaper.png") center / cover no-repeat fixed;
+}
+
+[class*="gui_body-wrapper"] {
+    background: transparent;
+}
+
+/* menu bar: slim frosted strip with an embossed highlight */
+[class*="menu-bar_menu-bar"] {
+    background-color: rgba(248, 252, 255, 0.62) !important;
+    background-image:
+        var(--fl-noise),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(238, 247, 253, 0.64)) !important;
+    background-blend-mode: soft-light, normal;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 2px 10px -8px rgba(82, 122, 155, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+/* stage column card */
+[class*="gui_stage-and-target-wrapper"] {
+    background-color: rgba(255, 255, 255, 0.42);
+    background-image: var(--fl-noise);
+    background-blend-mode: soft-light;
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-radius: 26px;
+    box-shadow:
+        0 10px 26px -22px rgba(70, 119, 154, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    margin: 0.5rem 0.25rem 0.5rem 0.5rem;
+}
+
+/* Stage panel: the run/stop controls float over the screen as a small glass
+   pill. Backdrop thumbnails live in the role dock under the console. */
+[class*="stage-header_stage-menu-wrapper"] {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    margin-left: auto !important;
+}
+[class*="stage-header_stage-size-row"] {
+    display: none !important;
+}
+[class*="stage-header_stage-header-wrapper"] {
+    display: flex !important;
+    position: absolute !important;
+    top: 9px !important;
+    right: 9px !important;
+    left: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 18px) !important;
+    height: 38px !important;
+    padding: 0 7px !important;
+    justify-content: flex-end !important;
+    background: rgba(255, 255, 255, 0.42) !important;
+    border: 1px solid rgba(255, 255, 255, 0.62) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 18px -12px rgba(20, 60, 90, 0.5);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    z-index: 9 !important;
+}
+[class*="stage-wrapper_stage-canvas-wrapper"] {
+    padding-top: 0 !important;
+}
+[class*="stage-wrapper_stage-wrapper"] {
+    position: relative !important;
+}
+[class*="stage-header_stage-size-row"] {
+    margin-left: auto !important;
+}
+
+/* the canvas itself: icy rim + rounded corners */
+[class*="stage_stage_"] {
+    border-radius: 22px !important;
+    border: 1px solid rgba(137, 177, 207, 0.38) !important;
+    box-shadow:
+        0 6px 18px -14px rgba(70, 122, 158, 0.35),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.66);
+}
+
+/* sprite / stage library card under the console */
+[class*="target-pane_target-pane"] {
+    background-color: rgba(250, 253, 255, 0.34);
+    background-image: var(--fl-noise);
+    background-blend-mode: soft-light;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    box-shadow:
+        0 4px 14px -12px rgba(70, 122, 158, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+/* right-hand code column */
+[class*="gui_editor-wrapper"] {
+    background-color: rgba(255, 255, 255, 0.16);
+    background-image: var(--fl-noise);
+    background-blend-mode: soft-light;
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 26px;
+    box-shadow:
+        0 10px 26px -22px rgba(70, 122, 158, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    margin: 0.5rem 0.5rem 0.5rem 0.25rem;
+    overflow: hidden;
+}
+
+/* block palette + flyout glass */
+[class~="blocklyToolboxDiv"] {
+    background-color: rgba(255, 255, 255, 0.34) !important;
+    background-image: var(--fl-noise);
+    background-blend-mode: soft-light;
+    border-right: 1px solid rgba(137, 177, 207, 0.22) !important;
+}
+
+[class~="blocklyFlyoutBackground"] {
+    fill: rgba(255, 255, 255, 0.54) !important;
+    fill-opacity: 0.54 !important;
+}
+
+[class*="blocklyFlyout"] {
+    filter: drop-shadow(8px 0 18px rgba(70, 122, 158, 0.08));
+}
+
+/* workspace: quiet icy paper, no toy grid */
+.blocklySvg,
+.blocklyWorkspace,
+[class*="blocklySvg"] {
+    background-color: transparent !important;
+}
+.blocklySvg {
+    background-image: radial-gradient(rgba(102, 158, 192, 0.11) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
+}
+[class~="blocklyMainBackground"] {
+    fill: #f8fcff !important;
+    fill-opacity: 0.80 !important;
+}
+
+/* Every block is a thick slab of colored frosted glass: high radius, hairline
+   white rim, fine grain. Saturation stays high enough to read like Kitten's
+   friendly palette, not Scratch's washed-out toy plastic. */
+[class*="blocklyBlockCanvas"] [class~="blocklyPath"],
+[class*="blocklyFlyout"] [class~="blocklyPath"] {
+    fill-opacity: 0.95 !important;
+    stroke: rgba(255, 255, 255, 0.62) !important;
+    stroke-width: 1px !important;
+    stroke-linejoin: round;
+    filter: none !important;
+}
+
+[class*="blocklyBlockCanvas"] [class~="blocklyText"],
+[class*="blocklyFlyout"] [class~="blocklyText"] {
+    font-weight: 700;
+    font-size: 11px !important;
+    letter-spacing: 0.01em;
+    paint-order: fill;
+    stroke: rgba(250, 253, 255, 0.34);
+    stroke-width: 0.4px;
+}
+
+/* light source from top-left: a quiet inner bevel on each glass tile */
+[class*="blocklyBlockCanvas"] [class~="blocklyPath"]Light,
+[class*="blocklyFlyout"] [class~="blocklyPath"]Light {
+    stroke: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* FloatLab stage controls: a single blue glass run pill, not Scratch's
+   green flag + red octagon. */
+[class*="controls_controls-container"] {
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 3px !important;
+    padding: 3px 7px 3px 4px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #4A8DFF, #2E6FE8) !important;
+    box-shadow: 0 10px 22px -14px rgba(20, 70, 180, 0.8), inset 0 1px 0 rgba(255,255,255,0.32) !important;
+}
+[class*="controls_controls-container"] img {
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 1px !important;
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.96;
+}
+[class*="controls_controls-container"] [class*="stop-all"] {
+    width: 17px !important;
+    height: 17px !important;
+    opacity: 0.72;
+}
+[class*="controls_controls-container"] [class*="pause-btn"] {
+    display: none !important;
+}
+
+/* Role deck: the character shelf belongs under the stage console, not between
+   the stage and the block palette. The middle strip is reserved for blocks. */
+[class~="float-target-zone"] {
+    display: flex;
+    flex: 0 0 9.6rem !important;
+    min-height: 0;
+    width: 100%;
+    padding-top: 0.3rem;
+    overflow: hidden;
+}
+
+[class*="gui_blocks-wrapper"] {
+    min-height: 0;
+    overflow: hidden;
+}
+
+[class*="gui_body-wrapper"] {
+    flex: 1 1 auto;
+}
+
+[class~="float-target-zone"] [class*="target-pane_target-pane"] {
+    width: 100% !important;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0 0.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 0 0 20px 20px;
+    background: rgba(250, 253, 255, 0.66);
+    box-shadow: 0 8px 18px -20px rgba(61, 110, 138, 0.28);
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_sprite-selector"] {
+    min-width: 0;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-info_sprite-info"] {
+    padding: 0.2rem 0.5rem 0.18rem !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(126, 172, 211, 0.16);
+}
+
+[class~="float-target-zone"] [class*="sprite-info_row-primary"] {
+    margin-bottom: 0.1rem !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-info_icon-wrapper"] {
+    display: none !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-info_sprite-input"] {
+    width: 7.2rem !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-info_sprite-info"] label,
+[class~="float-target-zone"] [class*="sprite-info_sprite-info"] span {
+    font-size: 0.66rem !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_scroll-wrapper"] {
+    height: calc(100% - 4.35rem) !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_items-wrapper"] {
+    flex-wrap: nowrap !important;
+    gap: 0.4rem;
+    padding: 0.2rem 0.45rem 0.3rem !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_sprite-wrapper"] {
+    flex: 0 0 4.8rem !important;
+    width: 4.8rem !important;
+    max-width: 4.8rem !important;
+    min-width: 4.8rem !important;
+    height: 4.8rem !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_sprite-selector-item"] {
+    width: 4.8rem !important;
+    height: 4.8rem !important;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(151, 188, 211, 0.38) !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.68) !important;
+    box-shadow: none !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_is-selected"] {
+    border-color: rgba(91, 190, 216, 0.8) !important;
+    background: rgba(239, 250, 254, 0.9) !important;
+    box-shadow: inset 0 0 0 1px rgba(134, 213, 231, 0.6) !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_sprite-image-outer"] {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_sprite-image"] {
+    max-width: 2.5rem !important;
+    max-height: 2.5rem !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_sprite-info"] {
+    padding: 0.08rem 0.2rem 0.16rem !important;
+    background: transparent !important;
+    color: #28596d !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector-item_sprite-name"] {
+    font-size: 0.6rem !important;
+    line-height: 1.25;
+    color: #28596d;
+}
+
+[class~="float-target-zone"] [class*="delete-button_delete-button"] {
+    opacity: 0;
+    transition: opacity 140ms ease;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_sprite-wrapper"]:hover [class*="delete-button_delete-button"] {
+    opacity: 1;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_add-button"],
+[class~="float-target-zone"] [class*="stage-selector_add-button"],
+[class~="float-target-zone"] [class*="action-menu_main-button"] {
+    width: 2.65rem !important;
+    height: 2.65rem !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.62) !important;
+    border: 1px solid rgba(151, 188, 211, 0.38) !important;
+    box-shadow: none !important;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_add-button"] img,
+[class~="float-target-zone"] [class*="stage-selector_add-button"] img,
+[class~="float-target-zone"] [class*="action-menu_main-button"] img {
+    display: none !important;
+}
+
+[class~="float-target-zone"] [class*="action-menu_main-button"] {
+    display: grid;
+    place-items: center;
+    line-height: 1;
+}
+
+[class~="float-target-zone"] [class*="action-menu_main-button"]::after {
+    content: '+';
+    color: #2e6f8a;
+    font-size: 0.56rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_sprite-selector"] [class*="action-menu_main-button"]::after {
+    content: '＋角色';
+}
+
+[class~="float-target-zone"] [class*="stage-selector-wrapper"] [class*="action-menu_main-button"]::after {
+    content: '＋背景';
+}
+
+[class~="float-target-zone"] [class*="sprite-selector_add-button"] {
+    right: 0.45rem !important;
+    bottom: 0.35rem !important;
+}
+
+[class~="float-target-zone"] [class*="stage-selector-wrapper"] {
+    flex: 0 0 5.2rem !important;
+}
+
+/* selected character gets the icy ring */
+[class~="float-target-zone"] [class*="sprite-selector_sprite-wrapper"] [class*="sprite-selector_sprite_"] {
+    border-radius: 14px;
+}
+[class*="blocklyBlockCanvas"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"],
+[class*="blocklyFlyout"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"] {
+    fill: #E85D75 !important;
+}
+
+/* function studio: the canvas turns pale rose, functions stay in their drawer */
+[class~="float-function-mode"] [class~="blocklyMainBackground"] {
+    fill: #fff2f4 !important;
+}
+
+[class~="float-function-mode"] [class~="blocklyGridPattern"] {
+    fill: rgba(212, 126, 143, 0.35) !important;
+}
+
+[class~="float-function-mode"] [class*="blocklyBlockCanvas"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"] {
+    fill: #E85D75 !important;
+}
+
+/* Category rail: Kitten-like glossy color discs with readable Chinese labels. */
+[class*="scratchCategoryMenuItem"] {
+    border-radius: 14px;
+    transition: background-color 150ms ease, transform 150ms ease;
+}
+
+[class*="scratchCategoryItemIcon"],
+[class*="scratchCategoryMenuItem"] img {
+    width: 26px !important;
+    height: 26px !important;
+    filter: none;
+    opacity: 0.96;
+    transition: transform 150ms ease, filter 150ms ease;
+}
+
+[class*="scratchCategoryMenuItem"]:hover [class*="scratchCategoryItemIcon"],
+[class*="scratchCategoryMenuItem"][class*="categorySelected"] [class*="scratchCategoryItemIcon"] {
+    filter: saturate(1.12) brightness(1.04);
+    transform: scale(1.06);
+}
+
+[class*="scratchCategoryMenuItemLabel"] {
+    color: #31536A !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+}
+
+/* selected category: a glass card with a cyan spine, not Scratch's blue slab */
+[class*="scratchCategoryMenuItem"][class*="categorySelected"] {
+    background: rgba(255, 255, 255, 0.76) !important;
+    box-shadow:
+        inset 3px 0 0 #00B8E6,
+        inset 0 0 0 1px rgba(255, 255, 255, 0.84),
+        0 6px 16px -14px rgba(20, 82, 120, 0.5);
+    border-radius: 14px;
+}
+
+[class*="scratchCategoryMenuItem"]:hover {
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 14px;
+}
+
+/* magnetic snap feedback: glow only, never touches block transforms */
+[class~="blocklyDraggable"][class~="float-snap"] {
+    animation: floatSnapGlow 190ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes floatSnapGlow {
+    0% { filter: drop-shadow(0 0 0 rgba(146, 214, 255, 0)); }
+    35% { filter: drop-shadow(0 0 7px rgba(146, 214, 255, 0.95)); }
+    100% { filter: drop-shadow(0 0 0 rgba(146, 214, 255, 0)); }
+}
+
+/* page bar / console entrance */
+[class*="float-pages_page-bar"] {
+    animation: floatSlideIn 420ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+[class*="float-console_console"] {
+    animation: floatSlideIn 520ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes floatSlideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* buttons get a light glass lift, no layout shift */
+[class*="menu-bar"] button,
+[class*="stage-header"] button {
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+[class*="menu-bar"] button:hover,
+[class*="stage-header"] button:hover {
+    box-shadow: 0 4px 12px -8px rgba(74, 138, 197, 0.55);
+}
+
+/* Optional deep-ice theme. Light remains the default. */
+body:has([class~="float-dark"]) {
+    --fl-line: rgba(90, 132, 166, 0.42);
+    background:
+        radial-gradient(1100px 640px at 12% -8%, #20364a 0%, rgba(32, 54, 74, 0) 62%),
+        radial-gradient(900px 620px at 96% 8%, #183143 0%, rgba(24, 49, 67, 0) 60%),
+        linear-gradient(158deg, #0d1923 0%, #132536 48%, #0a141c 100%);
+}
+
+[class~="float-dark"] [class*="gui_page-wrapper"] {
+    background:
+        radial-gradient(1000px 620px at 18% 10%, rgba(70, 118, 154, 0.22), rgba(70, 118, 154, 0) 70%),
+        linear-gradient(160deg, rgba(11, 24, 34, 0.94), rgba(17, 36, 51, 0.9));
+}
+
+[class~="float-dark"] [class*="menu-bar_menu-bar"] {
+    background-color: rgba(14, 27, 38, 0.8) !important;
+    background-image:
+        var(--fl-noise),
+        linear-gradient(180deg, rgba(42, 67, 88, 0.55), rgba(13, 26, 37, 0.82)) !important;
+    border-bottom-color: rgba(126, 184, 224, 0.22);
+    box-shadow:
+        0 8px 24px -16px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(183, 226, 255, 0.12);
+    color: #e7f4ff;
+}
+
+[class~="float-dark"] [class*="menu-bar_menu-bar"] input {
+    background: rgba(28, 49, 66, 0.7) !important;
+    border-color: rgba(126, 184, 224, 0.24) !important;
+    color: #e7f4ff !important;
+}
+
+[class~="float-dark"] [class*="gui_stage-and-target-wrapper"],
+[class~="float-dark"] [class*="target-pane_target-pane"],
+[class~="float-dark"] [class*="gui_editor-wrapper"],
+[class~="float-dark"] [class*="float-pages_"],
+[class~="float-dark"] [class*="float-console_"] {
+    background-color: rgba(16, 32, 44, 0.72) !important;
+    border-color: rgba(142, 196, 234, 0.22) !important;
+    color: #dceeff;
+}
+
+[class~="float-dark"] [class~="blocklyToolboxDiv"] {
+    background-color: rgba(14, 29, 40, 0.8) !important;
+    border-right-color: rgba(126, 184, 224, 0.2) !important;
+}
+
+[class~="float-dark"] [class~="blocklyFlyoutBackground"] {
+    fill: rgba(18, 36, 50, 0.9) !important;
+    fill-opacity: 0.82 !important;
+}
+
+[class~="float-dark"] [class~="blocklyMainBackground"] {
+    fill: #11222f !important;
+}
+
+[class~="float-dark"] [class*="scratchCategoryMenuItem"][class*="categorySelected"] {
+    background: linear-gradient(180deg, rgba(55, 100, 134, 0.8), rgba(29, 60, 84, 0.82)) !important;
+}
+
+[class~="float-dark"] [class*="scratchCategoryMenuItem"]:hover {
+    background: rgba(49, 86, 114, 0.55);
+}
+
+[class~="float-dark"] [class*="scratchCategoryMenuItemLabel"] {
+    color: #e7f4ff !important;
+}
+
+
+
+
+[class*="gui_editor-wrapper"] { order: 2 !important; }
+
+
+/* FloatLab replaces the Scratch menu bar with its own header. */
+[class*="gui_menu-bar-position"] {
+    display: none !important;
+}
+
+
+
+
+
