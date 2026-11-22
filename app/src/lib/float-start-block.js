@@ -15,8 +15,9 @@ const START_TYPES = [
     'control_start_as_clone'
 ];
 
-const FLOAT_START_BLUE = '#3F86FF';
+const FLOAT_START_BLUE = '#2F6FD0';
 const START_ARROW_ICON = '/blocks-media/floatlab/start-arrow.svg';
+const START_SPACER_ICON = '/blocks-media/floatlab/start-spacer.svg';
 const ARROW_SIZE = 30;
 
 /**
@@ -42,31 +43,16 @@ const addStartArrow = (ScratchBlocks, block) => {
 
 /**
  * Scratch's hats are a shallow dome with a square top-left. FloatLab starts are
- * flat, generously rounded squares: the top-left corner is rounded just like the
- * top-right, and no extra hat height is added. The 小方 field above supplies the
- * two eyes.
+ * a low, flat-topped cap with two chamfered shoulders: recognisable as an entry
+ * point, but not a Kitten-style blue capsule. The actual path lives in
+ * float-block-feel.js so every start type shares one silhouette.
  */
 const installStartGeometry = ScratchBlocks => {
     const BlockSvg = ScratchBlocks.BlockSvg;
     if (!BlockSvg || BlockSvg.__floatStartGeometry) return;
-    const originalRenderDrawTop = BlockSvg.prototype.renderDrawTop_;
-    const radius = BlockSvg.CORNER_RADIUS;
-    BlockSvg.prototype.renderDrawTop_ = function (steps, rightEdge) {
-        if (this.startHat_ && this.type !== 'procedures_definition' && this.type !== 'procedures_prototype') {
-            // Rounded top-left, then a completely flat top. The right renderer
-            // adds the matching rounded top-right corner.
-            steps.push(BlockSvg.TOP_LEFT_CORNER_START);
-            steps.push(BlockSvg.TOP_LEFT_CORNER);
-            steps.push('h', Math.max(0, 96 - radius));
-            this.width = rightEdge;
-            return;
-        }
-        return originalRenderDrawTop.call(this, steps, rightEdge);
-    };
-    // Keep the fallback path flat too, for any renderer path that bypasses the
-    // monkey-patched method above.
-    BlockSvg.START_HAT_PATH = 'l 96,0';
-    BlockSvg.START_HAT_HEIGHT = 0;
+    // Keep the flyout layout in sync with the cap that now rises above the body.
+    BlockSvg.START_HAT_HEIGHT = 3 * BlockSvg.GRID_UNIT;
+    BlockSvg.START_HAT_PATH = 'm 0,0 l 10,-12 h 76 l 10,12';
     BlockSvg.__floatStartGeometry = true;
 };
 
@@ -78,23 +64,31 @@ const applyStartBlockStyle = ScratchBlocks => {
         const definition = Blocks[type];
         if (!definition || !definition.init || definition.__floatStyled) return;
         if (type === 'event_whenflagclicked') {
-            // The first block is a normal rounded block with 小方 on it, not Scratch's
-            // green-flag hat. VM still sees the standard event_whenflagclicked opcode.
+            // The first block is a wide, low start banner: label on the left,
+            // a transparent spacer, then the launch glyph on the right. VM
+            // still sees the standard event_whenflagclicked opcode.
             definition.init = function () {
                 this.jsonInit({
                     id: 'event_whenflagclicked',
-                    message0: '当开始被点击 %1',
+                    message0: '开始 %1 %2',
                     args0: [{
                         type: 'field_image',
-                        src: START_ARROW_ICON,
-                        width: 32,
+                        src: START_SPACER_ICON,
+                        width: 48,
                         height: 32,
+                        alt: ''
+                    }, {
+                        type: 'field_image',
+                        src: START_ARROW_ICON,
+                        width: 30,
+                        height: 30,
                         alt: '开始'
                     }],
                     category: ScratchBlocks.Categories && ScratchBlocks.Categories.event,
                     extensions: ['colours_event', 'shape_statement']
                 });
                 this.__floatStart = true;
+                this.startHat_ = true;
                 this.setColour(FLOAT_START_BLUE);
             };
             definition.__floatStyled = true;

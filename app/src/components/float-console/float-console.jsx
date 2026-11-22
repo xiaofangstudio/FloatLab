@@ -2,7 +2,6 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 import React from 'react';
 
-import {runWorkspace, workspaceHasCopper} from '../../lib/float-copper-runner';
 import styles from './float-console.css';
 
 const MAX_LINES = 200;
@@ -88,19 +87,24 @@ class FloatConsole extends React.Component {
 
     runCopper (verbose) {
         const workspace = window.floatLabBlockly;
-        if (!workspace || !workspaceHasCopper(workspace)) {
-            if (verbose) this.append('当前工作区还没有可运行的积木。', 'warn');
+        const engine = window.floatLabEngine;
+        if (!engine) {
+            if (verbose) this.append('舞台引擎还没有准备好。', 'warn');
             return;
         }
-        runWorkspace(workspace).then(result => {
+        if (!workspace) {
+            if (verbose) this.append('当前工作区还没有积木。', 'warn');
+            return;
+        }
+        engine.run(workspace).then(result => {
             if (!result) return;
             if (verbose) {
-                this.append(`运行代码：\n${result.source}`, 'info');
+                this.append(`Copper 源码：\n${result.source}`, 'info');
             }
-            if (result.code === 0) {
-                this.append(result.output ? `运行输出：\n${result.output}` : '运行完成（没有输出）。', 'run');
+            if (result.ok) {
+                this.append('Copper VM 已加载，舞台开始运行。', 'run');
             } else {
-                this.append(`运行错误：${result.output}`, 'error');
+                this.append(`运行错误：${result.error}`, 'error');
             }
         }).catch(error => {
             this.append(`运行失败：${error.message || error}`, 'error');

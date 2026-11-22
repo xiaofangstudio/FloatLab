@@ -7,6 +7,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+    COPPER_FUNCTIONS,
+    COPPER_FUNCTION_GROUPS,
+    STDLIB_FUNCTION_GROUPS
+} from './copper-functions-data.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\//, '')), '..');
 const corePath = path.join(root, '..', 'Copper', 'language', 'catalog', 'core.json');
@@ -128,17 +133,59 @@ const CATEGORIES = [
         icon: 'operators',
         sources: ['pen'],
         prefix: 'float_stage'
-    },
-    {
-        id: 'event',
-        label: '事件',
-        color: '#FFD500',
-        secondary: '#CC9900',
-        icon: 'events',
-        sources: ['clone', 'event', 'network', 'ui'],
-        prefix: 'float_stage'
     }
 ];
+
+// One language, one category rail. Copper's function library is folded into
+// the ordinary game-building categories; there is deliberately no "Copper"
+// or "stdlib" category.
+const FUNCTION_CATEGORY_BY_GROUP = {
+    math: 'operators',
+    logic: 'operators',
+    text: 'operators',
+    text_methods: 'operators',
+    memory: 'operators',
+    convert: 'operators',
+    random: 'operators',
+    re: 'operators',
+    collection: 'operators',
+    list_methods: 'operators',
+    dict: 'operators',
+    dict_methods: 'operators',
+    data: 'operators',
+    json: 'operators',
+    system: 'sensing',
+    os: 'sensing',
+    net: 'sensing',
+    time: 'sensing',
+    ui: 'looks'
+};
+
+const FUNCTION_GROUP_ORDER = [
+    'math', 'logic', 'text', 'text_methods',
+    'collection', 'list_methods', 'dict', 'dict_methods',
+    'memory', 'convert', 'system', 'os', 'data', 'json', 'time',
+    'random', 'ui', 're', 'net'
+];
+const FUNCTION_GROUP_LABEL = {
+    ...Object.fromEntries(
+        [...COPPER_FUNCTION_GROUPS, ...STDLIB_FUNCTION_GROUPS].map(group => [group.id, group.label])
+    ),
+    // Group names describe what a child can do in the game, not which Copper
+    // namespace happens to implement it.
+    text_methods: '文本操作',
+    list_methods: '列表操作',
+    dict_methods: '字典操作',
+    system: '文件与系统',
+    os: '文件与环境',
+    data: '数据表',
+    json: '数据交换',
+    time: '日期与时间',
+    random: '随机数',
+    ui: '界面',
+    re: '文本匹配',
+    net: '网络'
+};
 
 const findSourceCategory = id => CATEGORIES.find(category => category.sources.includes(id));
 
@@ -192,11 +239,34 @@ for (const group of stage.groups) {
 const mathCategory = CATEGORIES.find(category => category.id === 'operators');
 const systemCategory = CATEGORIES.find(category => category.id === 'sensing');
 
-const binaryOps = ['+', '-', '*', '/', '%', '//', '**', '==', '!=', '===', '!==', '<', '>', '<=', '>=',
-    '<<', '>>', '&', '|', '^', '&&', '||'];
+const OPERATOR_SLUG = {
+    '+': 'add',
+    '-': 'sub',
+    '*': 'mul',
+    '/': 'div',
+    '%': 'mod',
+    '//': 'idiv',
+    '**': 'pow',
+    '==': 'eq',
+    '!=': 'ne',
+    '===': 'seq',
+    '!==': 'sne',
+    '<': 'lt',
+    '>': 'gt',
+    '<=': 'le',
+    '>=': 'ge',
+    '<<': 'shl',
+    '>>': 'shr',
+    '&': 'band',
+    '|': 'bor',
+    '^': 'bxor',
+    '&&': 'and',
+    '||': 'or'
+};
+const binaryOps = Object.keys(OPERATOR_SLUG);
 for (const op of binaryOps) {
     blocks.push({
-        type: `copper_op_${sanitize(op)}`,
+        type: `copper_op_${OPERATOR_SLUG[op]}`,
         message: `%1 ${op} %2`,
         params: [],
         inputs: ['A', 'B'],
@@ -219,8 +289,9 @@ blocks.push({
     ast: 'op_ternary'
 });
 for (const op of ['-', '+', '!', '~']) {
+    const slug = {'-': 'neg', '+': 'pos', '!': 'not', '~': 'bnot'}[op];
     blocks.push({
-        type: `copper_unary_${sanitize(op)}`,
+        type: `copper_unary_${slug}`,
         message: `${op} %1`,
         params: [],
         inputs: ['A'],
@@ -238,7 +309,7 @@ blocks.push({
     inputs: ['A'],
     body: false,
     reporter: true,
-    category: 'data',
+    category: 'operators',
     source: 'operator',
     ast: 'op_address'
 });
@@ -249,48 +320,42 @@ blocks.push({
     inputs: ['A'],
     body: false,
     reporter: true,
-    category: 'data',
+    category: 'operators',
     source: 'operator',
     ast: 'op_deref'
 });
+blocks.push({
+    type: 'copper_op_ptr_write',
+    message: '写指针 %1 = %2',
+    params: ['指针', '值'],
+    paramTypes: ['any', 'any'],
+    inputs: [],
+    body: false,
+    reporter: false,
+    category: 'operators',
+    source: 'operator',
+    ast: 'op_ptr_write'
+});
 
-const builtins = [
-    'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'log', 'exp', 'min', 'max', 'idiv',
-    'random', 'alloc', 'free', 'int', 'float', 'str', 'bool', 'type', 'len', 'range',
-    'dictallkey', 'dictallval',
-    'upper', 'lower', 'trim', 'split', 'indexof', 'substr'
-];
-for (const name of builtins) {
-    const arity = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'log', 'exp', 'int', 'float', 'str',
-        'bool', 'type', 'len', 'free', 'upper', 'lower', 'trim', 'dictallkey', 'dictallval'].includes(name) ? 1 :
-        ['atan2', 'min', 'max', 'idiv', 'random', 'alloc', 'range', 'split', 'indexof', 'substr'].includes(name) ? 2 : 2;
+// Every Copper function is a first-class reporter block. The generated
+// manifest is the single source of truth for names, arity, labels and shadows.
+for (const fn of COPPER_FUNCTIONS) {
+    const type = fn.type || `copper_builtin_${sanitize(fn.name)}`;
     blocks.push({
-        type: `copper_builtin_${sanitize(name)}`,
-        message: `${name}(${Array.from({length: arity}, (_, i) => `%${i + 1}`).join(', ')})`,
-        params: Array.from({length: arity}, (_, i) => `arg${i + 1}`),
+        type,
+        message: fn.label,
+        uiMessage: fn.label,
+        params: fn.params,
+        paramTypes: fn.paramTypes,
         body: false,
         reporter: true,
-        category: 'operators',
-        source: 'builtin',
-        ast: name
+        category: FUNCTION_CATEGORY_BY_GROUP[fn.group] || 'operators',
+        group: fn.group,
+        source: 'function',
+        ast: fn.method ? `${fn.method}_${fn.name}` : fn.name,
+        call: fn.call,
+        method: fn.method || null
     });
-}
-
-const methodOwners = core.expressions && core.expressions.methods ? core.expressions.methods : {};
-for (const [owner, methods] of Object.entries(methodOwners)) {
-    for (const method of methods) {
-        blocks.push({
-            type: `copper_method_${sanitize(owner)}_${sanitize(method)}`,
-            message: `%1 . ${method}()`,
-            params: [],
-            inputs: ['RECEIVER'],
-            body: false,
-            reporter: true,
-            category: 'data',
-            source: 'method',
-            ast: `${owner}_${method}`
-        });
-    }
 }
 
 const escapeXml = value => String(value)
@@ -306,7 +371,18 @@ const shadowFor = (block, index) => {
     if (block.type === 'copper_core_for_range' && index === 1) {
         return `<value name="${inputName}"><shadow type="math_number"><field name="NUM">10</field></shadow></value>`;
     }
-    const textLike = name && (/名称|类名|父类|方法名|字段|变量名|键|文本|问题|列表|字典|name/.test(name) || name === 'i');
+    const paramType = block.paramTypes ? block.paramTypes[index] : null;
+    if (paramType === 'boolean') {
+        return `<value name="${inputName}"><shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow></value>`;
+    }
+    if (paramType === 'text' || paramType === 'any' || paramType === 'list' ||
+        paramType === 'dict' || paramType === 'function') {
+        const text = paramType === 'list' ? '列表' :
+            paramType === 'dict' ? '字典' :
+                paramType === 'function' ? '函数' : (name || '文本');
+        return `<value name="${inputName}"><shadow type="text"><field name="TEXT">${escapeXml(text)}</field></shadow></value>`;
+    }
+    const textLike = name && (/名称|类名|父类|方法名|字段|变量名|键|文本|问题|列表|字典|name|组名|路径|文件|文件夹|消息|广播/.test(name) || name === 'i');
     const firstIdentifier = index === 0 && /for_range|for_to|for_in|var_decl|var_assign|var_compound|var_inc|var_dec/.test(block.ast || '');
     if (name && /条件/.test(name)) {
         return `<value name="${inputName}"><shadow type="logic_boolean"><field name="BOOL">TRUE</field></shadow></value>`;
@@ -360,7 +436,10 @@ const UI_MESSAGES = {
     copper_core_func_def: '定义函数 %1(%2 = %3)',
     copper_core_try: '尝试',
     copper_core_throw: '抛出 %1',
-    copper_core_multi_return: '返回 %1, %2'
+    copper_core_multi_return: '返回 %1, %2',
+    copper_op_address: '取地址 %1',
+    copper_op_deref: '解引用 %1',
+    copper_op_ptr_write: '写指针 %1 = %2'
 };
 
 // These advanced forms are kept for projects that already contain them, but
@@ -550,7 +629,6 @@ const HIDDEN_FROM_TOOLBOX = new Set([
     'copper_core_destructure',
     'copper_core_unknown',
     'copper_core_self',
-    'copper_op_address',
     // The standard Scratch start category already owns these events. Keep the
     // opcodes for old projects, but do not show duplicate hats in the palette.
     'float_stage_click_flag',
@@ -579,26 +657,176 @@ const HIDDEN_FROM_TOOLBOX = new Set([
     'copper_method_dict_get',
     'copper_method_dict_set'
 ]);
+// Stage extensions are authored in stage.json, but their block names must be
+// hand-written: the raw Copper syntax is for script authors, not children.
+const STAGE_UI = {
+    clear: '清空舞台',
+    move: '移动 %1，%2',
+    jump: '跳跃',
+    rotright: '右转 %1 度',
+    rotleft: '左转 %1 度',
+    dir: '面向 %1 度',
+    gotoxy: '移到横向 %1 纵向 %2',
+    setx: '将横向设为 %1',
+    sety: '将纵向设为 %1',
+    addx: '将横向增加 %1',
+    addy: '将纵向增加 %1',
+    show: '显示',
+    hide: '隐藏',
+    setsizepct: '大小设为 %1%',
+    addsizepct: '大小增加 %1%',
+    setbrightness: '亮度设为 %1',
+    setcolor: '颜色设为 %1',
+    addcolor: '颜色增加 %1',
+    setalpha: '透明度设为 %1',
+    switchcost: '换成造型 %1',
+    nextcost: '下一个造型',
+    prevcost: '上一个造型',
+    costnum: '造型编号 %1',
+    dirsprite: '面向角色 %1',
+    flipx: '水平翻转 %1',
+    flipy: '垂直翻转 %1',
+    setflipx: '水平翻转',
+    setflipy: '垂直翻转',
+    flip_mode: '翻转模式 %1',
+    pendown: '落笔',
+    penup: '抬笔',
+    clearpen: '清空画笔',
+    pencolor: '画笔颜色设为 %1',
+    pensize: '画笔粗细设为 %1',
+    stamp: '图章',
+    mouse_x: '鼠标横向',
+    mouse_y: '鼠标纵向',
+    sprite_x: '角色横向',
+    sprite_y: '角色纵向',
+    mouse_hit: '鼠标碰到 %1',
+    mouse_dist: '鼠标到 %1 的距离',
+    mouse_down: '鼠标按下',
+    mouse_down_on: '鼠标在 %1 上按下',
+    mouse_down_sprite: '鼠标按下角色 %1',
+    edgehit: '碰到边缘',
+    hit_sprite: '碰到角色 %1',
+    hit_color: '碰到颜色 %1',
+    hit_colors: '碰到颜色 %1 到 %2',
+    clone: '克隆自己',
+    clone_del_all: '删除所有克隆体',
+    on_clone: '当作为克隆体启动时',
+    clone_limit: '克隆体上限 %1',
+    click_flag: '开始',
+    click_sprite: '当角色被点击',
+    click_pause: '当暂停时',
+    click_stop: '当停止时',
+    click_key: '当按下 %1 键',
+    on_code_change: '当 %1 代码改变',
+    time_trigger: '当计时器 %1',
+    var_trigger: '当变量 %1 改变',
+    sendbc: '发送广播 %1',
+    sendbc_wait: '发送广播 %1 并等待',
+    onbc: '当接收到广播 %1',
+    var_display: '显示变量 %1'
+};
+
+const STAGE_REPORTERS = new Set([
+    'mouse_x', 'mouse_y', 'sprite_x', 'sprite_y', 'costnum', 'time_read',
+    'mouse_hit', 'mouse_dist', 'mouse_down', 'mouse_down_on', 'mouse_down_sprite',
+    'edgehit', 'hit_sprite', 'hit_color', 'hit_colors'
+]);
+
+const STAGE_BOOLEANS = new Set([
+    'mouse_hit', 'mouse_down', 'mouse_down_on', 'mouse_down_sprite',
+    'edgehit', 'hit_sprite', 'hit_color', 'hit_colors'
+]);
+
+// Only blocks that genuinely add something beyond the classic Scratch palette
+// are appended. The rest stays available for old projects but is not shown twice.
+const PALETTE_WHITELIST = new Set([
+    'copper_core_break',
+    'copper_core_continue',
+    'copper_core_try',
+    'copper_core_throw',
+    'copper_core_print',
+    'copper_core_comment',
+    'copper_core_group_start',
+    'copper_core_time_read',
+    'copper_core_time_res',
+    'copper_core_import_file',
+    'copper_core_import_folder',
+    'copper_core_mouse_down_on',
+    'copper_core_mouse_down_sprite',
+    'copper_op_address',
+    'copper_op_deref',
+    'copper_op_ptr_write'
+]);
+
 blocks.forEach(block => {
+    if (block.source === 'function') return;
     if (UI_MESSAGES[block.type]) block.uiMessage = UI_MESSAGES[block.type];
+    if (STAGE_UI[block.ast]) block.uiMessage = STAGE_UI[block.ast];
+    if (STAGE_REPORTERS.has(block.ast)) {
+        block.reporter = true;
+        block.hat = false;
+        block.body = false;
+    }
+    if (STAGE_BOOLEANS.has(block.ast)) block.boolean = true;
 });
 
+
+const blockXmlFor = block => {
+    const uiMessage = block.uiMessage || block.message;
+    const params = block.params || [];
+    const inputs = block.inputs || [];
+    // Keyword-only constructs ("forever") should not grow a meaningless value slot.
+    const visibleParams = uiMessage === block.message ? params :
+        params.filter((_, index) => uiMessage.includes(`%${index + 1}`));
+    const values = (visibleParams.length ? visibleParams : inputs).map((_, index) => shadowFor(block, index)).join('');
+    return values ?
+        `        <block type="${block.type}">${values}</block>` :
+        `        <block type="${block.type}"></block>`;
+};
+
+const functionContentFor = categoryId => {
+    const parts = [];
+    for (const group of FUNCTION_GROUP_ORDER) {
+        const items = blocks
+            .filter(block => block.source === 'function' &&
+                block.category === categoryId && block.group === group)
+            .filter((block, index, list) => list.findIndex(other => other.type === block.type) === index);
+        if (!items.length) continue;
+        parts.push(`        <label text="${escapeXml(FUNCTION_GROUP_LABEL[group] || group)}"/>`);
+        parts.push(...items.map(blockXmlFor));
+        parts.push('        <sep gap="18"/>');
+    }
+    return parts.join('\n');
+};
+
+const POINTER_TYPES = new Set(['copper_op_address', 'copper_op_deref', 'copper_op_ptr_write']);
+const pointerContentFor = categoryId => {
+    if (categoryId !== 'operators') return '';
+    const items = blocks
+        .filter(block => block.category === 'operators' && POINTER_TYPES.has(block.type))
+        .filter((block, index, list) => list.findIndex(other => other.type === block.type) === index);
+    if (!items.length) return '';
+    return [
+        '        <label text="指针"/>',
+        ...items.map(blockXmlFor),
+        '        <sep gap="18"/>'
+    ].join('\n');
+};
+
 const categoryXmlParts = CATEGORIES.map(category => {
-    const categoryBlocks = blocks.filter(block => block.category === category.id && !HIDDEN_FROM_TOOLBOX.has(block.type));
-    const blockXml = categoryBlocks.map(block => {
-        const uiMessage = block.uiMessage || block.message;
-        const params = block.params || [];
-        const inputs = block.inputs || [];
-        // Keyword-only constructs ("forever") should not grow a meaningless value slot.
-        const visibleParams = uiMessage === block.message ? params :
-            params.filter((_, index) => uiMessage.includes(`%${index + 1}`));
-        const values = (visibleParams.length ? visibleParams : inputs).map((_, index) => shadowFor(block, index)).join('');
-        return values ?
-            `        <block type="${block.type}">${values}</block>` :
-            `        <block type="${block.type}"></block>`;
-    }).join('\n');
+    const categoryBlocks = blocks.filter(block => block.category === category.id &&
+        block.source !== 'function' &&
+        !POINTER_TYPES.has(block.type) &&
+        PALETTE_WHITELIST.has(block.type) &&
+        !HIDDEN_FROM_TOOLBOX.has(block.type))
+        .filter((block, index, list) => list.findIndex(other => other.type === block.type) === index);
+    const content = [
+        categoryBlocks.map(blockXmlFor).join('\n'),
+        functionContentFor(category.id),
+        pointerContentFor(category.id)
+    ].filter(Boolean).join('\n');
     return `    <category name="${escapeXml(category.label)}" id="${category.id}" colour="${category.color}" secondaryColour="${category.secondary}" iconURI="/blocks-media/floatlab/${category.icon}.svg">
-${blockXml}
+${content}
         <sep gap="36"/>
     </category>`;
 });
@@ -621,13 +849,18 @@ const COPPER_BLOCKS = ${JSON.stringify(blocks.map(block => ({
     message: block.message,
     uiMessage: block.uiMessage,
     params: block.params || [],
+    paramTypes: block.paramTypes || [],
     inputs: block.inputs || [],
     body: block.body,
     reporter: block.reporter,
+    boolean: Boolean(block.boolean),
     hat: block.hat,
     category: block.category,
+    group: block.group,
     source: block.source,
-    ast: block.ast
+    ast: block.ast,
+    call: block.call,
+    method: block.method || null
 })), null, 4)};
 
 const COPPER_TOOLBOX_XML = ${JSON.stringify(categoryXml)};
@@ -669,14 +902,14 @@ const defineCopperBlocks = ScratchBlocks => {
                     args0: args
                 });
                 this.setColour(colorById[spec.category] || '#5AB0FF');
-                if (spec.body) {
+                if (spec.body && !spec.hat) {
                     this.appendStatementInput('SUBSTACK');
                 }
                 if (spec.hat) {
                     this.setPreviousStatement(false);
                     this.setNextStatement(true);
                 } else if (spec.reporter) {
-                    this.setOutput(true);
+                    this.setOutput(true, spec.boolean ? 'Boolean' : null);
                 } else {
                     this.setPreviousStatement(true);
                     this.setNextStatement(true);

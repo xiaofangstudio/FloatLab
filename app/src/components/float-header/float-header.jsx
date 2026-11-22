@@ -36,7 +36,7 @@ const FloatHeader = props => {
             const url = URL.createObjectURL(content);
             const link = document.createElement('a');
             link.href = url;
-            link.download = 'FloatLab作品.sb3';
+            link.download = 'FloatLab作品.floatlab';
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -80,9 +80,15 @@ const FloatHeader = props => {
                 <button
                     className={styles.ghost}
                     type="button"
-                    onClick={() => vm && vm.greenFlag()}
+                    onClick={() => {
+                        if (window.floatLabEngine && window.floatLabBlockly) {
+                            window.floatLabEngine.run(window.floatLabBlockly);
+                        } else if (vm) {
+                            vm.greenFlag();
+                        }
+                    }}
                 >
-                    试跑
+                    运行
                 </button>
                 <button
                     className={styles.primary}
@@ -109,7 +115,7 @@ const FloatHeader = props => {
                 </button>
                 <input
                     ref={inputRef}
-                    accept=".sb3,.sb2,.json"
+                    accept=".floatlab,.json"
                     className={styles.fileInput}
                     type="file"
                     onChange={load}

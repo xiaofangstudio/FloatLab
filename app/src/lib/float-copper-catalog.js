@@ -55,13 +55,6 @@ const COPPER_CATEGORIES = [
         "color": "#0FBD8C",
         "secondary": "#0B8E69",
         "icon": "operators"
-    },
-    {
-        "id": "event",
-        "label": "事件",
-        "color": "#FFD500",
-        "secondary": "#CC9900",
-        "icon": "events"
     }
 ];
 
@@ -74,13 +67,16 @@ const COPPER_BLOCKS = [
             "i",
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "for_range"
+        "ast": "for_range",
+        "method": null
     },
     {
         "type": "copper_core_for_to",
@@ -89,13 +85,16 @@ const COPPER_BLOCKS = [
         "params": [
             "i"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "for_to"
+        "ast": "for_to",
+        "method": null
     },
     {
         "type": "copper_core_for_in",
@@ -105,13 +104,16 @@ const COPPER_BLOCKS = [
             "x",
             "列表"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "for_in"
+        "ast": "for_in",
+        "method": null
     },
     {
         "type": "copper_core_main_loop",
@@ -120,13 +122,16 @@ const COPPER_BLOCKS = [
         "params": [
             "forever"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "main_loop"
+        "ast": "main_loop",
+        "method": null
     },
     {
         "type": "copper_core_if_block",
@@ -135,13 +140,16 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "if_block"
+        "ast": "if_block",
+        "method": null
     },
     {
         "type": "copper_core_elif_block",
@@ -150,26 +158,32 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "elif_block"
+        "ast": "elif_block",
+        "method": null
     },
     {
         "type": "copper_core_else",
         "message": "else",
         "uiMessage": "否则",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "else"
+        "ast": "else",
+        "method": null
     },
     {
         "type": "copper_core_if_elif_else",
@@ -178,13 +192,16 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "if_elif_else"
+        "ast": "if_elif_else",
+        "method": null
     },
     {
         "type": "copper_core_while_block",
@@ -193,26 +210,32 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "while_block"
+        "ast": "while_block",
+        "method": null
     },
     {
         "type": "copper_core_break",
         "message": "break",
         "uiMessage": "跳出循环",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "break"
+        "ast": "break",
+        "method": null
     },
     {
         "type": "copper_core_continue",
@@ -221,13 +244,16 @@ const COPPER_BLOCKS = [
         "params": [
             "balo"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "continue"
+        "ast": "continue",
+        "method": null
     },
     {
         "type": "copper_core_wait_to",
@@ -236,13 +262,16 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "wait_to"
+        "ast": "wait_to",
+        "method": null
     },
     {
         "type": "copper_core_if_out",
@@ -251,39 +280,48 @@ const COPPER_BLOCKS = [
         "params": [
             "条件"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "if_out"
+        "ast": "if_out",
+        "method": null
     },
     {
         "type": "copper_core_wait",
         "message": "wait 0.5",
         "uiMessage": "等待 0.5 秒",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "wait"
+        "ast": "wait",
+        "method": null
     },
     {
         "type": "copper_core_stop",
         "message": "stop",
         "uiMessage": "停止",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "stop"
+        "ast": "stop",
+        "method": null
     },
     {
         "type": "copper_core_return",
@@ -292,13 +330,16 @@ const COPPER_BLOCKS = [
         "params": [
             "表达式"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "return"
+        "ast": "return",
+        "method": null
     },
     {
         "type": "copper_core_var_decl",
@@ -308,13 +349,16 @@ const COPPER_BLOCKS = [
             "name",
             "表达式"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "var_decl"
+        "ast": "var_decl",
+        "method": null
     },
     {
         "type": "copper_core_var_assign",
@@ -324,13 +368,16 @@ const COPPER_BLOCKS = [
             "name",
             "表达式"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "var_assign"
+        "ast": "var_assign",
+        "method": null
     },
     {
         "type": "copper_core_var_compound",
@@ -339,13 +386,16 @@ const COPPER_BLOCKS = [
             "name",
             "表达式"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "var_compound"
+        "ast": "var_compound",
+        "method": null
     },
     {
         "type": "copper_core_var_inc",
@@ -354,13 +404,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "var_inc"
+        "ast": "var_inc",
+        "method": null
     },
     {
         "type": "copper_core_var_dec",
@@ -369,13 +422,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "var_dec"
+        "ast": "var_dec",
+        "method": null
     },
     {
         "type": "copper_core_deref",
@@ -385,13 +441,16 @@ const COPPER_BLOCKS = [
             "值",
             "通过指针写回"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "deref"
+        "ast": "deref",
+        "method": null
     },
     {
         "type": "copper_core_func_def",
@@ -402,26 +461,32 @@ const COPPER_BLOCKS = [
             "b",
             "默认值"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "func_def"
+        "ast": "func_def",
+        "method": null
     },
     {
         "type": "copper_core_func_call",
         "message": "name()",
         "uiMessage": "调用函数",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "func_call"
+        "ast": "func_call",
+        "method": null
     },
     {
         "type": "copper_core_class_def",
@@ -430,13 +495,16 @@ const COPPER_BLOCKS = [
         "params": [
             "名称"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "class_def"
+        "ast": "class_def",
+        "method": null
     },
     {
         "type": "copper_core_field_decl",
@@ -445,13 +513,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "field_decl"
+        "ast": "field_decl",
+        "method": null
     },
     {
         "type": "copper_core_method_def",
@@ -460,13 +531,16 @@ const COPPER_BLOCKS = [
         "params": [
             "参数"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "method_def"
+        "ast": "method_def",
+        "method": null
     },
     {
         "type": "copper_core_new",
@@ -475,13 +549,16 @@ const COPPER_BLOCKS = [
         "params": [
             "参数"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "new"
+        "ast": "new",
+        "method": null
     },
     {
         "type": "copper_core_self",
@@ -491,13 +568,16 @@ const COPPER_BLOCKS = [
             "字段",
             "裸名字段"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "self"
+        "ast": "self",
+        "method": null
     },
     {
         "type": "copper_core_member_access",
@@ -506,13 +586,16 @@ const COPPER_BLOCKS = [
         "params": [
             "字段"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "member_access"
+        "ast": "member_access",
+        "method": null
     },
     {
         "type": "copper_core_member_assign",
@@ -522,13 +605,16 @@ const COPPER_BLOCKS = [
             "字段",
             "值"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "member_assign"
+        "ast": "member_assign",
+        "method": null
     },
     {
         "type": "copper_core_print",
@@ -537,13 +623,16 @@ const COPPER_BLOCKS = [
         "params": [
             "文本"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "print"
+        "ast": "print",
+        "method": null
     },
     {
         "type": "copper_core_ask",
@@ -552,52 +641,64 @@ const COPPER_BLOCKS = [
         "params": [
             "问题"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "ask"
+        "ast": "ask",
+        "method": null
     },
     {
         "type": "copper_core_ans",
         "message": "ans",
         "uiMessage": "回答",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "ans"
+        "ast": "ans",
+        "method": null
     },
     {
         "type": "copper_core_time_read",
         "message": "time read",
         "uiMessage": "读取计时器",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "time_read"
+        "ast": "time_read",
+        "method": null
     },
     {
         "type": "copper_core_time_res",
         "message": "time reset",
         "uiMessage": "重置计时器",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "time_res"
+        "ast": "time_res",
+        "method": null
     },
     {
         "type": "copper_core_import_file",
@@ -606,13 +707,16 @@ const COPPER_BLOCKS = [
         "params": [
             "file.ext"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "import_file"
+        "ast": "import_file",
+        "method": null
     },
     {
         "type": "copper_core_import_folder",
@@ -621,13 +725,16 @@ const COPPER_BLOCKS = [
         "params": [
             "folder"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "import_folder"
+        "ast": "import_folder",
+        "method": null
     },
     {
         "type": "copper_core_list_new",
@@ -636,13 +743,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_new"
+        "ast": "list_new",
+        "method": null
     },
     {
         "type": "copper_core_list_add",
@@ -652,13 +762,16 @@ const COPPER_BLOCKS = [
             "值",
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_add"
+        "ast": "list_add",
+        "method": null
     },
     {
         "type": "copper_core_list_del",
@@ -668,13 +781,16 @@ const COPPER_BLOCKS = [
             "name",
             "下标"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_del"
+        "ast": "list_del",
+        "method": null
     },
     {
         "type": "copper_core_list_insert",
@@ -685,13 +801,16 @@ const COPPER_BLOCKS = [
             "name",
             "下标"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_insert"
+        "ast": "list_insert",
+        "method": null
     },
     {
         "type": "copper_core_list_rep",
@@ -702,13 +821,16 @@ const COPPER_BLOCKS = [
             "下标",
             "值"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_rep"
+        "ast": "list_rep",
+        "method": null
     },
     {
         "type": "copper_core_list_read",
@@ -718,13 +840,16 @@ const COPPER_BLOCKS = [
             "name",
             "下标"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_read"
+        "ast": "list_read",
+        "method": null
     },
     {
         "type": "copper_core_list_len",
@@ -733,13 +858,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_len"
+        "ast": "list_len",
+        "method": null
     },
     {
         "type": "copper_core_list_in",
@@ -749,13 +877,16 @@ const COPPER_BLOCKS = [
             "值",
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "list_in"
+        "ast": "list_in",
+        "method": null
     },
     {
         "type": "copper_core_dict_new",
@@ -764,13 +895,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_new"
+        "ast": "dict_new",
+        "method": null
     },
     {
         "type": "copper_core_dict_set",
@@ -781,13 +915,16 @@ const COPPER_BLOCKS = [
             "键",
             "值"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_set"
+        "ast": "dict_set",
+        "method": null
     },
     {
         "type": "copper_core_dict_read",
@@ -797,13 +934,16 @@ const COPPER_BLOCKS = [
             "name",
             "键"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_read"
+        "ast": "dict_read",
+        "method": null
     },
     {
         "type": "copper_core_dict_del",
@@ -813,13 +953,16 @@ const COPPER_BLOCKS = [
             "name",
             "键"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_del"
+        "ast": "dict_del",
+        "method": null
     },
     {
         "type": "copper_core_dict_allkey",
@@ -828,13 +971,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_allkey"
+        "ast": "dict_allkey",
+        "method": null
     },
     {
         "type": "copper_core_dict_allval",
@@ -843,13 +989,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_allval"
+        "ast": "dict_allval",
+        "method": null
     },
     {
         "type": "copper_core_dict_in",
@@ -859,13 +1008,16 @@ const COPPER_BLOCKS = [
             "name",
             "键"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "dict_in"
+        "ast": "dict_in",
+        "method": null
     },
     {
         "type": "copper_core_math_add",
@@ -875,13 +1027,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_add"
+        "ast": "math_add",
+        "method": null
     },
     {
         "type": "copper_core_math_sub",
@@ -891,13 +1046,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_sub"
+        "ast": "math_sub",
+        "method": null
     },
     {
         "type": "copper_core_math_mul",
@@ -907,13 +1065,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_mul"
+        "ast": "math_mul",
+        "method": null
     },
     {
         "type": "copper_core_math_div",
@@ -923,13 +1084,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_div"
+        "ast": "math_div",
+        "method": null
     },
     {
         "type": "copper_core_math_mod",
@@ -939,13 +1103,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_mod"
+        "ast": "math_mod",
+        "method": null
     },
     {
         "type": "copper_core_math_pow",
@@ -955,13 +1122,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_pow"
+        "ast": "math_pow",
+        "method": null
     },
     {
         "type": "copper_core_math_rand",
@@ -971,13 +1141,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_rand"
+        "ast": "math_rand",
+        "method": null
     },
     {
         "type": "copper_core_math_sqrt",
@@ -986,13 +1159,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_sqrt"
+        "ast": "math_sqrt",
+        "method": null
     },
     {
         "type": "copper_core_math_abs",
@@ -1001,13 +1177,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_abs"
+        "ast": "math_abs",
+        "method": null
     },
     {
         "type": "copper_core_math_floor",
@@ -1016,13 +1195,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_floor"
+        "ast": "math_floor",
+        "method": null
     },
     {
         "type": "copper_core_math_ceil",
@@ -1031,13 +1213,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_ceil"
+        "ast": "math_ceil",
+        "method": null
     },
     {
         "type": "copper_core_math_round",
@@ -1046,13 +1231,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "math_round"
+        "ast": "math_round",
+        "method": null
     },
     {
         "type": "copper_core_cmp_lt",
@@ -1062,13 +1250,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "cmp_lt"
+        "ast": "cmp_lt",
+        "method": null
     },
     {
         "type": "copper_core_cmp_eq",
@@ -1078,13 +1269,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "cmp_eq"
+        "ast": "cmp_eq",
+        "method": null
     },
     {
         "type": "copper_core_cmp_gt",
@@ -1094,13 +1288,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "cmp_gt"
+        "ast": "cmp_gt",
+        "method": null
     },
     {
         "type": "copper_core_logic_and",
@@ -1110,13 +1307,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "logic_and"
+        "ast": "logic_and",
+        "method": null
     },
     {
         "type": "copper_core_logic_or",
@@ -1126,13 +1326,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "logic_or"
+        "ast": "logic_or",
+        "method": null
     },
     {
         "type": "copper_core_logic_not",
@@ -1141,13 +1344,16 @@ const COPPER_BLOCKS = [
         "params": [
             "a"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "logic_not"
+        "ast": "logic_not",
+        "method": null
     },
     {
         "type": "copper_core_str_join",
@@ -1157,13 +1363,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "str_join"
+        "ast": "str_join",
+        "method": null
     },
     {
         "type": "copper_core_str_char",
@@ -1173,13 +1382,16 @@ const COPPER_BLOCKS = [
             "s",
             "i"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "str_char"
+        "ast": "str_char",
+        "method": null
     },
     {
         "type": "copper_core_str_len",
@@ -1188,13 +1400,16 @@ const COPPER_BLOCKS = [
         "params": [
             "s"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "str_len"
+        "ast": "str_len",
+        "method": null
     },
     {
         "type": "copper_core_str_contain",
@@ -1204,13 +1419,16 @@ const COPPER_BLOCKS = [
             "s",
             "sub"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "operators",
         "source": "core",
-        "ast": "str_contain"
+        "ast": "str_contain",
+        "method": null
     },
     {
         "type": "copper_core_comment",
@@ -1219,13 +1437,16 @@ const COPPER_BLOCKS = [
         "params": [
             "文本"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "comment"
+        "ast": "comment",
+        "method": null
     },
     {
         "type": "copper_core_comment",
@@ -1236,13 +1457,16 @@ const COPPER_BLOCKS = [
             "顶格开块",
             "可跨行"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "comment"
+        "ast": "comment",
+        "method": null
     },
     {
         "type": "copper_core_group_start",
@@ -1251,13 +1475,16 @@ const COPPER_BLOCKS = [
         "params": [
             "组名"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "group_start"
+        "ast": "group_start",
+        "method": null
     },
     {
         "type": "copper_core_unknown",
@@ -1265,26 +1492,32 @@ const COPPER_BLOCKS = [
         "params": [
             "任意未识别文本"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "core",
-        "ast": "unknown"
+        "ast": "unknown",
+        "method": null
     },
     {
         "type": "copper_core_try",
         "message": "try",
         "uiMessage": "尝试",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": true,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "try"
+        "ast": "try",
+        "method": null
     },
     {
         "type": "copper_core_throw",
@@ -1293,13 +1526,16 @@ const COPPER_BLOCKS = [
         "params": [
             "值"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "control",
         "source": "core",
-        "ast": "throw"
+        "ast": "throw",
+        "method": null
     },
     {
         "type": "copper_core_destructure",
@@ -1309,13 +1545,16 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "data",
         "source": "core",
-        "ast": "destructure"
+        "ast": "destructure",
+        "method": null
     },
     {
         "type": "copper_core_multi_return",
@@ -1325,26 +1564,32 @@ const COPPER_BLOCKS = [
             "a",
             "b"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "procedures",
         "source": "core",
-        "ast": "multi_return"
+        "ast": "multi_return",
+        "method": null
     },
     {
         "type": "float_stage_clear",
         "message": "clear()",
         "uiMessage": "清空舞台",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "clear"
+        "ast": "clear",
+        "method": null
     },
     {
         "type": "float_stage_move",
@@ -1354,26 +1599,32 @@ const COPPER_BLOCKS = [
             "n",
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "move"
+        "ast": "move",
+        "method": null
     },
     {
         "type": "float_stage_jump",
         "message": "jump()",
         "uiMessage": "跳跃",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "jump"
+        "ast": "jump",
+        "method": null
     },
     {
         "type": "float_stage_rotright",
@@ -1382,13 +1633,16 @@ const COPPER_BLOCKS = [
         "params": [
             "deg"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "rotright"
+        "ast": "rotright",
+        "method": null
     },
     {
         "type": "float_stage_rotleft",
@@ -1397,13 +1651,16 @@ const COPPER_BLOCKS = [
         "params": [
             "deg"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "rotleft"
+        "ast": "rotleft",
+        "method": null
     },
     {
         "type": "float_stage_dir",
@@ -1412,13 +1669,16 @@ const COPPER_BLOCKS = [
         "params": [
             "deg"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "dir"
+        "ast": "dir",
+        "method": null
     },
     {
         "type": "float_stage_gotoxy",
@@ -1428,13 +1688,16 @@ const COPPER_BLOCKS = [
             "x",
             "y"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "gotoxy"
+        "ast": "gotoxy",
+        "method": null
     },
     {
         "type": "float_stage_setx",
@@ -1443,13 +1706,16 @@ const COPPER_BLOCKS = [
         "params": [
             "x"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "setx"
+        "ast": "setx",
+        "method": null
     },
     {
         "type": "float_stage_sety",
@@ -1458,13 +1724,16 @@ const COPPER_BLOCKS = [
         "params": [
             "y"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "sety"
+        "ast": "sety",
+        "method": null
     },
     {
         "type": "float_stage_addx",
@@ -1473,13 +1742,16 @@ const COPPER_BLOCKS = [
         "params": [
             "dx"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "addx"
+        "ast": "addx",
+        "method": null
     },
     {
         "type": "float_stage_addy",
@@ -1488,39 +1760,48 @@ const COPPER_BLOCKS = [
         "params": [
             "dy"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "motion",
         "source": "stage",
-        "ast": "addy"
+        "ast": "addy",
+        "method": null
     },
     {
         "type": "float_stage_show",
         "message": "show() / show",
         "uiMessage": "显示",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "show"
+        "ast": "show",
+        "method": null
     },
     {
         "type": "float_stage_hide",
         "message": "hide() / hide",
         "uiMessage": "隐藏",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "hide"
+        "ast": "hide",
+        "method": null
     },
     {
         "type": "float_stage_setsizepct",
@@ -1529,13 +1810,16 @@ const COPPER_BLOCKS = [
         "params": [
             "pct"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setsizepct"
+        "ast": "setsizepct",
+        "method": null
     },
     {
         "type": "float_stage_addsizepct",
@@ -1544,13 +1828,16 @@ const COPPER_BLOCKS = [
         "params": [
             "pct"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "addsizepct"
+        "ast": "addsizepct",
+        "method": null
     },
     {
         "type": "float_stage_setbrightness",
@@ -1559,13 +1846,16 @@ const COPPER_BLOCKS = [
         "params": [
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setbrightness"
+        "ast": "setbrightness",
+        "method": null
     },
     {
         "type": "float_stage_setcolor",
@@ -1574,13 +1864,16 @@ const COPPER_BLOCKS = [
         "params": [
             "#rrggbb"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setcolor"
+        "ast": "setcolor",
+        "method": null
     },
     {
         "type": "float_stage_addcolor",
@@ -1589,13 +1882,16 @@ const COPPER_BLOCKS = [
         "params": [
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "addcolor"
+        "ast": "addcolor",
+        "method": null
     },
     {
         "type": "float_stage_setalpha",
@@ -1604,13 +1900,16 @@ const COPPER_BLOCKS = [
         "params": [
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setalpha"
+        "ast": "setalpha",
+        "method": null
     },
     {
         "type": "float_stage_pendown",
@@ -1619,13 +1918,16 @@ const COPPER_BLOCKS = [
         "params": [
             "pendown"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "pendown"
+        "ast": "pendown",
+        "method": null
     },
     {
         "type": "float_stage_penup",
@@ -1634,13 +1936,16 @@ const COPPER_BLOCKS = [
         "params": [
             "penup"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "penup"
+        "ast": "penup",
+        "method": null
     },
     {
         "type": "float_stage_clearpen",
@@ -1649,13 +1954,16 @@ const COPPER_BLOCKS = [
         "params": [
             "clearpen"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "clearpen"
+        "ast": "clearpen",
+        "method": null
     },
     {
         "type": "float_stage_pencolor",
@@ -1664,13 +1972,16 @@ const COPPER_BLOCKS = [
         "params": [
             "#rrggbb"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "pencolor"
+        "ast": "pencolor",
+        "method": null
     },
     {
         "type": "float_stage_pensize",
@@ -1679,13 +1990,16 @@ const COPPER_BLOCKS = [
         "params": [
             "n"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "pensize"
+        "ast": "pensize",
+        "method": null
     },
     {
         "type": "float_stage_stamp",
@@ -1694,13 +2008,16 @@ const COPPER_BLOCKS = [
         "params": [
             "stamp"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "pen",
         "source": "stage",
-        "ast": "stamp"
+        "ast": "stamp",
+        "method": null
     },
     {
         "type": "float_stage_switchcost",
@@ -1709,41 +2026,52 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "switchcost"
+        "ast": "switchcost",
+        "method": null
     },
     {
         "type": "float_stage_nextcost",
         "message": "%1",
+        "uiMessage": "下一个造型",
         "params": [
             "nextcost"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "nextcost"
+        "ast": "nextcost",
+        "method": null
     },
     {
         "type": "float_stage_prevcost",
         "message": "%1",
+        "uiMessage": "上一个造型",
         "params": [
             "prevcost"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "prevcost"
+        "ast": "prevcost",
+        "method": null
     },
     {
         "type": "float_stage_costnum",
@@ -1752,13 +2080,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "costnum"
+        "ast": "costnum",
+        "method": null
     },
     {
         "type": "float_stage_dirsprite",
@@ -1767,13 +2098,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "dirsprite"
+        "ast": "dirsprite",
+        "method": null
     },
     {
         "type": "float_stage_flipx",
@@ -1782,13 +2116,16 @@ const COPPER_BLOCKS = [
         "params": [
             "flipx"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "flipx"
+        "ast": "flipx",
+        "method": null
     },
     {
         "type": "float_stage_flipy",
@@ -1797,39 +2134,48 @@ const COPPER_BLOCKS = [
         "params": [
             "flipy"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "flipy"
+        "ast": "flipy",
+        "method": null
     },
     {
         "type": "float_stage_setflipx",
         "message": "setflipx(true|false)",
         "uiMessage": "水平翻转",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setflipx"
+        "ast": "setflipx",
+        "method": null
     },
     {
         "type": "float_stage_setflipy",
         "message": "setflipy(true|false)",
         "uiMessage": "垂直翻转",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "setflipy"
+        "ast": "setflipy",
+        "method": null
     },
     {
         "type": "float_stage_flip_mode",
@@ -1838,123 +2184,88 @@ const COPPER_BLOCKS = [
         "params": [
             "mode"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": false,
+        "boolean": false,
         "hat": false,
         "category": "looks",
         "source": "stage",
-        "ast": "flip_mode"
-    },
-    {
-        "type": "float_stage_clone",
-        "message": "clone() / clone",
-        "uiMessage": "克隆自己",
-        "params": [],
-        "inputs": [],
-        "body": false,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "clone"
-    },
-    {
-        "type": "float_stage_clone_del_all",
-        "message": "delclones()",
-        "uiMessage": "删除所有克隆体",
-        "params": [],
-        "inputs": [],
-        "body": false,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "clone_del_all"
-    },
-    {
-        "type": "float_stage_on_clone",
-        "message": "onclone",
-        "uiMessage": "当作为克隆体启动时",
-        "params": [],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "on_clone"
-    },
-    {
-        "type": "float_stage_clone_limit",
-        "message": "clonelimit(%1)",
-        "uiMessage": "克隆体上限 %1",
-        "params": [
-            "n"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "clone_limit"
+        "ast": "flip_mode",
+        "method": null
     },
     {
         "type": "copper_core_mouse_x",
         "message": "%1",
+        "uiMessage": "鼠标横向",
         "params": [
             "mousex"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_x"
+        "ast": "mouse_x",
+        "method": null
     },
     {
         "type": "copper_core_mouse_y",
         "message": "%1",
+        "uiMessage": "鼠标纵向",
         "params": [
             "mousey"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_y"
+        "ast": "mouse_y",
+        "method": null
     },
     {
         "type": "copper_core_sprite_x",
         "message": "%1",
+        "uiMessage": "角色横向",
         "params": [
             "spritex"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "sprite_x"
+        "ast": "sprite_x",
+        "method": null
     },
     {
         "type": "copper_core_sprite_y",
         "message": "%1",
+        "uiMessage": "角色纵向",
         "params": [
             "spritey"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "sprite_y"
+        "ast": "sprite_y",
+        "method": null
     },
     {
         "type": "copper_core_mouse_hit",
@@ -1963,13 +2274,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_hit"
+        "ast": "mouse_hit",
+        "method": null
     },
     {
         "type": "copper_core_mouse_dist",
@@ -1978,26 +2292,32 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": false,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_dist"
+        "ast": "mouse_dist",
+        "method": null
     },
     {
         "type": "copper_core_mouse_down",
         "message": "mousedown()",
         "uiMessage": "鼠标按下",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_down"
+        "ast": "mouse_down",
+        "method": null
     },
     {
         "type": "copper_core_mouse_down_on",
@@ -2006,13 +2326,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_down_on"
+        "ast": "mouse_down_on",
+        "method": null
     },
     {
         "type": "copper_core_mouse_down_sprite",
@@ -2021,26 +2344,32 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
-        "reporter": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "mouse_down_sprite"
+        "ast": "mouse_down_sprite",
+        "method": null
     },
     {
         "type": "copper_core_edgehit",
         "message": "edgehit",
         "uiMessage": "碰到边缘",
         "params": [],
+        "paramTypes": [],
         "inputs": [],
-        "body": true,
-        "reporter": false,
+        "body": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "edgehit"
+        "ast": "edgehit",
+        "method": null
     },
     {
         "type": "copper_core_hit_sprite",
@@ -2049,13 +2378,16 @@ const COPPER_BLOCKS = [
         "params": [
             "name"
         ],
+        "paramTypes": [],
         "inputs": [],
-        "body": true,
-        "reporter": false,
+        "body": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "hit_sprite"
+        "ast": "hit_sprite",
+        "method": null
     },
     {
         "type": "copper_core_hit_color",
@@ -2064,13 +2396,16 @@ const COPPER_BLOCKS = [
         "params": [
             "#rrggbb"
         ],
+        "paramTypes": [],
         "inputs": [],
-        "body": true,
-        "reporter": false,
+        "body": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "hit_color"
+        "ast": "hit_color",
+        "method": null
     },
     {
         "type": "copper_core_hit_colors",
@@ -2080,500 +2415,396 @@ const COPPER_BLOCKS = [
             "#a",
             "#b"
         ],
+        "paramTypes": [],
         "inputs": [],
-        "body": true,
-        "reporter": false,
+        "body": false,
+        "reporter": true,
+        "boolean": true,
         "hat": false,
         "category": "sensing",
         "source": "stage",
-        "ast": "hit_colors"
+        "ast": "hit_colors",
+        "method": null
     },
     {
-        "type": "float_stage_click_flag",
-        "message": "click flag { / main()",
-        "uiMessage": "当开始被点击",
-        "params": [],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "click_flag"
-    },
-    {
-        "type": "float_stage_click_sprite",
-        "message": "click sprite(%1)",
-        "uiMessage": "当角色被点击",
-        "params": [
-            "name"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "click_sprite"
-    },
-    {
-        "type": "float_stage_click_pause",
-        "message": "click pause",
-        "uiMessage": "当暂停时",
-        "params": [],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "click_pause"
-    },
-    {
-        "type": "float_stage_click_stop",
-        "message": "click stop",
-        "uiMessage": "当停止时",
-        "params": [],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "click_stop"
-    },
-    {
-        "type": "float_stage_click_key",
-        "message": "click key(%1)",
-        "uiMessage": "当按下 %1 键",
-        "params": [
-            "a"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "click_key"
-    },
-    {
-        "type": "float_stage_on_code_change",
-        "message": "%1 code change",
-        "uiMessage": "当 %1 代码改变",
-        "params": [
-            "on"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": true,
-        "category": "event",
-        "source": "stage",
-        "ast": "on_code_change"
-    },
-    {
-        "type": "float_stage_time_trigger",
-        "message": "time trigger(%1)",
-        "uiMessage": "当计时器 %1",
-        "params": [
-            "n"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "time_trigger"
-    },
-    {
-        "type": "float_stage_var_trigger",
-        "message": "var trigger(%1)",
-        "uiMessage": "当变量 %1 改变",
-        "params": [
-            "name"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "var_trigger"
-    },
-    {
-        "type": "float_stage_sendbc",
-        "message": "sendbc(%1)",
-        "uiMessage": "发送广播 %1",
-        "params": [
-            "msg"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "sendbc"
-    },
-    {
-        "type": "float_stage_sendbc_wait",
-        "message": "sendbc wait(%1)",
-        "uiMessage": "发送广播 %1 并等待",
-        "params": [
-            "msg"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "sendbc_wait"
-    },
-    {
-        "type": "float_stage_onbc",
-        "message": "onbc(%1)",
-        "uiMessage": "当接收到广播 %1",
-        "params": [
-            "msg"
-        ],
-        "inputs": [],
-        "body": true,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "onbc"
-    },
-    {
-        "type": "float_stage_var_display",
-        "message": "showvar %1 true|false",
-        "uiMessage": "显示变量 %1",
-        "params": [
-            "name"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": false,
-        "hat": false,
-        "category": "event",
-        "source": "stage",
-        "ast": "var_display"
-    },
-    {
-        "type": "copper_op__",
+        "type": "copper_op_add",
         "message": "%1 + %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_+"
+        "ast": "op_+",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_sub",
         "message": "%1 - %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_-"
+        "ast": "op_-",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_mul",
         "message": "%1 * %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_*"
+        "ast": "op_*",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_div",
         "message": "%1 / %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_/"
+        "ast": "op_/",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_mod",
         "message": "%1 % %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_%"
+        "ast": "op_%",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_idiv",
         "message": "%1 // %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_//"
+        "ast": "op_//",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_pow",
         "message": "%1 ** %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_**"
+        "ast": "op_**",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_eq",
         "message": "%1 == %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_=="
+        "ast": "op_==",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_ne",
         "message": "%1 != %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_!="
+        "ast": "op_!=",
+        "method": null
     },
     {
-        "type": "copper_op____",
+        "type": "copper_op_seq",
         "message": "%1 === %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_==="
+        "ast": "op_===",
+        "method": null
     },
     {
-        "type": "copper_op____",
+        "type": "copper_op_sne",
         "message": "%1 !== %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_!=="
+        "ast": "op_!==",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_lt",
         "message": "%1 < %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_<"
+        "ast": "op_<",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_gt",
         "message": "%1 > %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_>"
+        "ast": "op_>",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_le",
         "message": "%1 <= %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_<="
+        "ast": "op_<=",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_ge",
         "message": "%1 >= %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_>="
+        "ast": "op_>=",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_shl",
         "message": "%1 << %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_<<"
+        "ast": "op_<<",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_shr",
         "message": "%1 >> %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_>>"
+        "ast": "op_>>",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_band",
         "message": "%1 & %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_&"
+        "ast": "op_&",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_bor",
         "message": "%1 | %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_|"
+        "ast": "op_|",
+        "method": null
     },
     {
-        "type": "copper_op__",
+        "type": "copper_op_bxor",
         "message": "%1 ^ %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_^"
+        "ast": "op_^",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_and",
         "message": "%1 && %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_&&"
+        "ast": "op_&&",
+        "method": null
     },
     {
-        "type": "copper_op___",
+        "type": "copper_op_or",
         "message": "%1 || %2",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A",
             "B"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_||"
+        "ast": "op_||",
+        "method": null
     },
     {
         "type": "copper_op_ternary",
         "message": "%1 ? %2 : %3",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "COND",
             "THEN",
@@ -2581,1018 +2812,5763 @@ const COPPER_BLOCKS = [
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "op_ternary"
+        "ast": "op_ternary",
+        "method": null
     },
     {
-        "type": "copper_unary__",
+        "type": "copper_unary_neg",
         "message": "- %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "unary_-"
+        "ast": "unary_-",
+        "method": null
     },
     {
-        "type": "copper_unary__",
+        "type": "copper_unary_pos",
         "message": "+ %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "unary_+"
+        "ast": "unary_+",
+        "method": null
     },
     {
-        "type": "copper_unary__",
+        "type": "copper_unary_not",
         "message": "! %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "unary_!"
+        "ast": "unary_!",
+        "method": null
     },
     {
-        "type": "copper_unary__",
+        "type": "copper_unary_bnot",
         "message": "~ %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
         "source": "operator",
-        "ast": "unary_~"
+        "ast": "unary_~",
+        "method": null
     },
     {
         "type": "copper_op_address",
         "message": "& %1",
+        "uiMessage": "取地址 %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
-        "category": "data",
+        "boolean": false,
+        "category": "operators",
         "source": "operator",
-        "ast": "op_address"
+        "ast": "op_address",
+        "method": null
     },
     {
         "type": "copper_op_deref",
         "message": "* %1",
+        "uiMessage": "解引用 %1",
         "params": [],
+        "paramTypes": [],
         "inputs": [
             "A"
         ],
         "body": false,
         "reporter": true,
-        "category": "data",
+        "boolean": false,
+        "category": "operators",
         "source": "operator",
-        "ast": "op_deref"
+        "ast": "op_deref",
+        "method": null
     },
     {
-        "type": "copper_builtin_sin",
-        "message": "sin(%1)",
-        "uiMessage": "%1 的正弦",
+        "type": "copper_op_ptr_write",
+        "message": "写指针 %1 = %2",
+        "uiMessage": "写指针 %1 = %2",
         "params": [
-            "arg1"
+            "指针",
+            "值"
+        ],
+        "paramTypes": [
+            "any",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": false,
+        "boolean": false,
+        "category": "operators",
+        "source": "operator",
+        "ast": "op_ptr_write",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_abs",
+        "message": "%1 的绝对值",
+        "uiMessage": "%1 的绝对值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "sin"
+        "group": "math",
+        "source": "function",
+        "ast": "abs",
+        "call": "abs",
+        "method": null
     },
     {
-        "type": "copper_builtin_cos",
-        "message": "cos(%1)",
-        "uiMessage": "%1 的余弦",
+        "type": "copper_builtin_floor",
+        "message": "向下取整 %1",
+        "uiMessage": "向下取整 %1",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "cos"
+        "group": "math",
+        "source": "function",
+        "ast": "floor",
+        "call": "floor",
+        "method": null
     },
     {
-        "type": "copper_builtin_tan",
-        "message": "tan(%1)",
-        "uiMessage": "%1 的正切",
+        "type": "copper_builtin_ceil",
+        "message": "向上取整 %1",
+        "uiMessage": "向上取整 %1",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "tan"
+        "group": "math",
+        "source": "function",
+        "ast": "ceil",
+        "call": "ceil",
+        "method": null
     },
     {
-        "type": "copper_builtin_asin",
-        "message": "asin(%1)",
-        "uiMessage": "%1 的反正弦",
+        "type": "copper_builtin_round",
+        "message": "四舍五入 %1",
+        "uiMessage": "四舍五入 %1",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "asin"
+        "group": "math",
+        "source": "function",
+        "ast": "round",
+        "call": "round",
+        "method": null
     },
     {
-        "type": "copper_builtin_acos",
-        "message": "acos(%1)",
-        "uiMessage": "%1 的反余弦",
+        "type": "copper_builtin_sqrt",
+        "message": "%1 的平方根",
+        "uiMessage": "%1 的平方根",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "acos"
+        "group": "math",
+        "source": "function",
+        "ast": "sqrt",
+        "call": "sqrt",
+        "method": null
     },
     {
-        "type": "copper_builtin_atan",
-        "message": "atan(%1)",
-        "uiMessage": "%1 的反正切",
+        "type": "copper_builtin_sqrt2",
+        "message": "%1 的平方根 sqrt2",
+        "uiMessage": "%1 的平方根 sqrt2",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "atan"
+        "group": "math",
+        "source": "function",
+        "ast": "sqrt2",
+        "call": "sqrt2",
+        "method": null
     },
     {
-        "type": "copper_builtin_atan2",
-        "message": "atan2(%1, %2)",
-        "uiMessage": "%1 和 %2 的反正切",
+        "type": "copper_builtin_pow",
+        "message": "%1 的 %2 次方",
+        "uiMessage": "%1 的 %2 次方",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "atan2"
+        "group": "math",
+        "source": "function",
+        "ast": "pow",
+        "call": "pow",
+        "method": null
     },
     {
-        "type": "copper_builtin_log",
-        "message": "log(%1)",
-        "uiMessage": "%1 的对数",
+        "type": "copper_builtin_mod",
+        "message": "%1 除以 %2 的余数",
+        "uiMessage": "%1 除以 %2 的余数",
         "params": [
-            "arg1"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "log"
-    },
-    {
-        "type": "copper_builtin_exp",
-        "message": "exp(%1)",
-        "uiMessage": "%1 的指数",
-        "params": [
-            "arg1"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "exp"
+        "group": "math",
+        "source": "function",
+        "ast": "mod",
+        "call": "mod",
+        "method": null
     },
     {
         "type": "copper_builtin_min",
-        "message": "min(%1, %2)",
+        "message": "%1 和 %2 的较小值",
         "uiMessage": "%1 和 %2 的较小值",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "min"
+        "group": "math",
+        "source": "function",
+        "ast": "min",
+        "call": "min",
+        "method": null
     },
     {
         "type": "copper_builtin_max",
-        "message": "max(%1, %2)",
+        "message": "%1 和 %2 的较大值",
         "uiMessage": "%1 和 %2 的较大值",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "max"
+        "group": "math",
+        "source": "function",
+        "ast": "max",
+        "call": "max",
+        "method": null
     },
     {
         "type": "copper_builtin_idiv",
-        "message": "idiv(%1, %2)",
+        "message": "%1 除以 %2 的整数商",
         "uiMessage": "%1 除以 %2 的整数商",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "idiv"
+        "group": "math",
+        "source": "function",
+        "ast": "idiv",
+        "call": "idiv",
+        "method": null
     },
     {
         "type": "copper_builtin_random",
-        "message": "random(%1, %2)",
-        "uiMessage": "%1 到 %2 的随机数",
-        "params": [
-            "arg1",
-            "arg2"
-        ],
+        "message": "随机小数",
+        "uiMessage": "随机小数",
+        "params": [],
+        "paramTypes": [],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "random"
+        "group": "math",
+        "source": "function",
+        "ast": "random",
+        "call": "random",
+        "method": null
     },
     {
-        "type": "copper_builtin_alloc",
-        "message": "alloc(%1, %2)",
-        "uiMessage": "分配 %1 个 %2",
+        "type": "copper_builtin_rand",
+        "message": "%1 到 %2 的随机整数",
+        "uiMessage": "%1 到 %2 的随机整数",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "alloc"
+        "group": "math",
+        "source": "function",
+        "ast": "rand",
+        "call": "rand",
+        "method": null
     },
     {
-        "type": "copper_builtin_free",
-        "message": "free(%1)",
-        "uiMessage": "释放 %1",
+        "type": "copper_builtin_sin",
+        "message": "%1 的正弦",
+        "uiMessage": "%1 的正弦",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "free"
+        "group": "math",
+        "source": "function",
+        "ast": "sin",
+        "call": "sin",
+        "method": null
     },
     {
-        "type": "copper_builtin_int",
-        "message": "int(%1)",
-        "uiMessage": "转整数 %1",
+        "type": "copper_builtin_cos",
+        "message": "%1 的余弦",
+        "uiMessage": "%1 的余弦",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "int"
+        "group": "math",
+        "source": "function",
+        "ast": "cos",
+        "call": "cos",
+        "method": null
     },
     {
-        "type": "copper_builtin_float",
-        "message": "float(%1)",
-        "uiMessage": "转小数 %1",
+        "type": "copper_builtin_tan",
+        "message": "%1 的正切",
+        "uiMessage": "%1 的正切",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "float"
+        "group": "math",
+        "source": "function",
+        "ast": "tan",
+        "call": "tan",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_asin",
+        "message": "%1 的反正弦",
+        "uiMessage": "%1 的反正弦",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "asin",
+        "call": "asin",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_acos",
+        "message": "%1 的反余弦",
+        "uiMessage": "%1 的反余弦",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "acos",
+        "call": "acos",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_atan",
+        "message": "%1 的反正切",
+        "uiMessage": "%1 的反正切",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "atan",
+        "call": "atan",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_atan2",
+        "message": "%1 和 %2 的反正切",
+        "uiMessage": "%1 和 %2 的反正切",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "atan2",
+        "call": "atan2",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_log",
+        "message": "%1 的对数",
+        "uiMessage": "%1 的对数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "log",
+        "call": "log",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_log2",
+        "message": "%1 的二进制对数",
+        "uiMessage": "%1 的二进制对数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "log2",
+        "call": "log2",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_log10",
+        "message": "%1 的十进制对数",
+        "uiMessage": "%1 的十进制对数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "log10",
+        "call": "log10",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_log1p",
+        "message": "%1 加 1 后的对数",
+        "uiMessage": "%1 加 1 后的对数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "log1p",
+        "call": "log1p",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_exp",
+        "message": "%1 的指数",
+        "uiMessage": "%1 的指数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "exp",
+        "call": "exp",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_expm1",
+        "message": "%1 的指数减 1",
+        "uiMessage": "%1 的指数减 1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "expm1",
+        "call": "expm1",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_hypot",
+        "message": "%1 和 %2 的斜边",
+        "uiMessage": "%1 和 %2 的斜边",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "hypot",
+        "call": "hypot",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_trunc",
+        "message": "截断小数 %1",
+        "uiMessage": "截断小数 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "trunc",
+        "call": "trunc",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_sign",
+        "message": "%1 的符号",
+        "uiMessage": "%1 的符号",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "sign",
+        "call": "sign",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_gcd",
+        "message": "%1 和 %2 的最大公约数",
+        "uiMessage": "%1 和 %2 的最大公约数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "gcd",
+        "call": "gcd",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_lcm",
+        "message": "%1 和 %2 的最小公倍数",
+        "uiMessage": "%1 和 %2 的最小公倍数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "lcm",
+        "call": "lcm",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_factorial",
+        "message": "%1 的阶乘",
+        "uiMessage": "%1 的阶乘",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "factorial",
+        "call": "factorial",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_comb",
+        "message": "从 %1 中取 %2 个的组合数",
+        "uiMessage": "从 %1 中取 %2 个的组合数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "comb",
+        "call": "comb",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_perm",
+        "message": "从 %1 中取 %2 个的排列数",
+        "uiMessage": "从 %1 中取 %2 个的排列数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "perm",
+        "call": "perm",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isqrt",
+        "message": "%1 的整数平方根",
+        "uiMessage": "%1 的整数平方根",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "isqrt",
+        "call": "isqrt",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isfinite",
+        "message": "%1 是有限数",
+        "uiMessage": "%1 是有限数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "isfinite",
+        "call": "isfinite",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isinf",
+        "message": "%1 是无穷",
+        "uiMessage": "%1 是无穷",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "isinf",
+        "call": "isinf",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isnan",
+        "message": "%1 不是数字",
+        "uiMessage": "%1 不是数字",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "isnan",
+        "call": "isnan",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_near",
+        "message": "%1 和 %2 近似相等",
+        "uiMessage": "%1 和 %2 近似相等",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "near",
+        "call": "near",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_degrees",
+        "message": "把弧度 %1 转成角度",
+        "uiMessage": "把弧度 %1 转成角度",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "degrees",
+        "call": "degrees",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_radians",
+        "message": "把角度 %1 转成弧度",
+        "uiMessage": "把角度 %1 转成弧度",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "radians",
+        "call": "radians",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_pi",
+        "message": "圆周率 π",
+        "uiMessage": "圆周率 π",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "pi",
+        "call": "pi",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_e",
+        "message": "自然常数 e",
+        "uiMessage": "自然常数 e",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "e",
+        "call": "e",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_tau",
+        "message": "圆周常数 τ",
+        "uiMessage": "圆周常数 τ",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "tau",
+        "call": "tau",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_inf",
+        "message": "无穷大",
+        "uiMessage": "无穷大",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "inf",
+        "call": "inf",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_nan",
+        "message": "非数字 NaN",
+        "uiMessage": "非数字 NaN",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "nan",
+        "call": "nan",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_add",
+        "message": "%1 加 %2",
+        "uiMessage": "%1 加 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "add",
+        "call": "add",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_sub",
+        "message": "%1 减 %2",
+        "uiMessage": "%1 减 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "sub",
+        "call": "sub",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_mul",
+        "message": "%1 乘 %2",
+        "uiMessage": "%1 乘 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "mul",
+        "call": "mul",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_div",
+        "message": "%1 除以 %2",
+        "uiMessage": "%1 除以 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "math",
+        "source": "function",
+        "ast": "div",
+        "call": "div",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_eq",
+        "message": "%1 等于 %2",
+        "uiMessage": "%1 等于 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "eq",
+        "call": "eq",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_lt",
+        "message": "%1 小于 %2",
+        "uiMessage": "%1 小于 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "lt",
+        "call": "lt",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_gt",
+        "message": "%1 大于 %2",
+        "uiMessage": "%1 大于 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "gt",
+        "call": "gt",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_not",
+        "message": "不是 %1",
+        "uiMessage": "不是 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "boolean"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "not",
+        "call": "not",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_and",
+        "message": "%1 且 %2",
+        "uiMessage": "%1 且 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "boolean",
+            "boolean"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "and",
+        "call": "and",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_or",
+        "message": "%1 或 %2",
+        "uiMessage": "%1 或 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "boolean",
+            "boolean"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "logic",
+        "source": "function",
+        "ast": "or",
+        "call": "or",
+        "method": null
     },
     {
         "type": "copper_builtin_str",
-        "message": "str(%1)",
-        "uiMessage": "转文本 %1",
+        "message": "把 %1 转成文本",
+        "uiMessage": "把 %1 转成文本",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "str"
+        "group": "text",
+        "source": "function",
+        "ast": "str",
+        "call": "str",
+        "method": null
     },
     {
-        "type": "copper_builtin_bool",
-        "message": "bool(%1)",
-        "uiMessage": "转布尔 %1",
+        "type": "copper_builtin_join",
+        "message": "连接 %1 和 %2",
+        "uiMessage": "连接 %1 和 %2",
         "params": [
-            "arg1"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "bool"
-    },
-    {
-        "type": "copper_builtin_type",
-        "message": "type(%1)",
-        "uiMessage": "%1 的类型",
-        "params": [
-            "arg1"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "type"
-    },
-    {
-        "type": "copper_builtin_len",
-        "message": "len(%1)",
-        "uiMessage": "%1 的长度",
-        "params": [
-            "arg1"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "len"
-    },
-    {
-        "type": "copper_builtin_range",
-        "message": "range(%1, %2)",
-        "uiMessage": "%1 到 %2 的范围",
-        "params": [
-            "arg1",
-            "arg2"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "range"
-    },
-    {
-        "type": "copper_builtin_dictallkey",
-        "message": "dictallkey(%1)",
-        "uiMessage": "%1 的所有键",
-        "params": [
-            "arg1"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "dictallkey"
-    },
-    {
-        "type": "copper_builtin_dictallval",
-        "message": "dictallval(%1)",
-        "uiMessage": "%1 的所有值",
-        "params": [
-            "arg1"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "dictallval"
+        "group": "text",
+        "source": "function",
+        "ast": "join",
+        "call": "join",
+        "method": null
     },
     {
         "type": "copper_builtin_upper",
-        "message": "upper(%1)",
+        "message": "%1 转大写",
         "uiMessage": "%1 转大写",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "upper"
+        "group": "text",
+        "source": "function",
+        "ast": "upper",
+        "call": "upper",
+        "method": null
     },
     {
         "type": "copper_builtin_lower",
-        "message": "lower(%1)",
+        "message": "%1 转小写",
         "uiMessage": "%1 转小写",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "lower"
+        "group": "text",
+        "source": "function",
+        "ast": "lower",
+        "call": "lower",
+        "method": null
     },
     {
         "type": "copper_builtin_trim",
-        "message": "trim(%1)",
+        "message": "去掉 %1 首尾空格",
         "uiMessage": "去掉 %1 首尾空格",
         "params": [
-            "arg1"
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "trim"
+        "group": "text",
+        "source": "function",
+        "ast": "trim",
+        "call": "trim",
+        "method": null
     },
     {
         "type": "copper_builtin_split",
-        "message": "split(%1, %2)",
+        "message": "把 %1 按 %2 拆分",
         "uiMessage": "把 %1 按 %2 拆分",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "split"
-    },
-    {
-        "type": "copper_builtin_indexof",
-        "message": "indexof(%1, %2)",
-        "uiMessage": "%1 中 %2 的位置",
-        "params": [
-            "arg1",
-            "arg2"
-        ],
-        "inputs": [],
-        "body": false,
-        "reporter": true,
-        "category": "operators",
-        "source": "builtin",
-        "ast": "indexof"
+        "group": "text",
+        "source": "function",
+        "ast": "split",
+        "call": "split",
+        "method": null
     },
     {
         "type": "copper_builtin_substr",
-        "message": "substr(%1, %2)",
-        "uiMessage": "%1 从 %2 开始的一部分",
+        "message": "%1 从 %2 开始取 %3 个字符",
+        "uiMessage": "%1 从 %2 开始取 %3 个字符",
         "params": [
-            "arg1",
-            "arg2"
+            "参数1",
+            "参数2",
+            "参数3"
+        ],
+        "paramTypes": [
+            "text",
+            "number",
+            "number"
         ],
         "inputs": [],
         "body": false,
         "reporter": true,
+        "boolean": false,
         "category": "operators",
-        "source": "builtin",
-        "ast": "substr"
+        "group": "text",
+        "source": "function",
+        "ast": "substr",
+        "call": "substr",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_strlen",
+        "message": "%1 的字符数",
+        "uiMessage": "%1 的字符数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "strlen",
+        "call": "strlen",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_contain",
+        "message": "%1 包含 %2",
+        "uiMessage": "%1 包含 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "contain",
+        "call": "contain",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_indexof",
+        "message": "%2 在 %1 中的位置",
+        "uiMessage": "%2 在 %1 中的位置",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "indexof",
+        "call": "indexof",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_char",
+        "message": "%1 的第 %2 个字符",
+        "uiMessage": "%1 的第 %2 个字符",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "char",
+        "call": "char",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_charcode",
+        "message": "%1 第 %2 个字符的编码",
+        "uiMessage": "%1 第 %2 个字符的编码",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "charcode",
+        "call": "charcode",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_charfrom",
+        "message": "编码 %1 对应的字符",
+        "uiMessage": "编码 %1 对应的字符",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "charfrom",
+        "call": "charfrom",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_strfind",
+        "message": "在 %1 中查找 %2",
+        "uiMessage": "在 %1 中查找 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "text",
+        "source": "function",
+        "ast": "strfind",
+        "call": "strfind",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_len",
+        "message": "%1 的长度",
+        "uiMessage": "%1 的长度",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "collection",
+        "source": "function",
+        "ast": "len",
+        "call": "len",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_sorted",
+        "message": "把 %1 排序",
+        "uiMessage": "把 %1 排序",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "collection",
+        "source": "function",
+        "ast": "sorted",
+        "call": "sorted",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_range",
+        "message": "%1 到 %2 的范围",
+        "uiMessage": "%1 到 %2 的范围",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "collection",
+        "source": "function",
+        "ast": "range",
+        "call": "range",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_listin",
+        "message": "%1 是否在 %2 中",
+        "uiMessage": "%1 是否在 %2 中",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "collection",
+        "source": "function",
+        "ast": "listin",
+        "call": "listin",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_dictallkey",
+        "message": "%1 的所有键",
+        "uiMessage": "%1 的所有键",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "dict",
+        "source": "function",
+        "ast": "dictallkey",
+        "call": "dictallkey",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_dictallval",
+        "message": "%1 的所有值",
+        "uiMessage": "%1 的所有值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "dict",
+        "source": "function",
+        "ast": "dictallval",
+        "call": "dictallval",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_dictin",
+        "message": "字典 %2 是否包含键 %1",
+        "uiMessage": "字典 %2 是否包含键 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "dict",
+        "source": "function",
+        "ast": "dictin",
+        "call": "dictin",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_alloc",
+        "message": "分配 %1 个格子",
+        "uiMessage": "分配 %1 个格子",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "memory",
+        "source": "function",
+        "ast": "alloc",
+        "call": "alloc",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_free",
+        "message": "释放内存 %1",
+        "uiMessage": "释放内存 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "memory",
+        "source": "function",
+        "ast": "free",
+        "call": "free",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_int",
+        "message": "转整数 %1",
+        "uiMessage": "转整数 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "convert",
+        "source": "function",
+        "ast": "int",
+        "call": "int",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_float",
+        "message": "转小数 %1",
+        "uiMessage": "转小数 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "convert",
+        "source": "function",
+        "ast": "float",
+        "call": "float",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_bool",
+        "message": "转布尔 %1",
+        "uiMessage": "转布尔 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "convert",
+        "source": "function",
+        "ast": "bool",
+        "call": "bool",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_type",
+        "message": "%1 的类型",
+        "uiMessage": "%1 的类型",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "convert",
+        "source": "function",
+        "ast": "type",
+        "call": "type",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_readfile",
+        "message": "读取文件 %1",
+        "uiMessage": "读取文件 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "readfile",
+        "call": "readfile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_writefile",
+        "message": "写入文件 %1，内容 %2",
+        "uiMessage": "写入文件 %1，内容 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "writefile",
+        "call": "writefile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_appendfile",
+        "message": "追加文件 %1，内容 %2",
+        "uiMessage": "追加文件 %1，内容 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "appendfile",
+        "call": "appendfile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_hasfile",
+        "message": "文件 %1 是否存在",
+        "uiMessage": "文件 %1 是否存在",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "hasfile",
+        "call": "hasfile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_now",
+        "message": "当前时间戳",
+        "uiMessage": "当前时间戳",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "now",
+        "call": "now",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_fetch",
+        "message": "获取网页 %1",
+        "uiMessage": "获取网页 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "fetch",
+        "call": "fetch",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_post",
+        "message": "向 %1 提交 %2",
+        "uiMessage": "向 %1 提交 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "post",
+        "call": "post",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_cwd",
+        "message": "当前目录",
+        "uiMessage": "当前目录",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "cwd",
+        "call": "cwd",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_chdir",
+        "message": "切换目录 %1",
+        "uiMessage": "切换目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "chdir",
+        "call": "chdir",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_listdir",
+        "message": "列出目录 %1",
+        "uiMessage": "列出目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "listdir",
+        "call": "listdir",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_makedir",
+        "message": "创建目录 %1",
+        "uiMessage": "创建目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "makedir",
+        "call": "makedir",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_removedir",
+        "message": "删除目录 %1",
+        "uiMessage": "删除目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "removedir",
+        "call": "removedir",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_removefile",
+        "message": "删除文件 %1",
+        "uiMessage": "删除文件 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "removefile",
+        "call": "removefile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_renamefile",
+        "message": "重命名 %1 为 %2",
+        "uiMessage": "重命名 %1 为 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "renamefile",
+        "call": "renamefile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_exists",
+        "message": "路径 %1 是否存在",
+        "uiMessage": "路径 %1 是否存在",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "exists",
+        "call": "exists",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isfile",
+        "message": "路径 %1 是文件",
+        "uiMessage": "路径 %1 是文件",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "isfile",
+        "call": "isfile",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_isdir",
+        "message": "路径 %1 是目录",
+        "uiMessage": "路径 %1 是目录",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "isdir",
+        "call": "isdir",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_filesize",
+        "message": "文件 %1 的大小",
+        "uiMessage": "文件 %1 的大小",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "filesize",
+        "call": "filesize",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_getenv",
+        "message": "环境变量 %1",
+        "uiMessage": "环境变量 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "getenv",
+        "call": "getenv",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_pathjoin",
+        "message": "拼接路径 %1 和 %2",
+        "uiMessage": "拼接路径 %1 和 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "pathjoin",
+        "call": "pathjoin",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_runcmd",
+        "message": "运行命令 %1",
+        "uiMessage": "运行命令 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "runcmd",
+        "call": "runcmd",
+        "method": null
+    },
+    {
+        "type": "copper_builtin_osname",
+        "message": "系统名称",
+        "uiMessage": "系统名称",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "system",
+        "source": "function",
+        "ast": "osname",
+        "call": "osname",
+        "method": null
     },
     {
         "type": "copper_method_string_upper",
-        "message": "%1 . upper()",
+        "message": "%1 转大写",
         "uiMessage": "%1 转大写",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_upper"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "upper_upper",
+        "call": "string.upper",
+        "method": "upper"
     },
     {
         "type": "copper_method_string_lower",
-        "message": "%1 . lower()",
+        "message": "%1 转小写",
         "uiMessage": "%1 转小写",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_lower"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "lower_lower",
+        "call": "string.lower",
+        "method": "lower"
     },
     {
         "type": "copper_method_string_trim",
-        "message": "%1 . trim()",
+        "message": "去掉 %1 首尾空格",
         "uiMessage": "去掉 %1 首尾空格",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_trim"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "trim_trim",
+        "call": "string.trim",
+        "method": "trim"
     },
     {
         "type": "copper_method_string_split",
-        "message": "%1 . split()",
-        "uiMessage": "把 %1 按空白拆分",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 按 %2 拆分",
+        "uiMessage": "把 %1 按 %2 拆分",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_split"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "split_split",
+        "call": "string.split",
+        "method": "split"
     },
     {
         "type": "copper_method_string_replace",
-        "message": "%1 . replace()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 中的 %2 换成 %3",
+        "uiMessage": "把 %1 中的 %2 换成 %3",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
         ],
+        "paramTypes": [
+            "text",
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_replace"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "replace_replace",
+        "call": "string.replace",
+        "method": "replace"
     },
     {
         "type": "copper_method_string_find",
-        "message": "%1 . find()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%2 在 %1 中的位置",
+        "uiMessage": "%2 在 %1 中的位置",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_find"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "find_find",
+        "call": "string.find",
+        "method": "find"
     },
     {
         "type": "copper_method_string_contains",
-        "message": "%1 . contains()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%1 包含 %2",
+        "uiMessage": "%1 包含 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_contains"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "contains_contains",
+        "call": "string.contains",
+        "method": "contains"
     },
     {
         "type": "copper_method_string_starts_with",
-        "message": "%1 . starts_with()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%1 以 %2 开头",
+        "uiMessage": "%1 以 %2 开头",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_starts_with"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "starts_with_starts_with",
+        "call": "string.starts_with",
+        "method": "starts_with"
     },
     {
         "type": "copper_method_string_ends_with",
-        "message": "%1 . ends_with()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%1 以 %2 结尾",
+        "uiMessage": "%1 以 %2 结尾",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_ends_with"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "ends_with_ends_with",
+        "call": "string.ends_with",
+        "method": "ends_with"
     },
     {
         "type": "copper_method_string_substr",
-        "message": "%1 . substr()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%1 从 %2 开始取 %3 个字符",
+        "uiMessage": "%1 从 %2 开始取 %3 个字符",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
         ],
+        "paramTypes": [
+            "text",
+            "number",
+            "number"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_substr"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "substr_substr",
+        "call": "string.substr",
+        "method": "substr"
     },
     {
         "type": "copper_method_string_repeat",
-        "message": "%1 . repeat()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 重复 %2 次",
+        "uiMessage": "把 %1 重复 %2 次",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "text",
+            "number"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_repeat"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "repeat_repeat",
+        "call": "string.repeat",
+        "method": "repeat"
     },
     {
         "type": "copper_method_string_chars",
-        "message": "%1 . chars()",
+        "message": "%1 的每个字符",
         "uiMessage": "%1 的每个字符",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_chars"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "chars_chars",
+        "call": "string.chars",
+        "method": "chars"
     },
     {
         "type": "copper_method_string_to_int",
-        "message": "%1 . to_int()",
+        "message": "%1 转整数",
         "uiMessage": "%1 转整数",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_to_int"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "to_int_to_int",
+        "call": "string.to_int",
+        "method": "to_int"
     },
     {
         "type": "copper_method_string_to_float",
-        "message": "%1 . to_float()",
+        "message": "%1 转小数",
         "uiMessage": "%1 转小数",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_to_float"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "to_float_to_float",
+        "call": "string.to_float",
+        "method": "to_float"
     },
     {
         "type": "copper_method_string_len",
-        "message": "%1 . len()",
+        "message": "%1 的长度",
         "uiMessage": "%1 的长度",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "string_len"
+        "boolean": false,
+        "category": "operators",
+        "group": "text_methods",
+        "source": "function",
+        "ast": "len_len",
+        "call": "string.len",
+        "method": "len"
     },
     {
         "type": "copper_method_list_push",
-        "message": "%1 . push()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 加入 %2",
+        "uiMessage": "把 %1 加入 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "list",
+            "any"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_push"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "push_push",
+        "call": "list.push",
+        "method": "push"
     },
     {
         "type": "copper_method_list_pop",
-        "message": "%1 . pop()",
+        "message": "%1 的末项",
         "uiMessage": "%1 的末项",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_pop"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "pop_pop",
+        "call": "list.pop",
+        "method": "pop"
     },
     {
         "type": "copper_method_list_insert",
-        "message": "%1 . insert()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 插入 %2 的第 %3 项",
+        "uiMessage": "把 %1 插入 %2 的第 %3 项",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
         ],
+        "paramTypes": [
+            "list",
+            "number",
+            "any"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_insert"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "insert_insert",
+        "call": "list.insert",
+        "method": "insert"
     },
     {
         "type": "copper_method_list_remove",
-        "message": "%1 . remove()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "删除 %1 的第 %2 项",
+        "uiMessage": "删除 %1 的第 %2 项",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "list",
+            "number"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_remove"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "remove_remove",
+        "call": "list.remove",
+        "method": "remove"
     },
     {
         "type": "copper_method_list_index_of",
-        "message": "%1 . index_of()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%2 在 %1 中的位置",
+        "uiMessage": "%2 在 %1 中的位置",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "list",
+            "any"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_index_of"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "index_of_index_of",
+        "call": "list.index_of",
+        "method": "index_of"
     },
     {
         "type": "copper_method_list_contains",
-        "message": "%1 . contains()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "%1 包含 %2",
+        "uiMessage": "%1 包含 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "list",
+            "any"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_contains"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "contains_contains",
+        "call": "list.contains",
+        "method": "contains"
     },
     {
         "type": "copper_method_list_join",
-        "message": "%1 . join()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把 %1 用 %2 连接",
+        "uiMessage": "把 %1 用 %2 连接",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "list",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_join"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "join_join",
+        "call": "list.join",
+        "method": "join"
     },
     {
         "type": "copper_method_list_sort",
-        "message": "%1 . sort()",
+        "message": "把 %1 排序",
         "uiMessage": "把 %1 排序",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_sort"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "sort_sort",
+        "call": "list.sort",
+        "method": "sort"
     },
     {
         "type": "copper_method_list_reverse",
-        "message": "%1 . reverse()",
+        "message": "把 %1 倒序",
         "uiMessage": "把 %1 倒序",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_reverse"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "reverse_reverse",
+        "call": "list.reverse",
+        "method": "reverse"
     },
     {
         "type": "copper_method_list_slice",
-        "message": "%1 . slice()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "取 %1 的第 %2 到 %3 项",
+        "uiMessage": "取 %1 的第 %2 到 %3 项",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
         ],
+        "paramTypes": [
+            "list",
+            "number",
+            "number"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_slice"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "slice_slice",
+        "call": "list.slice",
+        "method": "slice"
     },
     {
         "type": "copper_method_list_sum",
-        "message": "%1 . sum()",
+        "message": "%1 的总和",
         "uiMessage": "%1 的总和",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_sum"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "sum_sum",
+        "call": "list.sum",
+        "method": "sum"
     },
     {
         "type": "copper_method_list_clear",
-        "message": "%1 . clear()",
+        "message": "清空 %1",
         "uiMessage": "清空 %1",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_clear"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "clear_clear",
+        "call": "list.clear",
+        "method": "clear"
     },
     {
         "type": "copper_method_list_len",
-        "message": "%1 . len()",
+        "message": "%1 的长度",
         "uiMessage": "%1 的长度",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "list_len"
+        "boolean": false,
+        "category": "operators",
+        "group": "list_methods",
+        "source": "function",
+        "ast": "len_len",
+        "call": "list.len",
+        "method": "len"
     },
     {
         "type": "copper_method_dict_keys",
-        "message": "%1 . keys()",
+        "message": "%1 的所有键",
         "uiMessage": "%1 的所有键",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_keys"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "keys_keys",
+        "call": "dict.keys",
+        "method": "keys"
     },
     {
         "type": "copper_method_dict_values",
-        "message": "%1 . values()",
+        "message": "%1 的所有值",
         "uiMessage": "%1 的所有值",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_values"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "values_values",
+        "call": "dict.values",
+        "method": "values"
     },
     {
         "type": "copper_method_dict_items",
-        "message": "%1 . items()",
+        "message": "%1 的所有键值",
         "uiMessage": "%1 的所有键值",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_items"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "items_items",
+        "call": "dict.items",
+        "method": "items"
     },
     {
         "type": "copper_method_dict_has",
-        "message": "%1 . has()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "字典 %1 包含键 %2",
+        "uiMessage": "字典 %1 包含键 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "dict",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_has"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "has_has",
+        "call": "dict.has",
+        "method": "has"
     },
     {
         "type": "copper_method_dict_remove",
-        "message": "%1 . remove()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "删除字典 %1 的键 %2",
+        "uiMessage": "删除字典 %1 的键 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "dict",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_remove"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "remove_remove",
+        "call": "dict.remove",
+        "method": "remove"
     },
     {
         "type": "copper_method_dict_get",
-        "message": "%1 . get()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "读取字典 %1 的键 %2",
+        "uiMessage": "读取字典 %1 的键 %2",
+        "params": [
+            "参数1",
+            "参数2"
         ],
+        "paramTypes": [
+            "dict",
+            "text"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_get"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "get_get",
+        "call": "dict.get",
+        "method": "get"
     },
     {
         "type": "copper_method_dict_set",
-        "message": "%1 . set()",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "message": "把字典 %1 的 %2 设为 %3",
+        "uiMessage": "把字典 %1 的 %2 设为 %3",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
         ],
+        "paramTypes": [
+            "dict",
+            "text",
+            "any"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_set"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "set_set",
+        "call": "dict.set",
+        "method": "set"
     },
     {
         "type": "copper_method_dict_len",
-        "message": "%1 . len()",
+        "message": "%1 的长度",
         "uiMessage": "%1 的长度",
-        "params": [],
-        "inputs": [
-            "RECEIVER"
+        "params": [
+            "参数1"
         ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
         "body": false,
         "reporter": true,
-        "category": "data",
-        "source": "method",
-        "ast": "dict_len"
+        "boolean": false,
+        "category": "operators",
+        "group": "dict_methods",
+        "source": "function",
+        "ast": "len_len",
+        "call": "dict.len",
+        "method": "len"
+    },
+    {
+        "type": "copper_stdlib_os_readfile",
+        "message": "读取文件 %1",
+        "uiMessage": "读取文件 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.readfile",
+        "call": "os.readfile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_writefile",
+        "message": "写入文件 %1，内容 %2",
+        "uiMessage": "写入文件 %1，内容 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.writefile",
+        "call": "os.writefile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_appendfile",
+        "message": "追加文件 %1，内容 %2",
+        "uiMessage": "追加文件 %1，内容 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.appendfile",
+        "call": "os.appendfile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_hasfile",
+        "message": "文件 %1 是否存在",
+        "uiMessage": "文件 %1 是否存在",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.hasfile",
+        "call": "os.hasfile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_exists",
+        "message": "路径 %1 是否存在",
+        "uiMessage": "路径 %1 是否存在",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.exists",
+        "call": "os.exists",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_isfile",
+        "message": "路径 %1 是文件",
+        "uiMessage": "路径 %1 是文件",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.isfile",
+        "call": "os.isfile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_isdir",
+        "message": "路径 %1 是目录",
+        "uiMessage": "路径 %1 是目录",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.isdir",
+        "call": "os.isdir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_filesize",
+        "message": "文件 %1 的大小",
+        "uiMessage": "文件 %1 的大小",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.filesize",
+        "call": "os.filesize",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_listdir",
+        "message": "列出目录 %1",
+        "uiMessage": "列出目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.listdir",
+        "call": "os.listdir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_makedir",
+        "message": "创建目录 %1",
+        "uiMessage": "创建目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.makedir",
+        "call": "os.makedir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_removedir",
+        "message": "删除目录 %1",
+        "uiMessage": "删除目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.removedir",
+        "call": "os.removedir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_removefile",
+        "message": "删除文件 %1",
+        "uiMessage": "删除文件 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.removefile",
+        "call": "os.removefile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_renamefile",
+        "message": "重命名 %1 为 %2",
+        "uiMessage": "重命名 %1 为 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.renamefile",
+        "call": "os.renamefile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_cwd",
+        "message": "当前目录",
+        "uiMessage": "当前目录",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.cwd",
+        "call": "os.cwd",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_chdir",
+        "message": "切换目录 %1",
+        "uiMessage": "切换目录 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.chdir",
+        "call": "os.chdir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_getenv",
+        "message": "环境变量 %1",
+        "uiMessage": "环境变量 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.getenv",
+        "call": "os.getenv",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_pathjoin",
+        "message": "拼接路径 %1 和 %2",
+        "uiMessage": "拼接路径 %1 和 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.pathjoin",
+        "call": "os.pathjoin",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_runcmd",
+        "message": "运行命令 %1",
+        "uiMessage": "运行命令 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.runcmd",
+        "call": "os.runcmd",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_basename",
+        "message": "路径 %1 的文件名",
+        "uiMessage": "路径 %1 的文件名",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.basename",
+        "call": "os.basename",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_dirname",
+        "message": "路径 %1 的目录名",
+        "uiMessage": "路径 %1 的目录名",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.dirname",
+        "call": "os.dirname",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_extname",
+        "message": "路径 %1 的扩展名",
+        "uiMessage": "路径 %1 的扩展名",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.extname",
+        "call": "os.extname",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_abspath",
+        "message": "路径 %1 的绝对路径",
+        "uiMessage": "路径 %1 的绝对路径",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.abspath",
+        "call": "os.abspath",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_tempdir",
+        "message": "临时目录",
+        "uiMessage": "临时目录",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.tempdir",
+        "call": "os.tempdir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_homedir",
+        "message": "用户目录",
+        "uiMessage": "用户目录",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.homedir",
+        "call": "os.homedir",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_copyfile",
+        "message": "复制文件 %1 到 %2",
+        "uiMessage": "复制文件 %1 到 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.copyfile",
+        "call": "os.copyfile",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_mtime",
+        "message": "文件 %1 的修改时间",
+        "uiMessage": "文件 %1 的修改时间",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.mtime",
+        "call": "os.mtime",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_setenv",
+        "message": "设置环境变量 %1 为 %2",
+        "uiMessage": "设置环境变量 %1 为 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.setenv",
+        "call": "os.setenv",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_args",
+        "message": "命令行参数",
+        "uiMessage": "命令行参数",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.args",
+        "call": "os.args",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_pid",
+        "message": "进程号",
+        "uiMessage": "进程号",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.pid",
+        "call": "os.pid",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_exit",
+        "message": "退出码 %1",
+        "uiMessage": "退出码 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.exit",
+        "call": "os.exit",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_platform",
+        "message": "平台名称",
+        "uiMessage": "平台名称",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.platform",
+        "call": "os.platform",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_os_sleep",
+        "message": "等待 %1 秒",
+        "uiMessage": "等待 %1 秒",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "os",
+        "source": "function",
+        "ast": "os.sleep",
+        "call": "os.sleep",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_sort",
+        "message": "把 %1 排序",
+        "uiMessage": "把 %1 排序",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.sort",
+        "call": "data.sort",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_sort_by",
+        "message": "按 %2 排序 %1",
+        "uiMessage": "按 %2 排序 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.sort_by",
+        "call": "data.sort_by",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_max",
+        "message": "%1 的最大值",
+        "uiMessage": "%1 的最大值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.max",
+        "call": "data.max",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_min",
+        "message": "%1 的最小值",
+        "uiMessage": "%1 的最小值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.min",
+        "call": "data.min",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_sum",
+        "message": "%1 的总和",
+        "uiMessage": "%1 的总和",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.sum",
+        "call": "data.sum",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_avg",
+        "message": "%1 的平均值",
+        "uiMessage": "%1 的平均值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.avg",
+        "call": "data.avg",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_median",
+        "message": "%1 的中位数",
+        "uiMessage": "%1 的中位数",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.median",
+        "call": "data.median",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_stdev",
+        "message": "%1 的标准差",
+        "uiMessage": "%1 的标准差",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.stdev",
+        "call": "data.stdev",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_count",
+        "message": "%1 中 %2 的个数",
+        "uiMessage": "%1 中 %2 的个数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.count",
+        "call": "data.count",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_freq",
+        "message": "%1 的频率表",
+        "uiMessage": "%1 的频率表",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.freq",
+        "call": "data.freq",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_unique",
+        "message": "%1 去重",
+        "uiMessage": "%1 去重",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.unique",
+        "call": "data.unique",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_flatten",
+        "message": "展平 %1",
+        "uiMessage": "展平 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.flatten",
+        "call": "data.flatten",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_chunk",
+        "message": "把 %1 按 %2 个一组切分",
+        "uiMessage": "把 %1 按 %2 个一组切分",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.chunk",
+        "call": "data.chunk",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_zip",
+        "message": "合并 %1 和 %2",
+        "uiMessage": "合并 %1 和 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.zip",
+        "call": "data.zip",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_enumerate",
+        "message": "给 %1 编号",
+        "uiMessage": "给 %1 编号",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.enumerate",
+        "call": "data.enumerate",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_reverse",
+        "message": "反转 %1",
+        "uiMessage": "反转 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.reverse",
+        "call": "data.reverse",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_slice",
+        "message": "取 %1 的第 %2 到第 %3 项",
+        "uiMessage": "取 %1 的第 %2 到第 %3 项",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
+        ],
+        "paramTypes": [
+            "list",
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.slice",
+        "call": "data.slice",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_is_empty",
+        "message": "%1 是否为空",
+        "uiMessage": "%1 是否为空",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.is_empty",
+        "call": "data.is_empty",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_keys",
+        "message": "%1 的所有键",
+        "uiMessage": "%1 的所有键",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.keys",
+        "call": "data.keys",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_values",
+        "message": "%1 的所有值",
+        "uiMessage": "%1 的所有值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.values",
+        "call": "data.values",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_entries",
+        "message": "%1 的所有键值",
+        "uiMessage": "%1 的所有键值",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.entries",
+        "call": "data.entries",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_merge",
+        "message": "合并 %1 和 %2",
+        "uiMessage": "合并 %1 和 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "dict",
+            "dict"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.merge",
+        "call": "data.merge",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_pick",
+        "message": "从 %1 中挑出 %2",
+        "uiMessage": "从 %1 中挑出 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "dict",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.pick",
+        "call": "data.pick",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_omit",
+        "message": "从 %1 中去掉 %2",
+        "uiMessage": "从 %1 中去掉 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "dict",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.omit",
+        "call": "data.omit",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_get",
+        "message": "从 %1 中读取 %2",
+        "uiMessage": "从 %1 中读取 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "dict",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.get",
+        "call": "data.get",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_require",
+        "message": "从 %1 中取出必有的 %2",
+        "uiMessage": "从 %1 中取出必有的 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "dict",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.require",
+        "call": "data.require",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_tally",
+        "message": "统计 %1",
+        "uiMessage": "统计 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.tally",
+        "call": "data.tally",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_map",
+        "message": "对 %1 的每一项执行 %2",
+        "uiMessage": "对 %1 的每一项执行 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.map",
+        "call": "data.map",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_filter",
+        "message": "用 %2 过滤 %1",
+        "uiMessage": "用 %2 过滤 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.filter",
+        "call": "data.filter",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_reduce",
+        "message": "用 %2 汇总 %1",
+        "uiMessage": "用 %2 汇总 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.reduce",
+        "call": "data.reduce",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_groupby",
+        "message": "按 %2 分组 %1",
+        "uiMessage": "按 %2 分组 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.groupby",
+        "call": "data.groupby",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_index_by",
+        "message": "按 %2 给 %1 建索引",
+        "uiMessage": "按 %2 给 %1 建索引",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.index_by",
+        "call": "data.index_by",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_any",
+        "message": "%1 中有任意项满足 %2",
+        "uiMessage": "%1 中有任意项满足 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.any",
+        "call": "data.any",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_all",
+        "message": "%1 中所有项都满足 %2",
+        "uiMessage": "%1 中所有项都满足 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.all",
+        "call": "data.all",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_find",
+        "message": "在 %1 中查找 %2",
+        "uiMessage": "在 %1 中查找 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.find",
+        "call": "data.find",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_data_find_index",
+        "message": "在 %1 中查找 %2 的下标",
+        "uiMessage": "在 %1 中查找 %2 的下标",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "function"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "data",
+        "source": "function",
+        "ast": "data.find_index",
+        "call": "data.find_index",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_json_parse",
+        "message": "解析 JSON %1",
+        "uiMessage": "解析 JSON %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "json",
+        "source": "function",
+        "ast": "json.parse",
+        "call": "json.parse",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_json_stringify",
+        "message": "转成 JSON %1",
+        "uiMessage": "转成 JSON %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "json",
+        "source": "function",
+        "ast": "json.stringify",
+        "call": "json.stringify",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_json_pretty",
+        "message": "格式化 JSON %1",
+        "uiMessage": "格式化 JSON %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "json",
+        "source": "function",
+        "ast": "json.pretty",
+        "call": "json.pretty",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_json_valid",
+        "message": "JSON %1 是否合法",
+        "uiMessage": "JSON %1 是否合法",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "json",
+        "source": "function",
+        "ast": "json.valid",
+        "call": "json.valid",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_json_try_parse",
+        "message": "尝试解析 JSON %1",
+        "uiMessage": "尝试解析 JSON %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "json",
+        "source": "function",
+        "ast": "json.try_parse",
+        "call": "json.try_parse",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_now",
+        "message": "当前时间",
+        "uiMessage": "当前时间",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.now",
+        "call": "time.now",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_timestamp",
+        "message": "时间戳",
+        "uiMessage": "时间戳",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.timestamp",
+        "call": "time.timestamp",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_millis",
+        "message": "当前毫秒",
+        "uiMessage": "当前毫秒",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.millis",
+        "call": "time.millis",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_sleep",
+        "message": "等待 %1 秒",
+        "uiMessage": "等待 %1 秒",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.sleep",
+        "call": "time.sleep",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_mark",
+        "message": "标记时间",
+        "uiMessage": "标记时间",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.mark",
+        "call": "time.mark",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_since",
+        "message": "距离标记 %1 的时长",
+        "uiMessage": "距离标记 %1 的时长",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.since",
+        "call": "time.since",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_format",
+        "message": "把 %1 格式化为 %2",
+        "uiMessage": "把 %1 格式化为 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.format",
+        "call": "time.format",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_parse",
+        "message": "把 %1 按 %2 解析",
+        "uiMessage": "把 %1 按 %2 解析",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.parse",
+        "call": "time.parse",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_parts",
+        "message": "拆分时间 %1",
+        "uiMessage": "拆分时间 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.parts",
+        "call": "time.parts",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_add",
+        "message": "把 %1 加 %2 秒",
+        "uiMessage": "把 %1 加 %2 秒",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.add",
+        "call": "time.add",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_diff",
+        "message": "%1 和 %2 的时间差",
+        "uiMessage": "%1 和 %2 的时间差",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "any",
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.diff",
+        "call": "time.diff",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_time_iso",
+        "message": "ISO 时间 %1",
+        "uiMessage": "ISO 时间 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "time",
+        "source": "function",
+        "ast": "time.iso",
+        "call": "time.iso",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_rand",
+        "message": "%1 到 %2 的随机整数",
+        "uiMessage": "%1 到 %2 的随机整数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.rand",
+        "call": "random.rand",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_float",
+        "message": "%1 到 %2 的随机小数",
+        "uiMessage": "%1 到 %2 的随机小数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.float",
+        "call": "random.float",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_choice",
+        "message": "从 %1 中随机选一个",
+        "uiMessage": "从 %1 中随机选一个",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.choice",
+        "call": "random.choice",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_shuffle",
+        "message": "打乱 %1",
+        "uiMessage": "打乱 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.shuffle",
+        "call": "random.shuffle",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_sample",
+        "message": "从 %1 中随机取 %2 个",
+        "uiMessage": "从 %1 中随机取 %2 个",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.sample",
+        "call": "random.sample",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_seed",
+        "message": "随机种子 %1",
+        "uiMessage": "随机种子 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.seed",
+        "call": "random.seed",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_gauss",
+        "message": "均值 %1 标准差 %2 的正态随机数",
+        "uiMessage": "均值 %1 标准差 %2 的正态随机数",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.gauss",
+        "call": "random.gauss",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_random_weighted",
+        "message": "按权重 %2 从 %1 中随机选",
+        "uiMessage": "按权重 %2 从 %1 中随机选",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "random",
+        "source": "function",
+        "ast": "random.weighted",
+        "call": "random.weighted",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_clear",
+        "message": "清空终端",
+        "uiMessage": "清空终端",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.clear",
+        "call": "ui.clear",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_clear_line",
+        "message": "清除当前行",
+        "uiMessage": "清除当前行",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.clear_line",
+        "call": "ui.clear_line",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_color",
+        "message": "用颜色 %1 输出 %2",
+        "uiMessage": "用颜色 %1 输出 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.color",
+        "call": "ui.color",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_progress",
+        "message": "显示进度 %1 / %2",
+        "uiMessage": "显示进度 %1 / %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.progress",
+        "call": "ui.progress",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_menu",
+        "message": "显示菜单 %1，选项 %2",
+        "uiMessage": "显示菜单 %1，选项 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.menu",
+        "call": "ui.menu",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_input",
+        "message": "输入提示 %1",
+        "uiMessage": "输入提示 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.input",
+        "call": "ui.input",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_table",
+        "message": "显示表格 %1，标题 %2",
+        "uiMessage": "显示表格 %1，标题 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "list",
+            "list"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.table",
+        "call": "ui.table",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_bar",
+        "message": "显示进度条 %1 / %2",
+        "uiMessage": "显示进度条 %1 / %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "number",
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.bar",
+        "call": "ui.bar",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_title",
+        "message": "显示标题 %1",
+        "uiMessage": "显示标题 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.title",
+        "call": "ui.title",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_ui_spinner",
+        "message": "加载动画 %1",
+        "uiMessage": "加载动画 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "looks",
+        "group": "ui",
+        "source": "function",
+        "ast": "ui.spinner",
+        "call": "ui.spinner",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_findall",
+        "message": "在 %1 中查找所有 %2",
+        "uiMessage": "在 %1 中查找所有 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.findall",
+        "call": "re.findall",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_match",
+        "message": "从 %1 开头匹配 %2",
+        "uiMessage": "从 %1 开头匹配 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.match",
+        "call": "re.match",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_search",
+        "message": "在 %1 中搜索 %2",
+        "uiMessage": "在 %1 中搜索 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.search",
+        "call": "re.search",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_test",
+        "message": "%1 是否匹配 %2",
+        "uiMessage": "%1 是否匹配 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.test",
+        "call": "re.test",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_replace",
+        "message": "把 %1 中匹配 %2 的部分换成 %3",
+        "uiMessage": "把 %1 中匹配 %2 的部分换成 %3",
+        "params": [
+            "参数1",
+            "参数2",
+            "参数3"
+        ],
+        "paramTypes": [
+            "text",
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.replace",
+        "call": "re.replace",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_split",
+        "message": "按正则 %2 拆分 %1",
+        "uiMessage": "按正则 %2 拆分 %1",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.split",
+        "call": "re.split",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_re_escape",
+        "message": "转义正则文本 %1",
+        "uiMessage": "转义正则文本 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "operators",
+        "group": "re",
+        "source": "function",
+        "ast": "re.escape",
+        "call": "re.escape",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_fetch",
+        "message": "获取网页 %1",
+        "uiMessage": "获取网页 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.fetch",
+        "call": "net.fetch",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_post",
+        "message": "向 %1 提交 %2",
+        "uiMessage": "向 %1 提交 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.post",
+        "call": "net.post",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_request",
+        "message": "请求 %1，方法 %2",
+        "uiMessage": "请求 %1，方法 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.request",
+        "call": "net.request",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_download",
+        "message": "下载 %1 到 %2",
+        "uiMessage": "下载 %1 到 %2",
+        "params": [
+            "参数1",
+            "参数2"
+        ],
+        "paramTypes": [
+            "text",
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.download",
+        "call": "net.download",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_encode",
+        "message": "URL 编码 %1",
+        "uiMessage": "URL 编码 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.encode",
+        "call": "net.encode",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_decode",
+        "message": "URL 解码 %1",
+        "uiMessage": "URL 解码 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.decode",
+        "call": "net.decode",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_query",
+        "message": "解析查询串 %1",
+        "uiMessage": "解析查询串 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "text"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.query",
+        "call": "net.query",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_listen",
+        "message": "监听端口 %1",
+        "uiMessage": "监听端口 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "number"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.listen",
+        "call": "net.listen",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_server_close",
+        "message": "关闭服务器 %1",
+        "uiMessage": "关闭服务器 %1",
+        "params": [
+            "参数1"
+        ],
+        "paramTypes": [
+            "any"
+        ],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.server_close",
+        "call": "net.server_close",
+        "method": null
+    },
+    {
+        "type": "copper_stdlib_net_ip",
+        "message": "本机 IP",
+        "uiMessage": "本机 IP",
+        "params": [],
+        "paramTypes": [],
+        "inputs": [],
+        "body": false,
+        "reporter": true,
+        "boolean": false,
+        "category": "sensing",
+        "group": "net",
+        "source": "function",
+        "ast": "net.ip",
+        "call": "net.ip",
+        "method": null
     }
 ];
 
-const COPPER_TOOLBOX_XML = "    <category name=\"控制\" id=\"control\" colour=\"#FFAB19\" secondaryColour=\"#CF8B17\" iconURI=\"/blocks-media/floatlab/control.svg\">\n        <block type=\"copper_core_for_range\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value></block>\n        <block type=\"copper_core_for_to\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value></block>\n        <block type=\"copper_core_for_in\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">x</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_core_main_loop\"></block>\n        <block type=\"copper_core_if_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_elif_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_else\"></block>\n        <block type=\"copper_core_if_elif_else\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_while_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_break\"></block>\n        <block type=\"copper_core_continue\"></block>\n        <block type=\"copper_core_wait_to\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_if_out\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_wait\"></block>\n        <block type=\"copper_core_stop\"></block>\n        <block type=\"copper_core_try\"></block>\n        <block type=\"copper_core_throw\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"变量\" id=\"data\" colour=\"#FF8C1A\" secondaryColour=\"#DB6E00\" iconURI=\"/blocks-media/floatlab/variables.svg\">\n        <block type=\"copper_core_var_decl\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_var_assign\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_var_inc\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_var_dec\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_new\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_del\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_insert\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_rep\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_read\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_in\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_new\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_set\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_dict_read\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_core_dict_del\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_core_dict_allkey\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_allval\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_in\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_op_deref\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_upper\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_lower\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_trim\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_split\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_chars\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_to_int\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_to_float\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_pop\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sort\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_reverse\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sum\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_clear\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_keys\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_values\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_items\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"函数\" id=\"procedures\" colour=\"#FF6680\" secondaryColour=\"#FF3355\" iconURI=\"/blocks-media/floatlab/myblocks.svg\">\n        <block type=\"copper_core_return\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_func_def\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_func_call\"></block>\n        <block type=\"copper_core_class_def\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">名称</field></shadow></value></block>\n        <block type=\"copper_core_field_decl\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_method_def\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_new\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_member_access\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字段</field></shadow></value></block>\n        <block type=\"copper_core_member_assign\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字段</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_multi_return\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"运算\" id=\"operators\" colour=\"#40BF4A\" secondaryColour=\"#389438\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <block type=\"copper_core_math_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_sub\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_mul\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_div\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_mod\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_pow\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_sqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_abs\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_floor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_ceil\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_round\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_lt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_eq\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_gt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_and\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_or\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_not\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_join\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_char\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value></block>\n        <block type=\"copper_core_str_len\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_contain\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op____\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op____\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_ternary\"><value name=\"COND\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"THEN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ELSE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_cos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_tan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_asin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_acos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_exp\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_min\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_max\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_idiv\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_random\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_alloc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_free\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_int\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_float\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_str\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_bool\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_type\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_len\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_range\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallkey\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallval\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_upper\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_lower\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_trim\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_split\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_indexof\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_substr\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"侦测\" id=\"sensing\" colour=\"#4CBFE6\" secondaryColour=\"#2E8EB8\" iconURI=\"/blocks-media/floatlab/sensing.svg\">\n        <block type=\"copper_core_print\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_ask\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">你好</field></shadow></value></block>\n        <block type=\"copper_core_ans\"></block>\n        <block type=\"copper_core_time_read\"></block>\n        <block type=\"copper_core_time_res\"></block>\n        <block type=\"copper_core_import_file\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_import_folder\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_group_start\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_x\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_y\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_sprite_x\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_sprite_y\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_hit\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_dist\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down\"></block>\n        <block type=\"copper_core_mouse_down_on\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_edgehit\"></block>\n        <block type=\"copper_core_hit_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_hit_color\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_hit_colors\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"运动\" id=\"motion\" colour=\"#4C97FF\" secondaryColour=\"#3373CC\" iconURI=\"/blocks-media/floatlab/motion.svg\">\n        <block type=\"float_stage_clear\"></block>\n        <block type=\"float_stage_move\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_jump\"></block>\n        <block type=\"float_stage_rotright\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_rotleft\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_dir\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_gotoxy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_sety\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"外观\" id=\"looks\" colour=\"#9966FF\" secondaryColour=\"#774DCB\" iconURI=\"/blocks-media/floatlab/looks.svg\">\n        <block type=\"float_stage_show\"></block>\n        <block type=\"float_stage_hide\"></block>\n        <block type=\"float_stage_setsizepct\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addsizepct\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setbrightness\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setcolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addcolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setalpha\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_switchcost\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_nextcost\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_prevcost\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_costnum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_dirsprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_flipx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_flipy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setflipx\"></block>\n        <block type=\"float_stage_setflipy\"></block>\n        <block type=\"float_stage_flip_mode\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"画笔\" id=\"pen\" colour=\"#0FBD8C\" secondaryColour=\"#0B8E69\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <block type=\"float_stage_pendown\"></block>\n        <block type=\"float_stage_penup\"></block>\n        <block type=\"float_stage_clearpen\"></block>\n        <block type=\"float_stage_pencolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_pensize\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_stamp\"></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"事件\" id=\"event\" colour=\"#FFD500\" secondaryColour=\"#CC9900\" iconURI=\"/blocks-media/floatlab/events.svg\">\n        <block type=\"float_stage_clone\"></block>\n        <block type=\"float_stage_clone_del_all\"></block>\n        <block type=\"float_stage_clone_limit\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_click_pause\"></block>\n        <block type=\"float_stage_click_stop\"></block>\n        <block type=\"float_stage_on_code_change\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_time_trigger\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_var_trigger\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_sendbc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_sendbc_wait\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_var_display\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>";
+const COPPER_TOOLBOX_XML = "    <category name=\"控制\" id=\"control\" colour=\"#FFAB19\" secondaryColour=\"#CF8B17\" iconURI=\"/blocks-media/floatlab/control.svg\">\n        <block type=\"copper_core_break\"></block>\n        <block type=\"copper_core_continue\"></block>\n        <block type=\"copper_core_try\"></block>\n        <block type=\"copper_core_throw\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"变量\" id=\"data\" colour=\"#FF8C1A\" secondaryColour=\"#DB6E00\" iconURI=\"/blocks-media/floatlab/variables.svg\">\n\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"函数\" id=\"procedures\" colour=\"#FF6680\" secondaryColour=\"#FF3355\" iconURI=\"/blocks-media/floatlab/myblocks.svg\">\n\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"运算\" id=\"operators\" colour=\"#40BF4A\" secondaryColour=\"#389438\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <label text=\"数学\"/>\n        <block type=\"copper_builtin_abs\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_floor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_ceil\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_round\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sqrt2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_pow\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_mod\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_min\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_max\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_idiv\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_random\"></block>\n        <block type=\"copper_builtin_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_cos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_tan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_asin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_acos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log10\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log1p\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_exp\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_expm1\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_hypot\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_trunc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sign\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_gcd\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_lcm\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_factorial\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_comb\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_perm\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isfinite\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isinf\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isnan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_near\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_degrees\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_radians\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_pi\"></block>\n        <block type=\"copper_builtin_e\"></block>\n        <block type=\"copper_builtin_tau\"></block>\n        <block type=\"copper_builtin_inf\"></block>\n        <block type=\"copper_builtin_nan\"></block>\n        <block type=\"copper_builtin_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sub\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_mul\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_div\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"逻辑与比较\"/>\n        <block type=\"copper_builtin_eq\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_lt\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_gt\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_not\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_builtin_and\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value><value name=\"ARG1\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_builtin_or\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value><value name=\"ARG1\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本\"/>\n        <block type=\"copper_builtin_str\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_join\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_upper\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_lower\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_trim\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_substr\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_strlen\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_contain\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_indexof\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_char\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_charcode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_charfrom\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_strfind\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本操作\"/>\n        <block type=\"copper_method_string_upper\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_lower\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_trim\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_replace\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_string_find\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_contains\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_starts_with\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_ends_with\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_substr\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_repeat\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_chars\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_to_int\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_to_float\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"列表与集合\"/>\n        <block type=\"copper_builtin_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_sorted\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_builtin_range\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_listin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"列表操作\"/>\n        <block type=\"copper_method_list_push\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_pop\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_insert\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_list_remove\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_index_of\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_contains\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_join\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_sort\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_reverse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_slice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_clear\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"字典\"/>\n        <block type=\"copper_builtin_dictallkey\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallval\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_builtin_dictin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"字典操作\"/>\n        <block type=\"copper_method_dict_keys\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_values\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_items\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_has\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_remove\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_get\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_set\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_dict_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"内存\"/>\n        <block type=\"copper_builtin_alloc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_free\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"类型转换\"/>\n        <block type=\"copper_builtin_int\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_float\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_bool\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_type\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"数据表\"/>\n        <block type=\"copper_stdlib_data_sort\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_sort_by\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_max\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_min\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_sum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_avg\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_median\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_stdev\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_count\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_freq\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_unique\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_flatten\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_chunk\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_zip\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_enumerate\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_reverse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_slice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_is_empty\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_keys\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_values\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_entries\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_merge\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_pick\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_omit\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_get\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_require\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_tally\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_map\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_filter\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_reduce\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_groupby\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_index_by\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_any\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_all\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_find\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_find_index\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"数据交换\"/>\n        <block type=\"copper_stdlib_json_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_stringify\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_pretty\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_valid\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_try_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"随机数\"/>\n        <block type=\"copper_stdlib_random_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_float\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_choice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_shuffle\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_sample\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_seed\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_gauss\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_weighted\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本匹配\"/>\n        <block type=\"copper_stdlib_re_findall\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_match\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_search\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_test\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_replace\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_escape\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"指针\"/>\n        <block type=\"copper_op_address\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_deref\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_ptr_write\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">指针</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">值</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"侦测\" id=\"sensing\" colour=\"#4CBFE6\" secondaryColour=\"#2E8EB8\" iconURI=\"/blocks-media/floatlab/sensing.svg\">\n        <block type=\"copper_core_print\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_time_read\"></block>\n        <block type=\"copper_core_time_res\"></block>\n        <block type=\"copper_core_import_file\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_import_folder\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_group_start\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">组名</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_on\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <label text=\"文件与系统\"/>\n        <block type=\"copper_builtin_readfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_writefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_appendfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_hasfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_now\"></block>\n        <block type=\"copper_builtin_fetch\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_post\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_cwd\"></block>\n        <block type=\"copper_builtin_chdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_listdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_makedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_removedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_removefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_renamefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_exists\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_isfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_isdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_filesize\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_getenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_pathjoin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_runcmd\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_osname\"></block>\n        <sep gap=\"18\"/>\n        <label text=\"文件与环境\"/>\n        <block type=\"copper_stdlib_os_readfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_writefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_appendfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_hasfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_exists\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_isfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_isdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_filesize\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_listdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_makedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_removedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_removefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_renamefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_cwd\"></block>\n        <block type=\"copper_stdlib_os_chdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_getenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_pathjoin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_runcmd\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_basename\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_dirname\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_extname\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_abspath\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_tempdir\"></block>\n        <block type=\"copper_stdlib_os_homedir\"></block>\n        <block type=\"copper_stdlib_os_copyfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_mtime\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_setenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_args\"></block>\n        <block type=\"copper_stdlib_os_pid\"></block>\n        <block type=\"copper_stdlib_os_exit\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_platform\"></block>\n        <block type=\"copper_stdlib_os_sleep\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"日期与时间\"/>\n        <block type=\"copper_stdlib_time_now\"></block>\n        <block type=\"copper_stdlib_time_timestamp\"></block>\n        <block type=\"copper_stdlib_time_millis\"></block>\n        <block type=\"copper_stdlib_time_sleep\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_mark\"></block>\n        <block type=\"copper_stdlib_time_since\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_format\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_parts\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_add\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_diff\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_iso\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"网络\"/>\n        <block type=\"copper_stdlib_net_fetch\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_post\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_request\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_download\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_encode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_decode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_query\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_listen\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_server_close\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_ip\"></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"运动\" id=\"motion\" colour=\"#4C97FF\" secondaryColour=\"#3373CC\" iconURI=\"/blocks-media/floatlab/motion.svg\">\n\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"外观\" id=\"looks\" colour=\"#9966FF\" secondaryColour=\"#774DCB\" iconURI=\"/blocks-media/floatlab/looks.svg\">\n        <label text=\"界面\"/>\n        <block type=\"copper_stdlib_ui_clear\"></block>\n        <block type=\"copper_stdlib_ui_clear_line\"></block>\n        <block type=\"copper_stdlib_ui_color\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_progress\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_menu\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_input\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_table\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_bar\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_title\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_spinner\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>\n    <category name=\"画笔\" id=\"pen\" colour=\"#0FBD8C\" secondaryColour=\"#0B8E69\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n\n        <sep gap=\"36\"/>\n    </category>";
 
 const COPPER_TOOLBOX_XML_BY_CATEGORY = {
-    "control": "    <category name=\"控制\" id=\"control\" colour=\"#FFAB19\" secondaryColour=\"#CF8B17\" iconURI=\"/blocks-media/floatlab/control.svg\">\n        <block type=\"copper_core_for_range\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow></value></block>\n        <block type=\"copper_core_for_to\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value></block>\n        <block type=\"copper_core_for_in\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">x</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_core_main_loop\"></block>\n        <block type=\"copper_core_if_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_elif_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_else\"></block>\n        <block type=\"copper_core_if_elif_else\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_while_block\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_break\"></block>\n        <block type=\"copper_core_continue\"></block>\n        <block type=\"copper_core_wait_to\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_if_out\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_core_wait\"></block>\n        <block type=\"copper_core_stop\"></block>\n        <block type=\"copper_core_try\"></block>\n        <block type=\"copper_core_throw\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "data": "    <category name=\"变量\" id=\"data\" colour=\"#FF8C1A\" secondaryColour=\"#DB6E00\" iconURI=\"/blocks-media/floatlab/variables.svg\">\n        <block type=\"copper_core_var_decl\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_var_assign\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_var_inc\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_var_dec\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_new\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_del\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_insert\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_rep\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_read\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_list_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_list_in\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_new\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_set\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_dict_read\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_core_dict_del\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_core_dict_allkey\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_allval\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_dict_in\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">键</field></shadow></value></block>\n        <block type=\"copper_op_deref\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_upper\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_lower\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_trim\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_split\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_chars\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_to_int\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_to_float\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_pop\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sort\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_reverse\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sum\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_clear\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_keys\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_values\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_items\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_dict_len\"><value name=\"RECEIVER\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "procedures": "    <category name=\"函数\" id=\"procedures\" colour=\"#FF6680\" secondaryColour=\"#FF3355\" iconURI=\"/blocks-media/floatlab/myblocks.svg\">\n        <block type=\"copper_core_return\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_func_def\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_func_call\"></block>\n        <block type=\"copper_core_class_def\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">名称</field></shadow></value></block>\n        <block type=\"copper_core_field_decl\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_method_def\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_new\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_member_access\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字段</field></shadow></value></block>\n        <block type=\"copper_core_member_assign\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字段</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_multi_return\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "operators": "    <category name=\"运算\" id=\"operators\" colour=\"#40BF4A\" secondaryColour=\"#389438\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <block type=\"copper_core_math_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_sub\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_mul\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_div\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_mod\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_pow\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_sqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_abs\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_floor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_ceil\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_math_round\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_lt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_eq\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_cmp_gt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_and\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_or\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_logic_not\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_join\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_char\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">i</field></shadow></value></block>\n        <block type=\"copper_core_str_len\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_str_contain\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op____\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op____\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op___\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"B\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_ternary\"><value name=\"COND\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"THEN\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ELSE\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_unary__\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_cos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_tan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_asin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_acos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_exp\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_min\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_max\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_idiv\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_random\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_alloc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_free\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_int\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_float\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_str\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_bool\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_type\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_len\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_range\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallkey\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallval\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_upper\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_lower\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_trim\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_split\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_indexof\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_substr\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "sensing": "    <category name=\"侦测\" id=\"sensing\" colour=\"#4CBFE6\" secondaryColour=\"#2E8EB8\" iconURI=\"/blocks-media/floatlab/sensing.svg\">\n        <block type=\"copper_core_print\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_ask\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">你好</field></shadow></value></block>\n        <block type=\"copper_core_ans\"></block>\n        <block type=\"copper_core_time_read\"></block>\n        <block type=\"copper_core_time_res\"></block>\n        <block type=\"copper_core_import_file\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_import_folder\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_group_start\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_x\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_y\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_sprite_x\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_sprite_y\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_mouse_hit\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_dist\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down\"></block>\n        <block type=\"copper_core_mouse_down_on\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_edgehit\"></block>\n        <block type=\"copper_core_hit_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_hit_color\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_hit_colors\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "motion": "    <category name=\"运动\" id=\"motion\" colour=\"#4C97FF\" secondaryColour=\"#3373CC\" iconURI=\"/blocks-media/floatlab/motion.svg\">\n        <block type=\"float_stage_clear\"></block>\n        <block type=\"float_stage_move\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_jump\"></block>\n        <block type=\"float_stage_rotright\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_rotleft\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_dir\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_gotoxy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_sety\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "looks": "    <category name=\"外观\" id=\"looks\" colour=\"#9966FF\" secondaryColour=\"#774DCB\" iconURI=\"/blocks-media/floatlab/looks.svg\">\n        <block type=\"float_stage_show\"></block>\n        <block type=\"float_stage_hide\"></block>\n        <block type=\"float_stage_setsizepct\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addsizepct\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setbrightness\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setcolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_addcolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setalpha\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_switchcost\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_nextcost\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_prevcost\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_costnum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_dirsprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_flipx\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_flipy\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_setflipx\"></block>\n        <block type=\"float_stage_setflipy\"></block>\n        <block type=\"float_stage_flip_mode\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "pen": "    <category name=\"画笔\" id=\"pen\" colour=\"#0FBD8C\" secondaryColour=\"#0B8E69\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <block type=\"float_stage_pendown\"></block>\n        <block type=\"float_stage_penup\"></block>\n        <block type=\"float_stage_clearpen\"></block>\n        <block type=\"float_stage_pencolor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_pensize\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_stamp\"></block>\n        <sep gap=\"36\"/>\n    </category>",
-    "event": "    <category name=\"事件\" id=\"event\" colour=\"#FFD500\" secondaryColour=\"#CC9900\" iconURI=\"/blocks-media/floatlab/events.svg\">\n        <block type=\"float_stage_clone\"></block>\n        <block type=\"float_stage_clone_del_all\"></block>\n        <block type=\"float_stage_clone_limit\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_click_pause\"></block>\n        <block type=\"float_stage_click_stop\"></block>\n        <block type=\"float_stage_on_code_change\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_time_trigger\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_var_trigger\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"float_stage_sendbc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_sendbc_wait\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"float_stage_var_display\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>"
+    "control": "    <category name=\"控制\" id=\"control\" colour=\"#FFAB19\" secondaryColour=\"#CF8B17\" iconURI=\"/blocks-media/floatlab/control.svg\">\n        <block type=\"copper_core_break\"></block>\n        <block type=\"copper_core_continue\"></block>\n        <block type=\"copper_core_try\"></block>\n        <block type=\"copper_core_throw\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"36\"/>\n    </category>",
+    "data": "    <category name=\"变量\" id=\"data\" colour=\"#FF8C1A\" secondaryColour=\"#DB6E00\" iconURI=\"/blocks-media/floatlab/variables.svg\">\n\n        <sep gap=\"36\"/>\n    </category>",
+    "procedures": "    <category name=\"函数\" id=\"procedures\" colour=\"#FF6680\" secondaryColour=\"#FF3355\" iconURI=\"/blocks-media/floatlab/myblocks.svg\">\n\n        <sep gap=\"36\"/>\n    </category>",
+    "operators": "    <category name=\"运算\" id=\"operators\" colour=\"#40BF4A\" secondaryColour=\"#389438\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n        <label text=\"数学\"/>\n        <block type=\"copper_builtin_abs\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_floor\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_ceil\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_round\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sqrt2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_pow\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_mod\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_min\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_max\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_idiv\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_random\"></block>\n        <block type=\"copper_builtin_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_cos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_tan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_asin\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_acos\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_atan2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log2\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log10\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_log1p\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_exp\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_expm1\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_hypot\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_trunc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sign\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_gcd\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_lcm\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_factorial\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_comb\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_perm\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isqrt\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isfinite\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isinf\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_isnan\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_near\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_degrees\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_radians\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_pi\"></block>\n        <block type=\"copper_builtin_e\"></block>\n        <block type=\"copper_builtin_tau\"></block>\n        <block type=\"copper_builtin_inf\"></block>\n        <block type=\"copper_builtin_nan\"></block>\n        <block type=\"copper_builtin_add\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_sub\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_mul\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_div\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"逻辑与比较\"/>\n        <block type=\"copper_builtin_eq\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_lt\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_gt\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_not\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_builtin_and\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value><value name=\"ARG1\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <block type=\"copper_builtin_or\"><value name=\"ARG0\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value><value name=\"ARG1\"><shadow type=\"logic_boolean\"><field name=\"BOOL\">TRUE</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本\"/>\n        <block type=\"copper_builtin_str\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_join\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_upper\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_lower\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_trim\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_substr\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_strlen\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_contain\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_indexof\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_char\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_charcode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_charfrom\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_strfind\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本操作\"/>\n        <block type=\"copper_method_string_upper\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_lower\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_trim\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_replace\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_string_find\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_contains\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_starts_with\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_ends_with\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_string_substr\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_repeat\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_string_chars\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_to_int\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_to_float\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_method_string_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"列表与集合\"/>\n        <block type=\"copper_builtin_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_sorted\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_builtin_range\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_listin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"列表操作\"/>\n        <block type=\"copper_method_list_push\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_pop\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_insert\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_list_remove\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_index_of\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_contains\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_join\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_list_sort\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_reverse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_slice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_method_list_sum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_clear\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_method_list_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"字典\"/>\n        <block type=\"copper_builtin_dictallkey\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_builtin_dictallval\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_builtin_dictin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"字典操作\"/>\n        <block type=\"copper_method_dict_keys\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_values\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_items\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_method_dict_has\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_remove\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_get\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_method_dict_set\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_method_dict_len\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"内存\"/>\n        <block type=\"copper_builtin_alloc\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_builtin_free\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"类型转换\"/>\n        <block type=\"copper_builtin_int\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_float\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_bool\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_type\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"数据表\"/>\n        <block type=\"copper_stdlib_data_sort\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_sort_by\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_max\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_min\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_sum\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_avg\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_median\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_stdev\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_count\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_freq\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_unique\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_flatten\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_chunk\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_zip\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_enumerate\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_reverse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_slice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG2\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_is_empty\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_keys\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_values\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_entries\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_merge\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_pick\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_omit\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_get\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_require\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">字典</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_tally\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_map\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_filter\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_reduce\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_groupby\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_index_by\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_any\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_all\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_find\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <block type=\"copper_stdlib_data_find_index\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">函数</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"数据交换\"/>\n        <block type=\"copper_stdlib_json_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_stringify\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_pretty\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_valid\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_json_try_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"随机数\"/>\n        <block type=\"copper_stdlib_random_rand\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_float\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_choice\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_shuffle\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_sample\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_seed\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_gauss\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_random_weighted\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"文本匹配\"/>\n        <block type=\"copper_stdlib_re_findall\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_match\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_search\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_test\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_replace\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value><value name=\"ARG2\"><shadow type=\"text\"><field name=\"TEXT\">参数3</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_split\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_re_escape\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"指针\"/>\n        <block type=\"copper_op_address\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_deref\"><value name=\"A\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_op_ptr_write\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">指针</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">值</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>",
+    "sensing": "    <category name=\"侦测\" id=\"sensing\" colour=\"#4CBFE6\" secondaryColour=\"#2E8EB8\" iconURI=\"/blocks-media/floatlab/sensing.svg\">\n        <block type=\"copper_core_print\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_time_read\"></block>\n        <block type=\"copper_core_time_res\"></block>\n        <block type=\"copper_core_import_file\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_import_folder\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_core_comment\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">文本</field></shadow></value></block>\n        <block type=\"copper_core_group_start\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">组名</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_on\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <block type=\"copper_core_mouse_down_sprite\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">name</field></shadow></value></block>\n        <label text=\"文件与系统\"/>\n        <block type=\"copper_builtin_readfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_writefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_appendfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_hasfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_now\"></block>\n        <block type=\"copper_builtin_fetch\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_post\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_cwd\"></block>\n        <block type=\"copper_builtin_chdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_listdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_makedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_removedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_removefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_renamefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_exists\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_isfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_isdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_filesize\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_getenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_pathjoin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_builtin_runcmd\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_builtin_osname\"></block>\n        <sep gap=\"18\"/>\n        <label text=\"文件与环境\"/>\n        <block type=\"copper_stdlib_os_readfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_writefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_appendfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_hasfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_exists\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_isfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_isdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_filesize\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_listdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_makedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_removedir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_removefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_renamefile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_cwd\"></block>\n        <block type=\"copper_stdlib_os_chdir\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_getenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_pathjoin\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_runcmd\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_basename\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_dirname\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_extname\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_abspath\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_tempdir\"></block>\n        <block type=\"copper_stdlib_os_homedir\"></block>\n        <block type=\"copper_stdlib_os_copyfile\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_mtime\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_setenv\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_args\"></block>\n        <block type=\"copper_stdlib_os_pid\"></block>\n        <block type=\"copper_stdlib_os_exit\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_os_platform\"></block>\n        <block type=\"copper_stdlib_os_sleep\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"日期与时间\"/>\n        <block type=\"copper_stdlib_time_now\"></block>\n        <block type=\"copper_stdlib_time_timestamp\"></block>\n        <block type=\"copper_stdlib_time_millis\"></block>\n        <block type=\"copper_stdlib_time_sleep\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_mark\"></block>\n        <block type=\"copper_stdlib_time_since\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_format\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_parse\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_parts\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_add\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_diff\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_time_iso\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <label text=\"网络\"/>\n        <block type=\"copper_stdlib_net_fetch\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_post\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_request\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_download\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_encode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_decode\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_query\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_listen\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_server_close\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_net_ip\"></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>",
+    "motion": "    <category name=\"运动\" id=\"motion\" colour=\"#4C97FF\" secondaryColour=\"#3373CC\" iconURI=\"/blocks-media/floatlab/motion.svg\">\n\n        <sep gap=\"36\"/>\n    </category>",
+    "looks": "    <category name=\"外观\" id=\"looks\" colour=\"#9966FF\" secondaryColour=\"#774DCB\" iconURI=\"/blocks-media/floatlab/looks.svg\">\n        <label text=\"界面\"/>\n        <block type=\"copper_stdlib_ui_clear\"></block>\n        <block type=\"copper_stdlib_ui_clear_line\"></block>\n        <block type=\"copper_stdlib_ui_color\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">参数2</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_progress\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_menu\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_input\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_table\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value><value name=\"ARG1\"><shadow type=\"text\"><field name=\"TEXT\">列表</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_bar\"><value name=\"ARG0\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value><value name=\"ARG1\"><shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_title\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <block type=\"copper_stdlib_ui_spinner\"><value name=\"ARG0\"><shadow type=\"text\"><field name=\"TEXT\">参数1</field></shadow></value></block>\n        <sep gap=\"18\"/>\n        <sep gap=\"36\"/>\n    </category>",
+    "pen": "    <category name=\"画笔\" id=\"pen\" colour=\"#0FBD8C\" secondaryColour=\"#0B8E69\" iconURI=\"/blocks-media/floatlab/operators.svg\">\n\n        <sep gap=\"36\"/>\n    </category>"
 };
 
 const defineCopperBlocks = ScratchBlocks => {
@@ -3630,14 +8606,14 @@ const defineCopperBlocks = ScratchBlocks => {
                     args0: args
                 });
                 this.setColour(colorById[spec.category] || '#5AB0FF');
-                if (spec.body) {
+                if (spec.body && !spec.hat) {
                     this.appendStatementInput('SUBSTACK');
                 }
                 if (spec.hat) {
                     this.setPreviousStatement(false);
                     this.setNextStatement(true);
                 } else if (spec.reporter) {
-                    this.setOutput(true);
+                    this.setOutput(true, spec.boolean ? 'Boolean' : null);
                 } else {
                     this.setPreviousStatement(true);
                     this.setNextStatement(true);

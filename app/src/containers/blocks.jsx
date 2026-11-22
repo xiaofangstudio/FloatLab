@@ -5,6 +5,7 @@ import makeToolboxXML from '../lib/make-toolbox-xml';
 import installFloatBlockFeel from '../lib/float-block-feel';
 import applyStartBlockStyle from '../lib/float-start-block';
 import {defineCopperBlocks} from '../lib/float-copper-catalog';
+import {compileWorkspace} from '../lib/float-block-compiler';
 import PropTypes from 'prop-types';
 import React from 'react';
 import {intlShape, injectIntl, defineMessages} from 'react-intl';
@@ -158,7 +159,74 @@ class Blocks extends React.Component {
         this.ScratchBlocks.ScratchMsgs.setLocale(this.props.locale);
         installFloatBlockFeel(this.ScratchBlocks);
 
+        // FloatLab category rail: 96px categories + 340px flyout. The extra
+        // width is deliberate: the longest function signature is ~321px at the
+        // new 12px type size, and clipping a reporter label makes the palette
+        // feel broken.
+        this.ScratchBlocks.Toolbox.prototype.width = 436;
+        if (this.ScratchBlocks.VerticalFlyout) {
+            this.ScratchBlocks.VerticalFlyout.prototype.DEFAULT_WIDTH = 340;
+            // A long category can be scrolled to its bottom; switching to a
+            // short category must not inherit that old offset.
+            const originalFlyoutShow = this.ScratchBlocks.VerticalFlyout.prototype.show;
+            this.ScratchBlocks.VerticalFlyout.prototype.show = function (xmlList, optCategoryId) {
+                originalFlyoutShow.call(this, xmlList, optCategoryId);
+                if (this.scrollbar_) this.scrollbar_.set(0);
+            };
+        }
+
+        // Scratch's toolbox normally pours every category into one long flyout
+        // and only scrolls. FloatLab replaces that with one category at a time,
+        // so the click path itself must swap the flyout contents.
+        const toolboxProto = this.ScratchBlocks.Toolbox.prototype;
+        if (!toolboxProto._floatlabCategoryOnly) {
+            toolboxProto._floatlabCategoryOnly = true;
+            const originalSetSelectedItem = toolboxProto.setSelectedItem;
+            toolboxProto.setSelectedItem = function (item, optShouldScroll) {
+                originalSetSelectedItem.call(this, item, optShouldScroll);
+                if (item && this.flyout_) {
+                    const contents = item.getContents ? item.getContents() : item.contents_;
+                    if (contents) {
+                        this.flyout_.setRecyclingEnabled(false);
+                        this.flyout_.show(Array.isArray(contents) ? contents : [contents]);
+                    }
+                }
+            };
+            const originalSelectCategoryById = toolboxProto.selectCategoryById;
+            toolboxProto.selectCategoryById = function (id) {
+                originalSelectCategoryById.call(this, id);
+                const item = this.selectedItem_;
+                if (item && this.flyout_) {
+                    const contents = item.getContents ? item.getContents() : item.contents_;
+                    if (contents) {
+                        this.flyout_.setRecyclingEnabled(false);
+                        this.flyout_.show(Array.isArray(contents) ? contents : [contents]);
+                    }
+                }
+            };
+            const originalRefreshSelection = toolboxProto.refreshSelection;
+            toolboxProto.refreshSelection = function () {
+                originalRefreshSelection.call(this);
+                const item = this.selectedItem_;
+                if (item && this.flyout_) {
+                    const contents = item.getContents ? item.getContents() : item.contents_;
+                    if (contents) {
+                        this.flyout_.show(Array.isArray(contents) ? contents : [contents]);
+                    }
+                }
+            };
+        }
+
         const Msg = this.ScratchBlocks.Msg;
+        // dragShadowOpacity is read from the global ScratchBlocks palette by
+        // the drag surface, not from the workspace theme object.
+        if (this.ScratchBlocks.Colours) {
+            this.ScratchBlocks.Colours.dragShadowOpacity = 0.12;
+            this.ScratchBlocks.Colours.insertionMarkerOpacity = 0.1;
+            this.ScratchBlocks.Colours.stackGlow = '#8FE1FF';
+            this.ScratchBlocks.Colours.stackGlowSize = 4;
+            this.ScratchBlocks.Colours.stackGlowOpacity = 0.55;
+        }
         applyStartBlockStyle(this.ScratchBlocks);
         defineCopperBlocks(this.ScratchBlocks);
         Msg.PROCEDURES_RETURN = this.props.intl.formatMessage(messages.PROCEDURES_RETURN, {
@@ -182,9 +250,43 @@ class Blocks extends React.Component {
                 floatColors[key] = value;
             }
         });
+        // FloatLab block palette: deeper, less candy-bright fills so white labels
+        // stay legible and the editor reads like a tool rather than a toy.
+        const floatBlockPalette = {
+            motion: {primary: '#2F6FD0', secondary: '#245BB0', tertiary: '#1B478B', quaternary: '#1B478B'},
+            looks: {primary: '#6E4BC2', secondary: '#5D3EA8', tertiary: '#4C328C', quaternary: '#4C328C'},
+            sounds: {primary: '#A84478', secondary: '#933767', tertiary: '#7B2C55', quaternary: '#7B2C55'},
+            control: {primary: '#A86200', secondary: '#8F5200', tertiary: '#754300', quaternary: '#754300'},
+            event: {primary: '#A97C00', secondary: '#906900', tertiary: '#765600', quaternary: '#765600'},
+            sensing: {primary: '#21798C', secondary: '#1B6777', tertiary: '#155462', quaternary: '#155462'},
+            operators: {primary: '#2E7D4F', secondary: '#256A42', tertiary: '#1D5635', quaternary: '#1D5635'},
+            data: {primary: '#A95612', secondary: '#91470F', tertiary: '#783A0C', quaternary: '#783A0C'},
+            data_lists: {primary: '#B34A17', secondary: '#993E12', tertiary: '#7F320E', quaternary: '#7F320E'},
+            procedures: {primary: '#B84258', secondary: '#9D364A', tertiary: '#822B3C', quaternary: '#822B3C'},
+            more: {primary: '#B8455D', secondary: '#9E384E', tertiary: '#832D3F', quaternary: '#832D3F'},
+            pen: {primary: '#147A61', secondary: '#106750', tertiary: '#0C5340', quaternary: '#0C5340'},
+            addons: {primary: '#1D8E89', secondary: '#167974', tertiary: '#11625E', quaternary: '#11625E'}
+        };
+        Object.keys(floatBlockPalette).forEach(key => {
+            floatColors[key] = Object.assign(
+                {},
+                floatColors[key] && typeof floatColors[key] === 'object' ? floatColors[key] : {},
+                floatBlockPalette[key]
+            );
+        });
+        floatColors.text = '#FFFFFF';
+        floatColors.textField = '#F7FBFF';
+        floatColors.textFieldText = '#233947';
+        floatColors.insertionMarker = '#0B3547';
+        floatColors.blockText = '#FFFFFF';
+        floatColors.blockTextField = '#233947';
+        // The drag shadow is the block that follows the pointer; keep it a light
+        // translucent lift instead of Scratch's nearly opaque black copy.
+        floatColors.dragShadowOpacity = 0.12;
+        floatColors.insertionMarkerOpacity = 0.1;
         floatColors.stackGlow = '#8FE1FF';
-        floatColors.stackGlowSize = 6;
-        floatColors.stackGlowOpacity = 0.9;
+        floatColors.stackGlowSize = 4;
+        floatColors.stackGlowOpacity = 0.55;
         floatColors.gridColor = 'rgba(91, 141, 173, 0.13)';
 
         const workspaceConfig = defaultsDeep({},
@@ -201,6 +303,9 @@ class Blocks extends React.Component {
         );
         this.workspace = this.ScratchBlocks.inject(this.blocks, workspaceConfig);
         installFloatBlockFeel(this.ScratchBlocks, this.workspace);
+        if (this.workspace.getFlyout()) {
+            this.workspace.getFlyout().setRecyclingEnabled(false);
+        }
         if (this.workspace.getAllBlocks().length === 0) {
             // FloatLab starts life with one blue 小方 start block, never a blank canvas.
             const startBlock = this.workspace.newBlock('event_whenflagclicked');
@@ -212,6 +317,28 @@ class Blocks extends React.Component {
         window.floatLabBlockly = this.workspace;
         window.floatLabScratchBlocks = this.ScratchBlocks;
         this.workspace.procedureReturnsEnabled = true;
+        this._floatSource = compileWorkspace(this.workspace).source;
+        this._floatRunPending = false;
+        this._floatSourceWatch = window.setInterval(() => {
+            if (this.unmounted || this._floatRunPending) return;
+            let nextSource;
+            try {
+                nextSource = compileWorkspace(this.workspace).source;
+            } catch (error) {
+                return;
+            }
+            if (nextSource === this._floatSource) return;
+            this._floatSource = nextSource;
+            const api = window.floatLabEngine;
+            if (!api || !api.engine || !api.engine.running) return;
+            this._floatRunPending = true;
+            Promise.resolve(api.run(this.workspace)).finally(() => {
+                this._floatRunPending = false;
+            });
+            if (window.floatLabConsole) {
+                window.floatLabConsole.log('积木已更新，舞台重新编译', 'info');
+            }
+        }, 900);
         this._floatlabRefreshToolbox = () => this.requestToolboxUpdate();
         window.addEventListener('floatlab-refresh-toolbox', this._floatlabRefreshToolbox);
         if (this.ScratchBlocks.Procedures) {
@@ -230,8 +357,11 @@ class Blocks extends React.Component {
                 const toolbox = this.workspace.getToolbox && this.workspace.getToolbox();
                 if (toolbox && toolbox.setSelectedCategoryById) {
                     toolbox.setSelectedCategoryById(debugCategory);
+                    this.showSelectedCategoryOnly();
                 }
             }, 250);
+        } else {
+            window.setTimeout(() => this.showSelectedCategoryOnly(), 250);
         }
 
         // Register buttons under new callback keys for creating variables,
@@ -354,6 +484,7 @@ class Blocks extends React.Component {
     componentWillUnmount () {
         this.detachVM();
         this.unmounted = true;
+        window.clearInterval(this._floatSourceWatch);
         window.removeEventListener('floatlab-refresh-toolbox', this._floatlabRefreshToolbox);
         this.workspace.dispose();
         clearTimeout(this.toolboxUpdateTimeout);
@@ -378,7 +509,9 @@ class Blocks extends React.Component {
                 this.props.vm.refreshWorkspace();
                 this.requestToolboxUpdate();
                 this.withToolboxUpdates(() => {
-                    this.workspace.getFlyout().setRecyclingEnabled(true);
+                    // Keep recycling off: this ScratchBlocks build otherwise
+                    // leaves the previous category's flyout blocks on screen.
+                    this.workspace.getFlyout().setRecyclingEnabled(false);
                 });
             });
     }
@@ -388,7 +521,9 @@ class Blocks extends React.Component {
 
         const categoryId = this.workspace.toolbox_.getSelectedCategoryId();
         const offset = this.workspace.toolbox_.getCategoryScrollOffset();
+        window.floatLabToolboxXML = this.props.toolboxXML;
         this.workspace.updateToolbox(this.props.toolboxXML);
+        if (this.workspace.getFlyout()) this.workspace.getFlyout().setRecyclingEnabled(false);
         this._renderedToolboxXML = this.props.toolboxXML;
 
         // In order to catch any changes that mutate the toolbox during "normal runtime"
@@ -652,7 +787,22 @@ class Blocks extends React.Component {
 
         this.withToolboxUpdates(() => {
             this.workspace.toolbox_.setSelectedCategoryById(categoryId);
+            this.showSelectedCategoryOnly(categoryId);
+            window.setTimeout(() => this.showSelectedCategoryOnly(categoryId), 0);
         });
+    }
+    showSelectedCategoryOnly (categoryId) {
+        const toolbox = this.workspace.toolbox_;
+        const flyout = this.workspace.getFlyout();
+        const categories = toolbox && toolbox.categoryMenu_ && toolbox.categoryMenu_.categories_;
+        const item = (categoryId && categories && categories.find(category => category.id_ === categoryId)) ||
+            (toolbox && toolbox.selectedItem_);
+        if (!flyout || !item) return;
+        const contents = item.getContents ? item.getContents() : item.contents_;
+        if (!contents) return;
+        // Scratch normally pours every category into one long flyout. FloatLab
+        // shows one category at a time so the rail stays quiet and scannable.
+        flyout.show(Array.isArray(contents) ? contents : [contents]);
     }
     setBlocks (blocks) {
         this.blocks = blocks;

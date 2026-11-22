@@ -1,6 +1,6 @@
 import LazyScratchBlocks from './tw-lazy-scratch-blocks';
 import {defaultBlockColors} from './themes';
-import {COPPER_CATEGORIES, COPPER_TOOLBOX_XML_BY_CATEGORY} from './float-copper-catalog';
+import {COPPER_TOOLBOX_XML_BY_CATEGORY} from './float-copper-catalog';
 
 const categorySeparator = '<sep gap="36"/>';
 
@@ -26,6 +26,17 @@ const start = function (isStage) {
             <block type="control_start_as_clone"/>
         `}
         <block type="event_whenbroadcastreceived"/>
+        ${blockSeparator}
+        <block type="event_broadcast">
+            <value name="BROADCAST_INPUT">
+                <shadow type="event_broadcast_menu"></shadow>
+            </value>
+        </block>
+        <block type="event_broadcastandwait">
+            <value name="BROADCAST_INPUT">
+                <shadow type="event_broadcast_menu"></shadow>
+            </value>
+        </block>
         ${categorySeparator}
     </category>
     `;
@@ -817,9 +828,12 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
     const customCategoryContent = categoryId => {
         const xml = COPPER_TOOLBOX_XML_BY_CATEGORY[categoryId];
         if (!xml) return '';
-        return xml
+        const content = xml
             .replace(/^[\s\S]*?<category[^>]*>/u, '')
-            .replace(/<\/category>\s*$/u, '');
+            .replace(/<\/category>\s*$/u, '')
+            .trim();
+        if (!content || /^<sep[^>]*\/>$/u.test(content)) return '';
+        return content;
     };
     const appendCustom = (categoryXML, categoryId) => {
         const content = customCategoryContent(categoryId);
@@ -829,24 +843,11 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
     const looksXML = appendCustom(moveCategory('looks') ||
         looks(isInitialSetup, isStage, targetId, costumeName, backdropName, colors.looks), 'looks');
     const soundXML = moveCategory('sound') || sound(isInitialSetup, isStage, targetId, soundName, colors.sounds);
-    const eventsXML = appendCustom(moveCategory('event') || events(isInitialSetup, isStage, targetId, colors.event), 'event');
     const controlXML = appendCustom(moveCategory('control') || control(isInitialSetup, isStage, targetId, colors.control), 'control');
     const sensingXML = appendCustom(moveCategory('sensing') || sensing(isInitialSetup, isStage, targetId, colors.sensing), 'sensing');
     const operatorsXML = appendCustom(moveCategory('operators') || operators(isInitialSetup, isStage, targetId, colors.operators), 'operators');
     const variablesXML = appendCustom(moveCategory('data') || variables(isInitialSetup, isStage, targetId, colors.data), 'data');
     const myBlocksXML = appendCustom(moveCategory('procedures') || myBlocks(isInitialSetup, isStage, targetId, colors.more), 'procedures');
-    const leftoverCustomXML = COPPER_CATEGORIES
-        .filter(category => category.id === 'pen')
-        .map(category => COPPER_TOOLBOX_XML_BY_CATEGORY[category.id])
-        .filter(Boolean)
-        .join('\n');
-
-    // Always display TurboWarp blocks as the first extension, if it exists,
-    // and also add an "is compiled?" block to the top.
-    let turbowarpXML = moveCategory('tw');
-    if (turbowarpXML && !turbowarpXML.includes(extraTurboWarpBlocks)) {
-        turbowarpXML = turbowarpXML.replace('<block', `${extraTurboWarpBlocks}<block`);
-    }
 
     const everything = [
         xmlOpen,
@@ -854,27 +855,12 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         motionXML, gap,
         looksXML, gap,
         soundXML, gap,
-        eventsXML, gap,
         controlXML, gap,
         sensingXML, gap,
         operatorsXML, gap,
         variablesXML, gap,
-        myBlocksXML, gap,
-        leftoverCustomXML
+        myBlocksXML
     ];
-
-    if (turbowarpXML) {
-        everything.push(gap, turbowarpXML);
-    }
-
-    for (const extensionCategory of categoriesXML) {
-        // Default sensor demos are not part of the Copper palette. The
-        // "添加扩展" button still opens the library and user-added categories
-        // keep working.
-        if (/Force and Acceleration|forceandacceleration/i.test(extensionCategory.xml)) continue;
-        everything.push(gap, extensionCategory.xml);
-    }
-
     everything.push(xmlClose);
     return everything.join('\n');
 };

@@ -87,7 +87,7 @@ const projectData = translateFunction => {
                 visible: true,
                 x: 0,
                 y: 0,
-                size: 20,
+                size: 100,
                 direction: 90,
                 draggable: false,
                 rotationStyle: 'all around'

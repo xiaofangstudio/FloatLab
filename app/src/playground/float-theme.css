@@ -232,14 +232,14 @@ body {
     background:
         linear-gradient(118deg, rgba(255, 255, 255, 0.46), rgba(239, 250, 255, 0.26)),
         url("/blocks-media/floatlab/wallpaper.png") center / cover no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
 }
 
 /* A quiet paper-cool field behind the whole editor, not a children's toy gradient. */
 [class*="gui_page-wrapper"] {
     background:
         linear-gradient(118deg, rgba(252, 254, 255, 0.16), rgba(235, 249, 255, 0.1)),
-        url("/blocks-media/floatlab/wallpaper.png") center / cover no-repeat fixed;
+        url("/blocks-media/floatlab/wallpaper.png") center / cover no-repeat;
 }
 
 [class*="gui_body-wrapper"] {
@@ -297,12 +297,10 @@ body {
     height: 38px !important;
     padding: 0 7px !important;
     justify-content: flex-end !important;
-    background: rgba(255, 255, 255, 0.42) !important;
+    background: rgba(255, 255, 255, 0.68) !important;
     border: 1px solid rgba(255, 255, 255, 0.62) !important;
     border-radius: 12px !important;
-    box-shadow: 0 8px 18px -12px rgba(20, 60, 90, 0.5);
-    backdrop-filter: blur(14px) saturate(130%);
-    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    box-shadow: 0 8px 18px -14px rgba(20, 60, 90, 0.42);
     z-index: 9 !important;
 }
 [class*="stage-wrapper_stage-canvas-wrapper"] {
@@ -359,21 +357,45 @@ body {
 }
 
 [class~="blocklyFlyoutBackground"] {
-    fill: rgba(255, 255, 255, 0.54) !important;
-    fill-opacity: 0.54 !important;
+    fill: #edf7fb !important;
+    fill-opacity: 0.96 !important;
 }
 
+/* The flyout can hold hundreds of function blocks. A filter on this SVG layer
+   forces the whole palette through an offscreen surface, so keep it flat. */
 [class*="blocklyFlyout"] {
-    filter: drop-shadow(8px 0 18px rgba(70, 122, 158, 0.08));
+    filter: none;
+}
+
+/* The flyout scrollbar is a quiet rail, not a 14px grey column between the
+   palette and the canvas. */
+[class~="blocklyFlyoutScrollbar"] [class~="blocklyScrollbarBackground"],
+[class~="blocklyMainWorkspaceScrollbar"] [class~="blocklyScrollbarBackground"] {
+    fill: transparent !important;
+    fill-opacity: 0 !important;
+}
+
+[class~="blocklyFlyoutScrollbar"] [class~="blocklyScrollbarHandle"],
+[class~="blocklyMainWorkspaceScrollbar"] [class~="blocklyScrollbarHandle"] {
+    fill: rgba(42, 88, 108, 0.20) !important;
+}
+
+/* FloatLab never exposes Scratch's per-block disable checkbox in the palette. */
+[class~="blocklyFlyoutCheckbox"],
+[class~="blocklyFlyoutCheckboxPath"],
+[class~="blocklyTouchTargetBackground"],
+[class*="blocklyFlyout"] [class~="blocklyFlyoutCheckbox"],
+[class*="blocklyFlyout"] [class~="blocklyFlyoutCheckboxPath"],
+[class*="blocklyFlyout"] [class~="blocklyTouchTargetBackground"] {
+    display: none !important;
 }
 
 /* workspace: quiet icy paper, no toy grid */
-.blocklySvg,
-.blocklyWorkspace,
-[class*="blocklySvg"] {
+[class*="blocklySvg"],
+[class*="blocklyWorkspace"] {
     background-color: transparent !important;
 }
-.blocklySvg {
+[class~="blocklySvg"] {
     background-image: radial-gradient(rgba(102, 158, 192, 0.11) 1px, transparent 1px) !important;
     background-size: 20px 20px !important;
 }
@@ -387,21 +409,65 @@ body {
    friendly palette, not Scratch's washed-out toy plastic. */
 [class*="blocklyBlockCanvas"] [class~="blocklyPath"],
 [class*="blocklyFlyout"] [class~="blocklyPath"] {
-    fill-opacity: 0.95 !important;
-    stroke: rgba(255, 255, 255, 0.62) !important;
+    fill-opacity: 0.97 !important;
+    stroke: rgba(255, 255, 255, 0.38) !important;
     stroke-width: 1px !important;
     stroke-linejoin: round;
     filter: none !important;
 }
 
+/* Inputs are sockets cut into the block, not a second white pill floating on
+   top of it. The dark well also makes the white value text scan faster. */
+[class*="blocklyBlockCanvas"] [data-shapes="argument round"] > [class~="blocklyPath"],
+[class*="blocklyFlyout"] [data-shapes="argument round"] > [class~="blocklyPath"],
+[class*="blocklyBlockCanvas"] [data-argument-type="dropdown"] > [class~="blocklyBlockBackground"],
+[class*="blocklyFlyout"] [data-argument-type="dropdown"] > [class~="blocklyBlockBackground"] {
+    fill: rgba(7, 33, 49, 0.24) !important;
+    stroke: rgba(255, 255, 255, 0.30) !important;
+}
+
+[class*="blocklyBlockCanvas"] [data-argument-type="dropdown"] image,
+[class*="blocklyFlyout"] [data-argument-type="dropdown"] image {
+    filter: brightness(0) invert(1);
+    opacity: 0.72;
+}
+
 [class*="blocklyBlockCanvas"] [class~="blocklyText"],
 [class*="blocklyFlyout"] [class~="blocklyText"] {
-    font-weight: 700;
-    font-size: 11px !important;
-    letter-spacing: 0.01em;
+    font-weight: 620;
+    font-size: 12px !important;
+    letter-spacing: -0.005em;
     paint-order: fill;
-    stroke: rgba(250, 253, 255, 0.34);
-    stroke-width: 0.4px;
+    stroke: none !important;
+}
+
+/* Start blocks are headers: one notch stronger type than ordinary statements. */
+[class*="blocklyBlockCanvas"] [class~="blocklyDraggable"][data-id="event_whenflagclicked"] [class~="blocklyText"],
+[class*="blocklyFlyout"] [class~="blocklyDraggable"][data-id="event_whenflagclicked"] [class~="blocklyText"] {
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+}
+
+/* Lifted only on the main workspace, never on the 486-block flyout: a block
+   being edited has weight; a catalogue entry stays flat and cheap. */
+[class*="blocklyBlockCanvas"] > [class~="blocklyDraggable"] > [class~="blocklyBlockBackground"] {
+    filter: drop-shadow(0 2px 1px rgba(24, 58, 79, 0.10)) !important;
+}
+
+[class~="blocklyFlyoutLabelBackground"] {
+    fill: #9cc9d7 !important;
+    fill-opacity: 1 !important;
+    opacity: 1 !important;
+    width: 284px;
+    height: 3px;
+    rx: 0;
+}
+
+[class~="blocklyFlyoutLabelText"] {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.10em;
+    fill: #1f4f60 !important;
 }
 
 /* light source from top-left: a quiet inner bevel on each glass tile */
@@ -626,7 +692,7 @@ body {
 }
 [class*="blocklyBlockCanvas"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"],
 [class*="blocklyFlyout"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"] {
-    fill: #E85D75 !important;
+    fill: #B84258 !important;
 }
 
 /* function studio: the canvas turns pale rose, functions stay in their drawer */
@@ -639,7 +705,7 @@ body {
 }
 
 [class~="float-function-mode"] [class*="blocklyBlockCanvas"] [class~="blocklyDraggable"][data-category="procedures"] [class~="blocklyPath"] {
-    fill: #E85D75 !important;
+    fill: #B84258 !important;
 }
 
 /* Category rail: Kitten-like glossy color discs with readable Chinese labels. */
@@ -800,6 +866,261 @@ body:has([class~="float-dark"]) {
 [class*="gui_menu-bar-position"] {
     display: none !important;
 }
+
+/* ── FloatLab GUI refresh ─────────────────────────────────────────────
+   Three calm zones instead of Scratch's tight three-column shell:
+   resource rail (left), block canvas (center, the main surface),
+   stage preview (right). Generous gaps, no stacked stage/console/asset
+   pile, no full-width menu strip. */
+[class*="gui_workbench"] {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    gap: 16px !important;
+    padding: 10px 16px 16px !important;
+}
+
+[class*="gui_asset-rail"] {
+    flex: 0 0 194px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    order: 1 !important;
+}
+
+[class*="gui_editor-wrapper"] {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    order: 2 !important;
+    margin: 0 !important;
+    border-radius: 24px !important;
+    background: rgba(255, 255, 255, 0.56) !important;
+    border: 1px solid rgba(255, 255, 255, 0.86) !important;
+    box-shadow:
+        0 18px 48px -38px rgba(40, 92, 120, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+    overflow: hidden !important;
+}
+
+[class*="gui_preview-column"] {
+    flex: 0 0 508px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    order: 3 !important;
+}
+
+[class*="gui_target-wrapper"] {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+}
+
+[class~="float-target-zone"] {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    display: flex !important;
+    overflow: hidden !important;
+}
+
+/* left rail: one column of character cards, then one backdrop card */
+[class~="float-target-zone"] :global(.float-asset-tray) {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-col) {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.58) !important;
+    border: 1px solid rgba(255, 255, 255, 0.84) !important;
+    box-shadow: 0 10px 26px -26px rgba(40, 92, 120, 0.42) !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-grid) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    max-height: 320px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 1px 1px 3px !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-card--role) {
+    width: auto !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-card--backdrop) {
+    width: 100% !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-card) {
+    border-radius: 13px !important;
+    padding: 5px !important;
+    background: rgba(255, 255, 255, 0.82) !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-card__thumb) {
+    width: 38px !important;
+    height: 38px !important;
+}
+
+[class~="float-target-zone"] :global(.float-asset-card__thumb--wide) {
+    width: 100% !important;
+    height: 58px !important;
+}
+
+/* stage card: one quiet preview, not a full competing column */
+[class*="gui_stage-card"] {
+    flex: 0 0 auto !important;
+    padding: 10px !important;
+    border-radius: 26px !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    box-shadow:
+        0 18px 44px -36px rgba(40, 92, 120, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+    overflow: hidden !important;
+}
+
+[class*="float-console_console"] {
+    flex: 0 0 168px !important;
+    height: 168px !important;
+    min-height: 168px !important;
+    margin-top: 0 !important;
+}
+
+/* the stage controls are a small floating pill; keep it above the canvas */
+[class*="stage-header_stage-header-wrapper"] {
+    top: 14px !important;
+    right: 14px !important;
+}
+
+/* category rail: a calm dock, not a colored Scratch strip */
+[class~="blocklyToolboxDiv"] {
+    width: 96px !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    background: rgba(255, 255, 255, 0.34) !important;
+    border-right: 1px solid rgba(126, 172, 205, 0.12) !important;
+    padding-top: 6px !important;
+}
+
+[class*="scratchCategoryMenuItem"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    width: 84px !important;
+    height: 36px !important;
+    margin: 2px 6px !important;
+    padding: 0 8px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+}
+
+[class*="scratchCategoryMenuItem"] [class*="scratchCategoryItemIcon"] {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+[class*="scratchCategoryMenuItem"] [class*="scratchCategoryMenuItemLabel"] {
+    flex: 1 1 auto !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+@media (max-width: 1380px) {
+    [class*="gui_asset-rail"] {
+        flex-basis: 164px !important;
+    }
+
+    [class*="gui_preview-column"] {
+        flex-basis: 392px !important;
+    }
+
+    [class*="gui_preview-heading"] span {
+        display: none !important;
+    }
+
+    [class*="gui_stage-card"] {
+        flex: 0 0 320px !important;
+        height: 320px !important;
+        padding: 8px 16px !important;
+    }
+
+    [class*="gui_stage-card"] [class*="stage-wrapper_stage-wrapper"] {
+        transform: scale(0.75) !important;
+        transform-origin: top left !important;
+    }
+
+    [class*="gui_stage-card"] [class*="stage-wrapper_stage-canvas-wrapper"] {
+        justify-content: flex-start !important;
+    }
+
+    [class*="float-console_console"] {
+        flex-basis: 156px !important;
+        height: 156px !important;
+        min-height: 156px !important;
+    }
+}
+
+[class*="scratchCategoryMenuItem"][class*="categorySelected"] {
+    background: rgba(222, 247, 255, 0.82) !important;
+    box-shadow:
+        inset 3px 0 0 #00B8E6,
+        inset 0 0 0 1px rgba(255, 255, 255, 0.84),
+        0 4px 12px -12px rgba(20, 82, 120, 0.5) !important;
+}
+
+[class*="scratchCategoryMenuItemLabel"] {
+    color: #28596d !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+/* flyout: a clean sheet that floats over the workspace, with air around blocks */
+[class~="blocklyFlyoutBackground"] {
+    fill: rgba(252, 254, 255, 0.9) !important;
+    fill-opacity: 0.9 !important;
+}
+
+/* workspace: paper-like, not a harsh grid */
+[class~="blocklyMainBackground"] {
+    fill: #f7fbfe !important;
+    fill-opacity: 0.86 !important;
+}
+
+[class*="blocklyBlockCanvas"] [class~="blocklyPath"],
+[class*="blocklyFlyout"] [class~="blocklyPath"] {
+    stroke: rgba(255, 255, 255, 0.7) !important;
+}
+
 
 
 

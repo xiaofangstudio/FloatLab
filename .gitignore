@@ -26,3 +26,7 @@ runtime/copper-wasm/target/
 # ---- 系统与编辑器 ----
 .DS_Store
 Thumbs.db
+
+# ---- 开发过程截图与浏览器调试配置（不入库）----
+docs/screenshots/
+.webview2-cdp/

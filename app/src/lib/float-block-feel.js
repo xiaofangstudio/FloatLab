@@ -24,8 +24,10 @@ const installCornerRadius = ScratchBlocks => {
     if (BlockSvg.__floatAsymmetricCorners) return;
 
     const GRID_UNIT = BlockSvg.GRID_UNIT;
-    const RIGHT_RADIUS = 6 * GRID_UNIT;
-    const LEFT_RADIUS = 0.85 * GRID_UNIT;
+    // A block is a tool, not a candy pill. Keep the silhouette soft enough to
+    // touch, but square enough that a stack reads as one assembled object.
+    const RIGHT_RADIUS = 2 * GRID_UNIT;
+    const LEFT_RADIUS = 1 * GRID_UNIT;
     BlockSvg.CORNER_RADIUS = RIGHT_RADIUS;
     // The renderer bakes these path constants at module load, so they must be
     // rebuilt too or the visible outline stays at the old right radius.
@@ -36,11 +38,20 @@ const installCornerRadius = ScratchBlocks => {
     BlockSvg.BOTTOM_LEFT_CORNER = `a ${RIGHT_RADIUS},${RIGHT_RADIUS} 0 0,1 -${RIGHT_RADIUS},-${RIGHT_RADIUS}`;
     BlockSvg.INNER_TOP_LEFT_CORNER = `a ${RIGHT_RADIUS},${RIGHT_RADIUS} 0 0,0 -${RIGHT_RADIUS},${RIGHT_RADIUS}`;
     BlockSvg.INNER_BOTTOM_LEFT_CORNER = `a ${RIGHT_RADIUS},${RIGHT_RADIUS} 0 0,0 ${RIGHT_RADIUS},${RIGHT_RADIUS}`;
+    // Field wells are smaller than the block body: a thin slot, not a second
+    // pill sitting on top of the block.
+    BlockSvg.NUMBER_FIELD_CORNER_RADIUS = 1.5 * GRID_UNIT;
+    BlockSvg.FIELD_DEFAULT_CORNER_RADIUS = 1.5 * GRID_UNIT;
+    BlockSvg.TEXT_FIELD_CORNER_RADIUS = 1 * GRID_UNIT;
+    BlockSvg.DEFINE_HAT_CORNER_RADIUS = 2 * GRID_UNIT;
     // The visual seam is flat, so the notch contributes no drawable height.
     // The two connections still sit exactly on the flat edge.
     BlockSvg.NOTCH_HEIGHT = 0;
     BlockSvg.NOTCH_PATH_LEFT = 'l 32,0';
     BlockSvg.NOTCH_PATH_RIGHT = 'l -32,0';
+    // A real hat rises above the body. The flyout reserves this height too.
+    BlockSvg.START_HAT_HEIGHT = 3 * GRID_UNIT;
+    BlockSvg.START_HAT_PATH = 'm 0,0 l 10,-12 h 76 l 10,12';
 
     const originalRenderDrawTop = BlockSvg.prototype.renderDrawTop_;
     BlockSvg.prototype.renderDrawTop_ = function (steps, rightEdge) {
@@ -55,14 +66,22 @@ const installCornerRadius = ScratchBlocks => {
             this.width = rightEdge;
             return;
         }
-        // Start hats: flat top, generous left cap, and no extra hat height.
-        // The flag block is defined as a statement for VM compatibility, so it
-        // still exposes a previous connection internally; __floatStart makes
-        // the visible silhouette a start cap regardless of that connection.
-        if (this.startHat_ || this.__floatStart) {
-            steps.push(BlockSvg.TOP_LEFT_CORNER_START);
-            steps.push(BlockSvg.TOP_LEFT_CORNER);
-            steps.push('h', Math.max(0, 96 - RIGHT_RADIUS));
+        // Start hats get a real cap. The wide cap itself is painted after the
+        // path is laid out (once the final width is known), so the body only
+        // needs its flat top edge here.
+        if (this.__floatStart) {
+            steps.push('m 0,0');
+            this.width = rightEdge;
+            return;
+        }
+        if (this.startHat_) {
+            const cap = BlockSvg.START_HAT_HEIGHT || 3 * GRID_UNIT;
+            const shoulder = 10;
+            const capRight = Math.max(shoulder + 12, rightEdge - RIGHT_RADIUS);
+            steps.push('m 0,0');
+            steps.push('l', shoulder, -cap);
+            steps.push('H', Math.max(shoulder, capRight - shoulder));
+            steps.push('l', shoulder, cap);
             if (this.previousConnection) {
                 this.previousConnection.setOffsetInBlock(0, 0);
             }
@@ -80,9 +99,13 @@ const installCornerRadius = ScratchBlocks => {
             );
         }
         if (this.previousConnection) {
-            // A flat magnetic seam: same connection point, no visible notch.
+            // A shallow 4px recess makes the stack joint visible even when the
+            // blocks are sitting apart in the catalogue. The solver still uses
+            // the standard 32px connection offset on the flat top edge.
             steps.push('H', BlockSvg.NOTCH_START_PADDING);
-            steps.push('h', BlockSvg.NOTCH_WIDTH);
+            steps.push('l 6,4');
+            steps.push('h 20');
+            steps.push('l 6,-4');
             this.previousConnection.setOffsetInBlock(BlockSvg.NOTCH_WIDTH, 0);
         }
         this.width = rightEdge;
@@ -105,15 +128,19 @@ const installCornerRadius = ScratchBlocks => {
 
         const connectedBelow = this.nextConnection && this.nextConnection.targetBlock();
         if (this.nextConnection) {
-            const notchStart = (
-                BlockSvg.NOTCH_WIDTH +
-                BlockSvg.NOTCH_START_PADDING +
-                RIGHT_RADIUS
-            );
-            steps.push('H', notchStart);
-            steps.push('h', -BlockSvg.NOTCH_WIDTH);
-            // The connection sits on the flat padded edge. The next block's top
-            // begins here, so no 8px air seam is left between the two paths.
+            // A 32px bottom tab interlocks with the 4px top recess of the next
+            // block. It lives outside the logical height so the stack stays
+            // flush while the joint reads as a real puzzle connection.
+            const tabRight = BlockSvg.NOTCH_WIDTH + BlockSvg.NOTCH_START_PADDING;
+            const notchStart = tabRight + RIGHT_RADIUS;
+            if (this.width > tabRight + 1) {
+                steps.push('H', tabRight);
+                steps.push('v', 4);
+                steps.push('h', -BlockSvg.NOTCH_WIDTH);
+                steps.push('v', -4);
+            } else {
+                steps.push('H', notchStart);
+            }
             this.nextConnection.setOffsetInBlock(BlockSvg.NOTCH_WIDTH, bottomY);
         }
 
@@ -141,6 +168,58 @@ const installCornerRadius = ScratchBlocks => {
         // changes, but never let it add the old notch gap back.
         void originalRenderDrawBottom;
     };
+    const originalRenderDraw = BlockSvg.prototype.renderDraw_;
+    BlockSvg.prototype.renderDraw_ = function (iconWidth, inputRows) {
+        if (this.__floatStart && inputRows) {
+            // A start block is a script header, not a tiny badge: keep enough
+            // width for the label and the launch glyph to breathe.
+            inputRows.rightEdge = Math.max(inputRows.rightEdge, 132);
+        }
+        originalRenderDraw.call(this, iconWidth, inputRows);
+        if (this.__floatStart) this.__floatPaintStartCap();
+    };
+
+    BlockSvg.prototype.__floatPaintStartCap = function () {
+        if (!this.svgPath_ || !this.svgPath_.parentNode) return;
+        const oldCap = this.__floatStartCapPath;
+        if (oldCap && oldCap.parentNode) oldCap.parentNode.removeChild(oldCap);
+        const oldEdge = this.__floatStartCapEdge;
+        if (oldEdge && oldEdge.parentNode) oldEdge.parentNode.removeChild(oldEdge);
+        const width = this.width;
+        if (!width) return;
+
+        const cap = (BlockSvg.START_HAT_HEIGHT || 3 * GRID_UNIT);
+        const shoulder = 10;
+        const capRight = Math.max(shoulder + 12, width - RIGHT_RADIUS);
+        const plateau = Math.max(shoulder, capRight - shoulder);
+        const fillD = (
+            `M 0,0 L ${shoulder},-${cap} H ${plateau} L ${capRight},0 ` +
+            `L ${capRight},1 L 0,1 Z`
+        );
+        const edgeD = `M 0,0 L ${shoulder},-${cap} H ${plateau} L ${capRight},0`;
+
+        const fill = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        fill.setAttribute('d', fillD);
+        fill.setAttribute('fill', '#2A63C0');
+        fill.setAttribute('fill-opacity', '0.97');
+        fill.setAttribute('stroke', 'none');
+        fill.setAttribute('class', 'float-start-cap');
+        fill.setAttribute('pointer-events', 'none');
+        this.svgPath_.parentNode.insertBefore(fill, this.svgPath_.nextSibling);
+        this.__floatStartCapPath = fill;
+
+        const edge = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        edge.setAttribute('d', edgeD);
+        edge.setAttribute('fill', 'none');
+        edge.setAttribute('stroke', 'rgba(255, 255, 255, 0.40)');
+        edge.setAttribute('stroke-width', '1');
+        edge.setAttribute('stroke-linejoin', 'round');
+        edge.setAttribute('class', 'float-start-cap-edge');
+        edge.setAttribute('pointer-events', 'none');
+        this.svgPath_.parentNode.insertBefore(edge, fill.nextSibling);
+        this.__floatStartCapEdge = edge;
+    };
+
     BlockSvg.__floatAsymmetricCorners = true;
 };
 
