@@ -49,17 +49,7 @@ internal static class FloatLabLauncher
             return;
         }
 
-        TcpListener listener = new TcpListener(IPAddress.Loopback, 0);
-        listener.Start();
-        int port = ((IPEndPoint)listener.LocalEndpoint).Port;
-        Thread server = new Thread(delegate()
-        {
-            Serve(listener, root);
-        });
-        server.IsBackground = true;
-        server.Start();
-
-        string url = "http://127.0.0.1:" + port + "/editor.html";
+        string url = "https://floatlab.local/studio/index.html";
 
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
@@ -70,10 +60,6 @@ internal static class FloatLabLauncher
         catch (Exception error)
         {
             TryWriteError(baseDir, "启动桌面窗口失败：" + error.Message);
-        }
-        finally
-        {
-            listener.Stop();
         }
     }
 
@@ -207,7 +193,7 @@ internal static class FloatLabLauncher
             int query = target.IndexOf('?');
             if (query >= 0) target = target.Substring(0, query);
             target = Uri.UnescapeDataString(target);
-            if (target == "/" || target.Length == 0) target = "/editor.html";
+            if (target == "/" || target.Length == 0) target = "/studio/index.html";
 
             string relative = target.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
             string full = Path.GetFullPath(Path.Combine(root, relative));

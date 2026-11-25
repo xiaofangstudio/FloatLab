@@ -30,3 +30,19 @@ Thumbs.db
 # ---- 开发过程截图与浏览器调试配置（不入库）----
 docs/screenshots/
 .webview2-cdp/
+
+# ---- 开发期 CDP / 截图 / 校验脚本与备份产物 ----
+work/cdp-*.js
+work/check-*.js
+work/inspect*.js
+work/shot-*.js
+work/validate-*.js
+work/click-*.js
+work/run-*.js
+work/proto-*.js
+work/test-*.js
+work/make-xiaofang*.py
+work/native-*.ps1
+work/capture-native.ps1
+work/*.png
+work/*.exe
