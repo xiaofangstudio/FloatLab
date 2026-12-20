@@ -1,0 +1,16 @@
+[package]
+name = "float-lang"
+version = "1.0.0"
+edition = "2021"
+description = "Copper（原 CW Script）原生语言核心：词法 → 语法 → 字节码 → 虚拟机"
+license = "MIT"
+
+[lib]
+name = "float_lang"
+path = "src/lib.rs"
+
+[features]
+# 排障用：打印整型函数特化的推断结果
+aot_debug_int = []
+
+[dependencies]

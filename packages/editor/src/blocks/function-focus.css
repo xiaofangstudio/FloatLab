@@ -1,0 +1,52 @@
+/* 函数专注编辑：左上角叉叉与函数名胶囊 */
+.fn-focus-x {
+    position: fixed;
+    z-index: 95;
+    top: 92px;
+    left: 14px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--g-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--g-panel-solid, #ffffff) 96%, transparent);
+    color: var(--g-text);
+    box-shadow: 0 6px 18px rgb(15 23 42 / 18%);
+    cursor: pointer;
+    transition: transform 120ms ease, background 120ms ease, color 120ms ease;
+}
+.fn-focus-x:hover {
+    background: var(--g-accent);
+    color: #fff;
+    transform: scale(1.04);
+}
+.fn-focus-badge {
+    position: fixed;
+    z-index: 94;
+    top: 98px;
+    left: 62px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--g-accent) 32%, transparent);
+    background: color-mix(in srgb, var(--g-panel-solid, #ffffff) 94%, transparent);
+    color: var(--g-text);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgb(15 23 42 / 12%);
+    pointer-events: none;
+}
+.fn-focus-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--g-accent);
+}
+.fn-focus-kind {
+    font-weight: 500;
+    opacity: 0.68;
+}

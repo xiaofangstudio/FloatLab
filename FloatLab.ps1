@@ -1,45 +1,17 @@
-# FloatLab launcher: starts the local production build (if needed), then opens it as an Edge app window.
-# No installer, no Electron. Closing the window leaves the tiny local server running for instant reopening.
-$ErrorActionPreference = 'SilentlyContinue'
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$build = Join-Path $root 'app\build'
-$port = 8610
-$url = "http://127.0.0.1:$port/editor.html"
-
-function Test-FloatLabReady {
-    try {
-        $response = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 2
-        return $response.StatusCode -eq 200
-    } catch {
-        return $false
-    }
-}
-
-if (-not (Test-FloatLabReady)) {
-    $python = 'C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe'
-    if (-not (Test-Path -LiteralPath $python)) {
-        $python = (Get-Command python -ErrorAction SilentlyContinue).Source
-    }
-    if (-not $python) {
-        $python = 'python.exe'
-    }
-    Start-Process -FilePath $python `
-        -ArgumentList @('-m', 'http.server', "$port", '--bind', '127.0.0.1', '--directory', $build) `
-        -WorkingDirectory $build -WindowStyle Hidden
-    for ($i = 0; $i -lt 20; $i++) {
-        Start-Sleep -Milliseconds 350
-        if (Test-FloatLabReady) { break }
-    }
-}
-
-$edgeCandidates = @(
-    "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-    "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"
+param(
+    [int]$Port = 5199
 )
-$edge = $edgeCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 
-if ($edge) {
-    Start-Process -FilePath $edge -ArgumentList @("--app=$url", '--window-size=1500,940')
-} else {
-    Start-Process $url
+# FloatLab 启动器：直接运行原生 Tauri 桌面壳（不再启动 Vite + Edge 网页套壳）。
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Candidates = @(
+    (Join-Path $Root 'release\FloatLab.exe'),
+    (Join-Path $Root 'packages\desktop\src-tauri\target\release\FloatLab.exe')
+)
+foreach ($exe in $Candidates) {
+    if (Test-Path -LiteralPath $exe) {
+        Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe) | Out-Null
+        return
+    }
 }
+Write-Error '找不到 FloatLab.exe，请先构建 packages/desktop/src-tauri。'

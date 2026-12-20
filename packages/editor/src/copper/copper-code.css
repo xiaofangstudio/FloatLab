@@ -1,0 +1,211 @@
+/* 顶栏「双栏」开关：和顶栏中间那排蓝色方块按钮同款，样式由 .pb-item 提供。 */
+
+/* 双栏工作区：左积木 · 右 Copper 代码 */
+.ws-host.is-split {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(260px, 1fr);
+    gap: 0;
+}
+
+.ws-host.is-split .ws-blocks {
+    width: auto;
+    min-width: 0;
+    border-right: 1px solid var(--g-border, rgba(0, 0, 0, .1));
+}
+
+.ws-host.is-split .ws-code {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+}
+
+.copper-code-pane {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    background: var(--g-panel, #fff);
+    color: var(--g-text, #1f2430);
+}
+
+.cc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px 7px 12px;
+    border-bottom: 1px solid var(--g-border, rgba(0, 0, 0, .08));
+    background: var(--g-panel-head, color-mix(in srgb, var(--g-text) 4%, transparent));
+    flex-shrink: 0;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+.cc-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.cc-title-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, #8b5cf6 18%, transparent);
+    color: #7c5cf6;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.cc-title-text {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.cc-title-text strong {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: var(--g-text, #1f2430);
+}
+
+.cc-title-text span {
+    font-size: 11px;
+    color: var(--g-text-dim, #6b7280);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cc-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.cc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 7px;
+    border: 1px solid var(--g-border, rgba(0, 0, 0, .12));
+    background: var(--g-panel, #fff);
+    color: var(--g-text, #1f2430);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .14s ease, border-color .14s ease, transform .1s ease;
+}
+
+.cc-btn svg {
+    font-size: 13px;
+}
+
+.cc-btn:hover {
+    border-color: color-mix(in srgb, var(--g-accent, #2d8cff) 45%, var(--g-border, transparent));
+    background: color-mix(in srgb, var(--g-accent, #2d8cff) 7%, var(--g-panel, #fff));
+}
+
+.cc-btn:active {
+    transform: translateY(1px);
+}
+
+.cc-btn-primary {
+    border-color: transparent;
+    color: #fff;
+    background: linear-gradient(135deg, #5b7cff, #8b5cf6);
+    box-shadow: 0 2px 7px color-mix(in srgb, #6d6bff 32%, transparent);
+}
+
+.cc-btn-primary:hover {
+    background: linear-gradient(135deg, #4b6cff, #7c4df0);
+    border-color: transparent;
+    color: #fff;
+}
+
+.cc-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.cc-editor {
+    position: absolute;
+    inset: 0;
+}
+
+.cc-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--g-text-dim, #6b7280);
+    background: var(--g-panel, #fff);
+}
+
+.cc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 26px;
+    padding: 0 10px;
+    border-top: 1px solid var(--g-border, rgba(0, 0, 0, .08));
+    font-size: 11px;
+    color: var(--g-text-dim, #6b7280);
+    background: var(--g-panel, #fff);
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.cc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.cc-status svg {
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.cc-foot.is-ok .cc-status { color: #16a34a; }
+.cc-foot.is-applied .cc-status { color: #2563eb; }
+.cc-foot.is-dirty .cc-status { color: #d97706; }
+.cc-foot.is-error .cc-status { color: #dc2626; }
+
+.cc-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    opacity: .85;
+    flex-shrink: 0;
+}
+
+.cc-meta em {
+    font-style: normal;
+    color: #d97706;
+}
+
+/* 顶栏图标按钮在暗色/亮色下都适应 */

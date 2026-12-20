@@ -1,48 +1,73 @@
-# ---- 依赖与构建产物 ----
-node_modules/
-app/build/
-app/dist/
-app/*.log
+# 依赖（pnpm install 装出来的）
+**/node_modules/
+**/__pycache__/
 
-# ---- 发布包（走 GitHub Release 分发）----
-dist/
+# 构建产物
+packages/editor/dist/
+packages/editor/dist-editor/
+packages/editor/dist-embed/
+packages/desktop/dist/
+packages/desktop/.packager-runtime/
+packages/desktop/src-tauri/target/
+packages/desktop/src-tauri/gen/
+packages/desktop/src-tauri/resources/cli/
+# 桌面版发版令牌（scripts/publish-release.mjs 读），只放在发版人自己电脑上
+packages/desktop/scripts/release-token.txt
 
-# ---- 上游第三方仓库（只读参考，不入库）----
-upstream/
+# 打包出来的可执行文件走 Release 附件，不进仓库
+release/
+# 定制安装包（scripts/build-installer.mjs）：编译目录、payload（里面是编好的本体 exe）和出包目录
+packages/desktop/installer/target/
+packages/desktop/installer/gen/
+packages/desktop/installer/payload/
+packages/desktop/dist-installer/
+packages/fx/dist/
+**/.vite/
 
-# ---- TurboWarp 构建产物提取副本（只读参考，不入库）----
-参考/
-work/*.asar
+# build-core.mjs / build-blocks.mjs 每次构建都重新生成的 flagfile，一千多行
+# **本机绝对路径**。跟进来的话两个人各构建一次就互相覆盖对方的路径，
+# diff 全是噪音、合并全是冲突，而内容对谁都没用 —— 构建时按本地路径重新生成即可。
+packages/blocks/build/core.flags
+packages/blocks/build/blocks.flags
 
-# ---- 打包依赖（NuGet 下载缓存）----
-launcher/packages/
+# 不能开源的东西：签名证书、私钥、更新签名密钥、发布用的本地配置。
+# 生产构建会把 packages/editor/.env.local 里的服务地址编进安装包，所以安装包本身也只发 Release，不进仓库。
+*.pfx
+*.p12
+*.cer
+*.crt
+*.pem
+*.key
+*.key.pub
+*.snk
+*.keystore
+*.jks
+**/signing/
+**/secrets/
+tauri.private.*
+.tauri-signing*
 
-# ---- Rust / wasm 构建产物 ----
-runtime/copper-wasm/target/
-
-# ---- 日志 ----
+# 日志 / 临时 / 本地配置
 *.log
-
-# ---- 系统与编辑器 ----
+npm-debug.log*
+*.local
+.env
+.env.*
+!.env.example
+.mcp.json
 .DS_Store
 Thumbs.db
+_logs/
 
-# ---- 开发过程截图与浏览器调试配置（不入库）----
-docs/screenshots/
-.webview2-cdp/
+# 一次性的验证脚本和它们的中间产物（正式的浏览器验收在 tests/e2e/）
+packages/editor/probe-*.mjs
+packages/editor/probe-*.py
+packages/editor/probe-tmp/
+tests/e2e/out/
+tests/e2e/.profile/
 
-# ---- 开发期 CDP / 截图 / 校验脚本与备份产物 ----
-work/cdp-*.js
-work/check-*.js
-work/inspect*.js
-work/shot-*.js
-work/validate-*.js
-work/click-*.js
-work/run-*.js
-work/proto-*.js
-work/test-*.js
-work/make-xiaofang*.py
-work/native-*.ps1
-work/capture-native.ps1
-work/*.png
-work/*.exe
+# 编辑器 / 系统
+.idea/
+.vscode/
+*~
+*.stackdump

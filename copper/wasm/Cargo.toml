@@ -1,0 +1,11 @@
+[package]
+name = "floatlab-copper-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+float-lang = { path = "../core" }

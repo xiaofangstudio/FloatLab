@@ -1,173 +1,288 @@
-# Float Lab · 小方工作室积木编程工作室
+<div align="center">
 
-> **小方工作室 · 出品** ｜ 原生桌面版 `v2.3` ｜ 2026-11-23
-> 积木外观：FloatLab 自绘圆角渲染器（`floatlab` renderer）｜ 执行内核：Copper（Rust / wasm）｜ 舞台：FloatLab Canvas2D 2D 引擎 ｜ 全中文
+<img src=".github/assets/banner-en.jpg" alt="Gandi 3 — Scratch, rebuilt as a visual 2D game engine" width="100%">
 
-## 快速开始
+**English** · [简体中文](README.zh-CN.md)
 
-- 双击 `dist\FloatLab\FloatLab.exe`。这是原生 WebView2 桌面窗口，不拉起 Edge、不依赖 Python；任务栏图标是 FloatLab。
-- 直接开发：在项目根运行 `node tools\serve-studio.js 8765`，访问 `http://127.0.0.1:8765/`（Studio 是独立静态入口，不走旧 webpack 流程）。
-- 生产同步：把 `app\studio` 整目录同步到 `app\build\studio`；`app\build\editor.html` 只做跳转，不再承载旧编辑器。
-- 打包 EXE：把 `app\build` 同步到 `dist\FloatLab\app\build`，再编译 `launcher\FloatLabLauncher.cs` 生成 `dist\FloatLab\FloatLab.exe`；同时随包携带 `Microsoft.Web.WebView2.Core.dll`、`Microsoft.Web.WebView2.WinForms.dll`、`WebView2Loader.dll`。
-- 运行：工作区里拖任意积木，点顶栏「运行」；整棵积木树会被编译成 Copper 源码，交给内嵌 `copper/copper.wasm` 的持久 VM 执行，舞台由 FloatLab 自己的 Canvas2D 引擎逐帧渲染。
-- 默认角色/开始积木都是小方；开始积木是普通浅色圆角卡，不再有绿旗、帽形、C 形或 Scratch 拼图缺口。
+[![License: MIT](https://img.shields.io/badge/license-MIT-12E8E0?style=flat-square)](LICENSE) [![GitHub stars](https://img.shields.io/github/stars/kukemc/gandi3?style=flat-square&label=Stars&color=FFE600)](https://github.com/kukemc/gandi3/stargazers) [![Forks](https://img.shields.io/github/forks/kukemc/gandi3?style=flat-square&label=Forks&color=12E8E0)](https://github.com/kukemc/gandi3/forks) [![Open issues](https://img.shields.io/github/issues/kukemc/gandi3?style=flat-square)](https://github.com/kukemc/gandi3/issues) [![CI status on main](https://img.shields.io/github/actions/workflow/status/kukemc/gandi3/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/kukemc/gandi3/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/kukemc/gandi3?style=flat-square&label=release&color=646CFF)](https://github.com/kukemc/gandi3/releases/latest) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-FFE600?style=flat-square)](CONTRIBUTING.md)
+<br>
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black) ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white) ![WebGL](https://img.shields.io/badge/WebGL-2D_renderer-990000?style=flat-square&logo=webgl&logoColor=white) ![pnpm](https://img.shields.io/badge/pnpm-workspace-F69220?style=flat-square&logo=pnpm&logoColor=white)
 
-## 一 定位
+**[Launch Editor](https://gandi.kuke.ink/editor/)** · **[Documentation](https://gandi.kuke.ink/docs/)** · [Trailer](https://www.bilibili.com/video/BV1XvyTzqEdG) · [Website](https://gandi.kuke.ink) · [Contributing](CONTRIBUTING.md) · [Changelog](packages/editor/docs/CHANGELOG.md)
 
-一句话：**编辑器基于 Blockly 13，但积木几何和界面都换成 FloatLab 自绘的浅色圆角系统；不加载 Scratch / scratch-blocks / scratch-vm。**
+<sub>[Workspace](#design-language-multi-window-and-custom-layouts) · [2D Engine](#built-in-2d-game-engine) · [Themes & Plugins](#custom-themes-plugins-and-extensions) · [Art & Audio](#built-in-art-and-audio-tools) · [Debugger](#debug-workbench-and-diagnostics) · [Performance](#compiler-clones-and-runtime-performance) · [Text & AI](#text-syntax-code-mode-and-ai-workflows) · [Getting Started](#getting-started) · [Star History](#star-history)</sub>
 
-用户定的边界：
+</div>
 
-1. **积木层独立**：拖拽、吸附、分类由 Blockly 负责；所有积木使用 FloatLab 自己的 `floatlab` renderer，统一浅色、18px 圆角卡片，不使用 zelos 的帽形、C 形、椭圆值槽或拼图齿。
-2. **界面不照搬**：FloatLab 顶栏、脚本卡、右侧舞台 / 角色 / 控制台全部自有；没有绿旗、Scratch 角色缩略图或 Scratch 三栏壳。
-3. 执行由 Copper 负责——积木只是 Copper 的图形化外皮。
-4. 增加 Copper 独有的能力（类型、遍历、指针、函数返回）。
-5. 工程格式自建、默认素材换掉，交付可双击的 EXE。
+---
 
-不做的事：不沿用 Scratch 的积木运行时或界面框架；Blockly 只承担编辑器的几何与拖拽层。
+**Gandi 3** rebuilds Scratch—the visual block language millions learned to program with—into a **visual 2D game engine**. You still write logic with familiar blocks, backed by a modern design language, a dockable multi-window workspace, built-in 2D engine systems (physics, lighting, particles, tile maps, animation state machines, input, and a full debugger), and deep customization across themes, plugins, and extensions. Both the editor and runtime are engineered to stay smooth even on projects with tens of thousands of blocks.
 
-## 二 架构：换心也换壳
+Standard Scratch `.sb3` files and Gandi 2 projects open directly out of the box.
 
-```
-┌─────────────────────────────────────────┐
-│  FloatLab UI 壳（冰蓝磨砂 · 自有布局）      │
-│  FloatHeader · 页面条 · 舞台 · 控制台 · 角色区 │
-│  分类轨 · 积木画布                          │
-├─────────────────────────────────────────┤
-│  积木可视化层（FloatLab custom renderer）          │
-│  圆角卡几何 · 拖拽拼接 · 分类单栏显示              │
-├──────────────────┬──────────────────────┘
-                   │ 整棵积木树
-┌──────────────────▼──────────────────────┐
-│  FloatLab 编译层                           │
-│  积木树 → 一个 Copper 程序（全局 + 函数）     │
-└──────────────────┬──────────────────────┘
-                   │
-┌──────────────────▼──────────────────────┐
-│  Copper 持久 VM（Rust / wasm）              │
-│  顶层全局 · on_start / on_update 逐帧调用     │
-└──────────────────┬──────────────────────┘
-                   │ 坐标 / 造型 / 图层 / 气泡
-┌──────────────────▼──────────────────────┐
-│  FloatLab 2D 引擎（Canvas2D）               │
-│  精灵 · 造型 · 背景 · 旋转缩放 · 输入 · 气泡   │
-└─────────────────────────────────────────┘
-```
+<div align="center">
+<a href="https://www.bilibili.com/video/BV1XvyTzqEdG"><img src=".github/assets/en/trailer.jpg" alt="Watch the Gandi 3.0 trailer on Bilibili (3:25)" width="96%"></a>
+<br>
+<sub><a href="https://www.bilibili.com/video/BV1XvyTzqEdG">Watch the trailer on Bilibili</a> (on-screen text in Chinese)</sub>
+</div>
 
-关键差异：**编辑器与运行时彻底分离**。Blockly 只负责积木的绘制、拖拽和分类；所有积木在运行时先编译成一份 Copper 程序，由 `copper.wasm` 的持久 VM 执行，舞台由 FloatLab 自己的 Canvas2D 引擎按 60fps 重绘。新入口不加载任何 Scratch 运行时。
+<div align="center">
+<img src=".github/assets/en/editor.png" alt="The Gandi 3 editor: sprites and block palette on the left, a workspace in the center, and the stage floating at the top right" width="96%">
+</div>
 
-## 三 积木与 Copper 的对应
+## Core Features
 
-| 层 | 来源 | 说明 |
-| --- | --- | --- |
-| 积木定义（几何、拼接、分类） | FloatLab `floatlab` renderer | 自绘统一浅色圆角卡；只做可视化与吸附，不使用 Scratch 积木轮廓 |
-| 积木语义（点了之后做什么） | FloatLab 编译器 | 每个积木映射为一条 Copper 语句或表达式 |
-| 舞台执行 | FloatLab 2D 引擎 | 运动/外观/坐标/输入/碰撞在 Copper 全局里读写，引擎逐帧消费 |
-| 新增能力 | Copper 独有 | 输出、计时器、文件导入、跳出循环、继续、抛出、鼠标角色判定 |
+### Design Language, Multi-Window and Custom Layouts
 
-积木 ↔ `.co` 双向：拼好的积木可无损导出为 Copper 源码，拿到 Float IDE 里继续写；`.co` 里舞台指令范围内的代码也能转回积木。
+Gandi 3 is redesigned from the ground up around a cohesive, low-noise **game-engine design language**—unified hierarchy, crisp surfaces, optional glassmorphism, consistent context menus, and customizable shortcuts—built for long creative sessions.
 
-### 完整的游戏函数能力
+- **Multi-Window, Multi-Target Editing:** Break out of Scratch's single-sprite view. Open workspaces, costume editors, or sound editors for multiple sprites side by side and **drag blocks, costumes, or sounds directly across windows**. Split a sprite's logic into multiple script pages and fold long scripts into named code frames.
+- **Dockable Everything & Custom Layouts:** Stage, sprite tree, standalone block palette, workspaces, costumes, audio, assets, and debugger are all independent panels. Split, tab, float, edge-snap, or collapse any window into a mini bar; save named layouts (e.g. *Coding*, *Art*, *Level Design*), lock them against accidental drags, switch in one click, or share via import/export.
+- **Multi-Scene Architecture:** Organize a game into separate scenes (menus, levels, boss arenas), each with its own stage, sprites, and variables. Run scenes concurrently in the background or render one inside another as a picture-in-picture view.
+- **Fast Global Search & Quick Add:** Search live blocks across every sprite and scene (with pinyin matching), batch find-and-replace values or entire blocks, and middle-click **Quick Add** to turn a typed phrase into a ready-to-drop stack of blocks.
 
-不新增「Copper」或「标准库」分类。261 个函数按用途并入现有的游戏积木分类，函数块仍是可放置的 reporter（带参数槽），组标题只描述玩法用途：
+| Multi-window cross-sprite block dragging | Free-form split docking & custom layouts |
+|:--|:--|
+| <img src="packages/editor/docs/features/images/multi-workspace-2-drag.png" alt="Dragging a block directly from one sprite's workspace into another sprite's floating workspace"> | <img src="packages/editor/docs/features/images/dock-layout-5-drop-split.png" alt="Live split-pane docking zone while dragging a panel"> |
 
-| 现有分类 | 函数数 | 组 |
-| --- | ---: | --- |
-| **运算** | 175 | 数学、逻辑与比较、文本、文本操作、列表与集合、列表操作、字典、字典操作、数据表、数据交换、内存、类型转换、随机数、文本匹配 |
-| **侦测** | 76 | 文件与系统、文件与环境、日期与时间、网络 |
-| **外观** | 10 | 界面 |
+<div align="center">
+<img src=".github/assets/en/search.png" alt="Global search rendering live block matches across every sprite" width="76%">
+</div>
 
-函数清单由 `tools/copper-functions-data.mjs` 维护；`tools/gen-copper-blocks.mjs` 生成 `app/src/lib/float-copper-catalog.js` 和分类 XML。编译器对 `call` / `method` 统一 lowering，例如 `运算 → 正弦` 输出 `sin(输入)`，`运算 → 文本操作 → 转小写` 输出 `接收者.lower()`，`侦测 → 文件与环境 → 读取文件` 输出 `os.readfile(路径)`。
+### Built-In 2D Game Engine
 
-函数定义、返回和调用会编译成 Copper 的 `function` / `return` / 调用表达式；`运算` 末尾的「指针」组提供取地址、解引用和指针写回块。初次运行后，主工作区的积木变化会在防抖后重新编译并重载舞台，避免舞台继续跑旧代码。当前目录共 422 个积木定义。
+Configure core engine systems visually without boilerplate code—ready the moment you click the green flag:
 
-实测链路：自定义函数 `greet` 输出 `HELLO_FN`；返回函数 `double(21)` 输出 `42`；函数参数取地址后指针写回 99，控制台输出 99；`移动到 x=100 y=50` 后舞台角色实际移动。拖拽阴影 `dragShadowOpacity` 为 `0.12`；分类切换仍有约 30–40ms 的构建成本，尚未做到零卡。
+| | |
+|:--|:--|
+| **2D Lighting**<br>Point, spot, and directional lights, real-time sprite shadows, normal maps, emission, and bloom. Pick a preset atmosphere and place a few lights to turn a scene into night, an interior, or a warm town square. | **Particles**<br>A full real-time VFX editor for fire, smoke, rain, snow, explosions, and magic—with multi-layer emitters, sub-emitters, and live preview. Attach effects to sprites or place them directly in a scene. |
+| <img src=".github/assets/en/lighting.png" alt="2D lighting editor adjusting lights and shadows on a live stage"> | <img src=".github/assets/en/particles.png" alt="Particle editor previewing a campfire effect"> |
+| **Animation**<br>Automatic clip detection from costume names, a timeline with event and property tracks, and state machines with transitions, blend spaces, layers, and parameters. Imports sprite sheets, Aseprite files, and GIFs. | **Tile Maps**<br>Square, isometric, and hex grids with terrain brushes, rule layers, and per-tile collisions and tags. Imports maps directly from Tiled, LDtk, and RPG Maker. |
+| <img src=".github/assets/en/animation.png" alt="Animation state machine editor"> | <img src=".github/assets/en/tilemap.png" alt="Tile map editor"> |
+| **Physics**<br>Rigid bodies, colliders, joints, fluids, soft bodies, ropes, and force fields. Configure physical behavior visually in the rig editor—no glue scripts needed. | **Input System**<br>Action-based input abstraction with rebindable keys, key groups, gamepad support, on-screen touch controls, and a ready-to-use in-game keybindings screen. |
 
-### 积木外观（FloatLab 自绘圆角版）
+### Custom Themes, Plugins and Extensions
 
-- 形状：Blockly 仅负责布局、拖拽和连接；`app/studio/src/renderer.js` 继承 zelos.Drawer 并重写 `drawOutline_()`，整块绘制为 18px 圆角卡，不再出现帽形、C 形 mouth、椭圆值槽或拼图齿。
-- 开始块：普通浅色圆角卡，不再有帽檐，也不再使用绿旗、深色帽头或 Scratch 启动图标。
-- 语句块：头行下有一条细分隔线，语句体使用内嵌浅色槽；不再用 Scratch 的 C 形轮廓。
-- 参数槽：干净的 `field_input` 文本框和浅色圆角字段矩形，移除 Scratch 引号图标；值块统一使用同色系浅底。
-- 分类：9 个分类，分类轨 96px；飞窗按内容固定 360px；切换分类时按真实用户点击重新排布，最长分类也不重叠。
-- 字体：块内 13px、字重 580–600，工作区默认 100%。
-- 已验证：13 块示例载入、9 个分类逐一切换、真实拖拽、函数定义/调用、Copper 舞台执行；控制台无异常。
+Every layer of Gandi 3—from visual appearance and block geometry to editor UI and engine capabilities—is designed to be freely customized and extended.
 
-## 四 许可
+- **Theme Engine & Theme Studio:** Far more than a dark/light toggle. Ships with **11 distinct presets** (*Dark, Light, Deep Sea, Pine, Amethyst Glass, Ember, Warm Sand, Morning Mist, High Contrast, Terminal Pixel,* and *Candy*). **Theme Studio** exposes core palettes, corner radius, shadows, glass blur, motion intensity, fonts, background images, UI sound effects, and even **Scratch block geometry** (unit scale, notch height/width, corner radius, hat curve, input roundness, and category colors)—all exportable and shareable.
 
-- Blockly：Apache-2.0
-- Copper / FloatLab Studio 自有代码：按小方工作室项目约定发布
-- 旧版 `app` 目录中的 Scratch 源码与依赖仅为历史存档，不参与新 Studio 构建或运行时加载
+| Candy preset: pastel surfaces, pill geometry & soft glass | Pixel preset: monospace terminal & sharp 90° blocks |
+|:--|:--|
+| <img src="packages/editor/docs/features/images/theme-8-preset-candy.png" alt="Candy theme with pastel palette and rounded pill blocks"> | <img src="packages/editor/docs/features/images/theme-9-preset-pixel.png" alt="Pixel theme with monospace font and sharp rectangular blocks"> |
 
-待确认的只剩产品发布协议，不再涉及 Scratch/TurboWarp 代码路径。
+- **Editor Plugin SDK:** Extend the **editor itself** via URL or local `.js` files using the same versioned [`ctx.editor` SDK](packages/editor/docs/features/plugin-editor-api.md) that powers built-in enhancements (batch block marquee selection, searchable dropdowns, jump-to-custom-block definition, and multi-line block input editors). Plugins can register **native dockable/floating panels, top-bar buttons, settings pages, commands, and shortcuts**, and programmatically manipulate layouts, themes, scenes, and the workspace—with automatic cleanup on unload.
 
-## 五 参考目录说明
-
-`参考/` 是从本机微软商店版 TurboWarp 1.17.1 的 `app.asar` 里**只读提取**的历史调研副本，仅作对照，不参与新 Studio 构建。
-
-```
-参考/
-  积木区-gui/          编辑器完整构建产物（494 文件，17.11 MB）
-    index.js           主包 7.27 MB（webpack 压缩，可读性有限）
-    *.index.js         按需加载分包
-    static/assets/     界面图标、音效（SVG/PNG/MP3）
-    static/blocks-media/ 积木皮肤资源：绿旗、删除、下拉箭头、吸管、光标等
-  积木渲染/
-    scratchblocks.js   积木绘制库（已从 .br 解压，0.10 MB）
-  addons/              TurboWarp 插件机制（16 文件，0.87 MB）
-work/
-  turbowarp-1.17.1.asar  原始包（67.91 MB，提取完可删）
-  asar-list.js         asar 结构查看工具
-  asar-extract.js      asar 按路径提取工具
-  structure.txt        完整文件清单（1928 行）
+```js
+window.MyGandiPlugin = {
+    id: 'me.hello-panel',
+    name: 'Hello Panel',
+    setup(ctx) {
+        ctx.registerPanel('main', 'Hello Panel', host => {
+            host.textContent = `Sprites: ${ctx.vm.runtime.targets.length}`;
+        });
+        ctx.registerEntry({
+            id: 'open',
+            label: 'Hello Panel',
+            onClick: () => ctx.openPanel('main', true)
+        });
+    }
+};
 ```
 
-注意：这些是**旧版调研的构建产物**，不是可编译源码，也不参与当前构建；当前 Studio 直接使用 `app\studio` 下的 Blockly 13 静态入口。
+- **Open Extension Library & Engine Extension API:** Compatible with Scratch, Gandi, and community extensions—browse and install from the built-in Extension Library or load any custom extension URL/file. Beyond adding blocks, third-party extensions can use the **[Engine Extension API](packages/editor/docs/features/engine-api.md)** (`window.__gandi3Engine`) to mount native inspector sections, custom tools, stage overlays, and scene settings right inside the editor—the exact same API powering Gandi 3's own physics, lighting, and particle engines.
 
-## 六 分期
+<div align="center">
+<img src="packages/editor/docs/features/images/extensions-1-library.png" alt="Built-in Extension Library with search and category filters" width="92%">
+</div>
 
-### 一期——跑通换心
+### Built-In Art and Audio Tools
 
-- 积木树 → Copper 源码的翻译层（运动/外观/控制/运算/变量/事件基础组）
-- Copper 侧舞台状态接口（十组指令复活）
-- 舞台渲染对接：精灵移动、旋转、画笔、造型切换跑通
-- 一个最小工程：绿旗 → 角色走一圈 → 停
+- **Costume Editor:** An infinite-canvas vector and bitmap editor with layers, boolean path operations, masks, blend modes, text on a path, onion skinning, tweens, and WebM export. GIFs and videos work natively as costumes.
+- **Music Workstation:** A multi-track arranger, piano roll, per-track mixer with effect chains, a SoundFont instrument library, and a waveform editor.
 
-### 二期——完整积木集
+<div align="center">
+<img src=".github/assets/en/paint.png" alt="Costume editor" width="88%">
+</div>
 
-- 十组指令全量积木化 + 声音组、气泡、随机数、计时器（stage.json 没有的补齐）
-- 克隆、碰撞、图层、广播
-- 积木 ↔ `.co` 双向
+### Debug Workbench and Diagnostics
 
-### 三期——美化与增强
+An 11-tab **Debug Workbench** built to surface both logic bugs and frame drops:
 
-- 界面重做：配色、间距、圆角、图标统一（主题色待定）
-- 新增 Copper 积木：函数、类、指针、列表高阶函数、try/catch
-- 默认素材替换：全原创中文向素材包
+- **Breakpoints & Stepping:** Step in, step over, and step out, alongside conditional, variable, broadcast, and clone breakpoints.
+- **Profiling & Inspection:** Frame performance recording, live watch expressions, render statistics, and memory inspection.
+- **Automated Diagnostics & Live Overlays:** 13 built-in diagnostic rules explain what is slowing your project down and how to fix it, complemented by an F3-style on-stage overlay and a static **Problems** panel while you edit.
 
-### 四期——发布体验
+<div align="center">
+<img src=".github/assets/en/debug.png" alt="Debug workbench overview and performance diagnostics" width="66%">
+</div>
 
-- 工程格式定稿（`.lab` / `.floatlab`，zip + 积木树 JSON + 素材）
-- 导出单文件 HTML（浏览器直接玩）、导出桌面程序（走 Copper AOT）
-- 安装包、FangBox 上架
+### Compiler, Clones and Runtime Performance
 
-## 七 里程碑
+Gandi 3 deeply re-engineered the VM compiler, thread scheduler, clone lifecycle, broadcast dispatch, WebGL renderer, and block workspace for large-scale projects. Every number below comes from measured before-and-after runs on the same machine; see the [editor](packages/editor/docs/features/performance-editor.md) and [runtime](packages/editor/docs/features/performance-runtime.md) performance reports for methodology and full benchmarks.
 
-| 里程碑 | 内容 | 出口标准 |
-| --- | --- | --- |
-| M0 | 许可与源码路线定稿 | 问题 1 拍板；拿到可编译源码 |
-| M1 | 换心跑通 | 一节六一期出口 |
-| M2 | 完整积木集 | 十组 + 补缺，克隆碰撞广播可用 |
-| M3 | 美化 + 新积木 | 界面定稿、Copper 能力积木上线 |
-| M4 | 格式与导出 | 工程格式、HTML/桌面导出 |
-| M5 | 发布 v1.0 | 安装包 + GitHub Release |
+- **Deep VM Compiler Optimizations:** Project-wide unboxed numeric variable slots, constant folding, custom-block inlining, and constant-argument specialization; non-yielding scripts and `forever` loop bodies compile into plain JS functions (eliminating generator resume overhead); synchronous direct calls, monomorphic argument shapes, and inline `compile` templates accelerate extension-heavy loops by **2–7×**.
+- **10,000+ Clones & High-Churn Particle Loops:** Per-sprite thread tracking and two-ended removal eliminate O(N) full-table scans when spawning or deleting clones—over **10,000–11,450 active clones** run at a locked **60 fps**, and 5,000-clone particle churn (100 spawned & deleted per frame) stays at **57–60 fps**.
+- **Indexed Broadcasts & Zero-Churn Scheduling:** Per-broadcast receiver caching, incremental thread-table maintenance, compiled-artifact reuse across threads, and reduced short-lived GC pressure lift a broadcast-driven action engine (2,700 new threads and 34,000 extension calls per frame) from **25 fps to 60–76 fps**.
+- **Instanced WebGL Rendering & Bitmask Collisions:** Multi-texture `drawArraysInstanced` sprite batching (up to 8 textures per draw call), off-screen culling, unified VRAM budgeting with in-place context recovery, plus 1-bit silhouette + hierarchical occupancy bitmask collision detection (full-screen miss cut from **24.4 ms to 93 µs**).
+- **Large-Workspace Viewport Culling:** Three-tier SVG block culling with hysteresis and incremental DOM diffing keeps a single **19,899-block** sprite smooth to pan and zoom.
 
-## 八 待确认问题
+| Benchmark | Before | Gandi 3 |
+|:--|--:|--:|
+| Zoom a sprite with **19,899 blocks** | 1,679 ms / frame | **17 ms** (97×) |
+| DOM nodes in that workspace | 106,690 | **3,345** (32×) |
+| **10,000 clones**, each running its own script (60 / 120 cap) | 38 fps | **60 / 97 fps** |
+| **11,450 bouncing clones** stress test | ~5 fps | **60 fps** (locked) |
+| **5,000 clones**, spawning & deleting 100 per frame | 30–38 fps | **57–60 fps** |
+| Broadcast-driven action engine (2,700 threads & 34k ext calls / frame) | 25 fps | **60–76 fps** |
+| Software raytracer written in blocks | 2.3 fps | **7.9 fps** (3.4×) |
+| Canvas-extension project (120 fps cap) | 30 fps | **118 fps** (3.9×) |
 
-1. ~~源码路线~~：已定 **Blockly 13 + 自研 Copper**，不再 fork Scratch/TurboWarp；旧问题仅作历史存档
-2. **主题色**：家族规矩，直接报一个
-3. **工程格式名**：`.lab` / `.floatlab` / 其他
-4. **新增积木清单**：Copper 的函数/类/指针/高阶函数，哪些做成积木、哪些只留给文本模式
-5. **默认素材**：全自绘，还是先用合规开源素材过渡
-6. **中文音效与角色命名**：素材库要不要全部中文化
-7. **清单 v1.6 欠账**：Groma、FangUTAU、fgent、Float Lab 入表；Copper 改名、Float Studio 补条目
+### Text Syntax, Code Mode and AI Workflows
+
+- **Block Text Syntax:** Every script converts losslessly to a JavaScript-like text syntax and compiles back into identical blocks. Control flow, operators, variables, and lists read like familiar code.
+- **Code Mode (Experimental):** Edit a script page directly as text with autocompletion and debugger integration.
+- **[Gandi CLI](packages/cli):** Connect AI coding agents such as Claude Code and Codex directly to the project open in your browser. Agents can create sprites, write blocks, draw costumes, configure physics and lighting, then run the game headlessly, capture screenshots, and verify runtime variables before handing the result back.
+
+```js
+const score = stage.variable("score", 0);
+
+when.flagclicked(() => {
+    score = 0;
+    repeat(10, () => {
+        motion.movesteps(10);
+        if (sensing.touchingobject("_edge_")) {
+            score += 1;
+            looks.say(`bounced ${score} times`);
+        }
+    });
+});
+```
+
+```sh
+npm install -g @kukemc/gandi-cli
+gandi up          # connect to the editor open in your browser
+```
+
+### More Capabilities
+
+- **Collaboration & Version History:** Real-time multiplayer editing (live collaborator cursors and per-user undo), automatic version history, and a project-level asset library.
+- **Embedded Code Files:** Store and edit JS, Python, JSON, GLSL, and other text/code files directly inside `.sb3` projects with Monaco Editor.
+- **Expressive Blocks:** Expandable-argument blocks (`➕` / `➖`) and enhanced custom blocks supporting C shapes, return values, custom colors, and async execution.
+- **Bilingual & Touch-Ready:** Native English and Simplified Chinese interface with full tablet touch support.
+
+**[Browse the full feature documentation →](https://gandi.kuke.ink/docs/)**
+
+## Getting Started
+
+Requires [Node.js](https://nodejs.org) 20+ and [pnpm](https://pnpm.io) 9 (run `corepack enable` to activate the matching pnpm version).
+
+```sh
+git clone https://github.com/kukemc/gandi3.git
+cd gandi3
+pnpm install
+pnpm dev          # start the editor at http://localhost:5173
+```
+
+Common workspace commands:
+
+```sh
+pnpm typecheck                      # type-check the editor
+pnpm test                           # run runtime and CLI unit tests
+pnpm build                          # production build (engine extensions + editor)
+pnpm build:blocks                   # recompile the block engine with Closure Compiler (see packages/blocks)
+```
+
+## Repository Structure
+
+Gandi 3 uses a pnpm monorepo organized by engine subsystem so cross-cutting changes can land in a single pull request:
+
+```
+packages/
+  editor/    Editor UI: Vite + React + TypeScript
+  vm/        Runtime: threads, scheduler, compiler, scenes, tile maps, animation, input
+  render/    WebGL renderer: skins, compositing, tile-map rendering
+  blocks/    Block editor, forked from scratch-blocks (Blockly)
+  fx/        Lighting, particle, and physics engine extensions
+  cli/       Gandi CLI for AI agents (published to npm as @kukemc/gandi-cli)
+tests/e2e/   Browser acceptance tests
+examples/    Sample projects
+```
+
+Feature documentation lives in [`packages/editor/docs/features`](packages/editor/docs/features/README.md). The hosted online services (collaboration backend, community workshop, and website) are maintained separately and are not included in this repository.
+
+## Why Gandi 3
+
+I'm an independent developer who genuinely loves Scratch. Visual blocks remain the most approachable way to program I know—direct manipulation, immediate feedback, and clear logic make building things a joy. Yet the moment you try to build a full-scale game, the ceiling shows up quickly: there is no built-in physics, 2D lighting, scene management, tile maps, or real debugger, and a single sprite with ten thousand blocks brings the editor to a crawl.
+
+**Gandi 3 aims to bring a Godot- or Unity-caliber 2D game engine workflow to Scratch**—so newcomers can start in minutes and ship real games with the blocks they already know. A solid foundation is already in place, though there is still plenty left to build; that is why the entire engine and editor are open-sourced under the **MIT License** so the Scratch community can shape it together.
+
+> **Note:** Gandi 3 is an independent open-source project supported and sponsored by **[Cocrea](https://www.cocrea.world)**. It is not affiliated with or endorsed by the Scratch Foundation.
+
+## Official Partner & Sponsor
+
+Gandi 3 is proudly supported and sponsored by **[Cocrea](https://www.cocrea.world)**, where it serves as a core creation tool for the community.
+
+## Contributing
+
+Contributions of every size matter—whether fixing a typo, improving translations, writing documentation, creating a plugin or example project, reporting a bug, or building a new engine system.
+
+- Read the **[Contributing Guide](CONTRIBUTING.md)** for development setup, code conventions, and pull request guidelines.
+- Browse issues labeled `good first issue` to find approachable starting points.
+- Follow our **[Code of Conduct](CODE_OF_CONDUCT.md)**.
+- Found a security vulnerability? Please report it privately via **[SECURITY.md](SECURITY.md)** rather than opening a public issue.
+
+## Contributors
+
+Thanks to everyone who has contributed to Gandi 3!
+
+<a href="https://github.com/kukemc/gandi3/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=kukemc/gandi3" alt="Contributors to Gandi 3">
+</a>
+
+## Star History
+
+<div align="center">
+<a href="https://www.star-history.com/#kukemc/gandi3&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=kukemc/gandi3&amp;type=date&amp;legend=top-left&amp;theme=dark">
+    <img src="https://api.star-history.com/chart?repos=kukemc/gandi3&amp;type=date&amp;legend=top-left" alt="Cumulative GitHub stars for Gandi 3 over time" width="88%">
+  </picture>
+</a>
+</div>
+
+## Acknowledgements
+
+Gandi 3 stands on the shoulders of the open-source Scratch ecosystem. Our sincere thanks to the projects and teams that made this possible:
+
+- **[Scratch Foundation](https://scratch.mit.edu)** · [GitHub](https://github.com/scratchfoundation)<br>
+  For creating Scratch and open-sourcing its runtime, renderer, and block architecture—inspiring millions of creators around the world. Gandi 3 builds directly upon [`scratch-vm`](https://github.com/scratchfoundation/scratch-vm), [`scratch-render`](https://github.com/scratchfoundation/scratch-render), [`scratch-blocks`](https://github.com/scratchfoundation/scratch-blocks), and [`scratch-parser`](https://github.com/scratchfoundation/scratch-parser).
+- **[TurboWarp](https://turbowarp.org)** · [GitHub](https://github.com/TurboWarp)<br>
+  For pioneering the Scratch compiler and runtime optimizations that dramatically expanded what Scratch projects can run. Gandi 3's runtime draws directly on [`TurboWarp/scratch-vm`](https://github.com/TurboWarp/scratch-vm) and `@turbowarp/*` packages.
+- **[Gandi-IDE](https://github.com/Gandi-IDE)**<br>
+  For open-sourcing runtime and renderer enhancements built for ambitious projects and helping grow the Scratch creator community, including [`Gandi-IDE/scratch-vm`](https://github.com/Gandi-IDE/scratch-vm) and [`Gandi-IDE/scratch-render`](https://github.com/Gandi-IDE/scratch-render).
+- **[Google Blockly](https://developers.google.com/blockly)** · [GitHub](https://github.com/google/blockly)<br>
+  For building the extensible visual programming library that underpins `scratch-blocks` and Gandi 3's block workspace.
+
+We are also grateful to the broader open-source community and every contributor who reports issues, shares ideas, or submits pull requests.
+
+## License
+
+Gandi 3 is open-sourced under the **[MIT License](LICENSE)**.
+
+Directories derived from upstream projects retain their original open-source licenses:
+
+- **Runtime** (`packages/vm`): **[MPL-2.0](packages/vm/LICENSE)** (`scratch-parser` under BSD-3-Clause)
+- **Renderer** (`packages/render`): **[BSD-3-Clause](packages/render/LICENSE)**
+- **Block Editor** (`packages/blocks`): **[Apache-2.0](packages/blocks/LICENSE)**
+
+See **[COPYRIGHT.md](COPYRIGHT.md)** for full directory-level attributions and bundled asset licenses.
+
+"Scratch" is a trademark of the Scratch Foundation. Gandi 3 is not affiliated with or endorsed by the Scratch Foundation.
+
+The MIT License applies to the source code only and **does not grant any trademark or branding rights**. The **"Gandi"** name, the Gandi logo, and related visual brand assets are the copyright and trademark property of **[Cocrea](https://www.cocrea.world)**. Derivatives and third-party commercial distributions may not use these names or logos, or imply official endorsement, without prior written permission.
+
+<div align="center">
+<br>
+<sub>If Gandi 3 helps you build something you're proud of, consider leaving a ⭐ so more creators can find it.</sub>
+</div>

@@ -1,0 +1,25 @@
+{
+  "name": "floatlab",
+  "private": true,
+  "description": "FloatLab：基于 Copper 内核的现代可视化编程与游戏创作工作室。",
+  "license": "MIT",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @floatlab/editor dev",
+    "dev:desktop": "pnpm --filter @floatlab/desktop dev",
+    "build": "pnpm --filter @floatlab/fx build && pnpm --filter @floatlab/editor build",
+    "build:installer": "pnpm --filter @floatlab/desktop build:installer",
+    "build:desktop": "pnpm --filter @floatlab/fx build && pnpm --filter @floatlab/desktop build",
+    "typecheck": "pnpm --filter @floatlab/editor typecheck && pnpm --filter @floatlab/desktop typecheck",
+    "test": "pnpm --filter @floatlab/vm test:unit && pnpm --filter @kukemc/gandi-cli test && pnpm --filter @floatlab/desktop test",
+    "build:blocks": "pnpm --filter @floatlab/blocks build"
+  },
+  "pnpm": {
+    "overrides": {
+      "spessasynth_lib>spessasynth_core": "4.3.22"
+    }
+  }
+}

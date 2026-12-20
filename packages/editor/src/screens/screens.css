@@ -1,0 +1,276 @@
+/* 屏幕切换器（编程猫式第几屏）：顶栏按钮 + 下拉屏幕面板，全部走主题变量。 */
+
+.screen-switch-root {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.screen-switch-btn {
+    width: auto;
+    gap: 6px;
+    padding: 0 9px 0 7px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.screen-switch-btn span {
+    letter-spacing: 0.01em;
+}
+
+.screen-switch-btn.is-open {
+    color: var(--g-text);
+    background: color-mix(in srgb, var(--g-accent) 16%, transparent);
+}
+
+.screen-pop {
+    position: fixed;
+    z-index: 460;
+    display: flex;
+    flex-direction: column;
+    width: min(620px, calc(100vw - 24px));
+    max-height: min(520px, calc(100vh - 72px));
+    padding: 14px;
+    color: var(--g-text);
+    background: var(--g-panel-solid);
+    border: 1px solid var(--g-line);
+    border-radius: calc(12px * var(--g-radius));
+    box-shadow: 0 16px 40px rgb(15 23 42 / calc(18% * var(--g-shadow))), 0 3px 10px rgb(15 23 42 / calc(10% * var(--g-shadow)));
+    font-family: var(--g-font);
+}
+
+.screen-pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.screen-pop-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+}
+
+.screen-pop-title b {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.screen-pop-title span {
+    font-size: 12px;
+    color: var(--g-text-dim);
+}
+
+.screen-pop-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--g-text-dim);
+    background: none;
+    border: 0;
+    border-radius: calc(7px * var(--g-radius));
+    cursor: pointer;
+}
+
+.screen-pop-close:hover {
+    color: var(--g-text);
+    background: var(--g-hover);
+}
+
+.screen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    overflow: auto;
+    padding: 2px;
+    margin: -2px;
+}
+
+.screen-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    color: var(--g-text);
+    background: none;
+    border: 0;
+    border-radius: calc(9px * var(--g-radius));
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.screen-thumb {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 2px solid var(--g-line);
+    border-radius: calc(9px * var(--g-radius));
+    background: var(--g-bg);
+    transition: border-color calc(120ms * var(--g-motion)) ease, box-shadow calc(120ms * var(--g-motion)) ease;
+}
+
+.screen-card:hover .screen-thumb,
+.screen-card:focus-visible .screen-thumb {
+    border-color: color-mix(in srgb, var(--g-accent) 55%, var(--g-line));
+}
+
+.screen-card:focus-visible {
+    outline: none;
+}
+
+.screen-card.is-active .screen-thumb {
+    border-color: var(--g-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--g-accent) 22%, transparent);
+}
+
+.screen-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.screen-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--g-text-dim);
+    opacity: 0.45;
+}
+
+.screen-thumb-empty svg {
+    width: 28px;
+    height: 28px;
+}
+
+.screen-index {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: var(--g-accent);
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+}
+
+.screen-role {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 6px;
+    font-size: 10px;
+    line-height: 1.3;
+    color: var(--g-text);
+    background: var(--g-panel-solid);
+    border: 1px solid var(--g-line);
+    border-radius: 999px;
+}
+
+.screen-delete {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--g-text);
+    background: var(--g-panel-solid);
+    border: 1px solid var(--g-line);
+    border-radius: 50%;
+    opacity: 0;
+    cursor: pointer;
+    transition: opacity calc(120ms * var(--g-motion)) ease, background calc(120ms * var(--g-motion)) ease;
+}
+
+.screen-card:hover .screen-delete,
+.screen-card:focus-within .screen-delete {
+    opacity: 1;
+}
+
+.screen-delete:hover {
+    color: #fff;
+    background: #e5484d;
+    border-color: #e5484d;
+}
+
+.screen-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 2px;
+}
+
+.screen-meta b {
+    flex: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.screen-meta span {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 11px;
+    color: var(--g-text-dim);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.screen-add {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 128px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--g-text-dim);
+    background: color-mix(in srgb, var(--g-text) 3%, transparent);
+    border: 1.5px dashed var(--g-line);
+    border-radius: calc(9px * var(--g-radius));
+}
+
+.screen-add:hover {
+    color: var(--g-accent);
+    border-color: var(--g-accent);
+    background: color-mix(in srgb, var(--g-accent) 7%, transparent);
+}
+
+.screen-add-plus {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.screen-pop-foot {
+    margin: 12px 2px 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--g-text-dim);
+}

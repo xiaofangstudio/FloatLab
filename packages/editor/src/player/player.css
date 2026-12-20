@@ -1,0 +1,128 @@
+/*
+ * 播放器嵌在别人的页面里：这里的规则全部收在 .gandi3-player 下面，不写 html / body / *。
+ * 舞台里各层的层级照抄编辑器的 panels.css（覆盖层 2、监视器 3、提问框 10）。
+ */
+.gandi3-player {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-family: var(--g-font);
+    color: var(--g-text);
+    line-height: normal;
+    user-select: none;
+    -webkit-user-select: none;
+    /* 手机上长按舞台不弹「存储图像」菜单，点按不闪一块灰。 */
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gandi3-player *,
+.gandi3-player *::before,
+.gandi3-player *::after {
+    box-sizing: border-box;
+}
+
+/*
+ * 不写 line-height: 0（画布下那条缝靠 .stage-canvas 的 display: block 消掉），理由同编辑器
+ * panels.css 的 .stage-stack：扩展往画布父节点里塞的文字层（白猫的 Markdown / BBcode）会继承它，
+ * 行高成 0，文字被自己的 overflow 框切掉一半、多行叠在一起（#815）。
+ */
+.gandi3-player-stage {
+    position: relative;
+    touch-action: none;
+}
+
+.gandi3-player .stage-canvas {
+    display: block;
+    background: #fff;
+}
+
+.gandi3-player .stage-drag-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.gandi3-player .stage-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    line-height: normal;
+    pointer-events: none;
+}
+
+.gandi3-player .stage-overlay.is-interactive {
+    pointer-events: auto;
+}
+
+.gandi3-player .stage-overlay.is-scaled {
+    width: auto;
+    height: auto;
+    transform-origin: 0 0;
+}
+
+.gandi3-player .release-monitor,
+.gandi3-player .release-question {
+    position: absolute;
+    background: #f6f8fa;
+    border: 1px solid #c6ced8;
+    border-radius: 6px;
+    padding: 4px 6px;
+    color: #37465b;
+    font: 600 12px/16px sans-serif;
+    overflow: hidden;
+}
+.gandi3-player .release-monitor output {
+    display: inline-block;
+    min-width: 36px;
+    text-align: center;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: white;
+    background: #ff8c1a;
+}
+.gandi3-player .release-monitor span:not(:empty) {
+    margin-right: 6px;
+}
+.gandi3-player .release-monitor input {
+    display: block;
+    width: 100%;
+    margin: 2px 0 0;
+    pointer-events: auto;
+}
+.gandi3-player .release-monitor.is-list output {
+    display: block;
+    text-align: left;
+    white-space: pre;
+    overflow: auto;
+    height: calc(100% - 16px);
+    pointer-events: auto;
+}
+.gandi3-player .release-question {
+    inset: auto 2% 2%;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: white;
+    overflow-wrap: anywhere;
+}
+.gandi3-player .release-question input {
+    min-width: 60px;
+    flex: 1;
+    padding: 5px;
+}
+.gandi3-player .release-question button {
+    background: #4c97ff;
+    color: white;
+    border-radius: 50%;
+    border: none;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
